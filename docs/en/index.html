@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScrCtl — Free Open-Source macOS Screenshot, Annotation &amp; Screen Recorder</title>
+  <meta name="description" content="Free, open-source (MIT) native macOS screenshot, annotation, scrolling capture, desktop pin, and MP4/GIF screen recorder. Built with Swift &amp; ScreenCaptureKit for Apple Silicon and Intel — a lightweight alternative to Shottr, CleanShot X, and Snipaste.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#141312">
+
+  <link rel="canonical" href="https://bloodkilory.github.io/ScrCtl/en/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://bloodkilory.github.io/ScrCtl/">
+  <link rel="alternate" hreflang="en" href="https://bloodkilory.github.io/ScrCtl/en/">
+  <link rel="alternate" hreflang="x-default" href="https://bloodkilory.github.io/ScrCtl/en/">
+  <link rel="icon" type="image/png" href="../assets/icon.png">
+  <link rel="apple-touch-icon" href="../assets/icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScrCtl">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+  <meta property="og:title" content="ScrCtl — Free Open-Source macOS Screenshot, Annotation &amp; Screen Recorder">
+  <meta property="og:description" content="Lightweight native Swift menu bar utility for macOS 15+: instant freeze screenshots, smart outside toolbar, gentle freehand smoothing, scrolling capture, desktop pins, MP4/GIF screen recording, and local image editing.">
+  <meta property="og:url" content="https://bloodkilory.github.io/ScrCtl/en/">
+  <meta property="og:image" content="https://bloodkilory.github.io/ScrCtl/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ScrCtl open-source macOS screenshot, annotation, scrolling capture, and MP4/GIF screen recorder preview">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ScrCtl — Free Open-Source macOS Screenshot, Annotation &amp; Screen Recorder">
+  <meta name="twitter:description" content="Native Swift 6 / AppKit screenshot, scrolling capture, pin &amp; MP4/GIF recorder for Apple Silicon and Intel Macs. Free &amp; MIT open-source.">
+  <meta name="twitter:image" content="https://bloodkilory.github.io/ScrCtl/assets/og-preview.png">
+
+  <link rel="stylesheet" href="../assets/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ScrCtl",
+        "alternateName": "ScrCtl for macOS",
+        "url": "https://bloodkilory.github.io/ScrCtl/en/",
+        "downloadUrl": "https://github.com/bloodkilory/ScrCtl/releases/download/v1.0.0/ScrCtl-1.0.0-macOS-universal.dmg",
+        "softwareVersion": "1.0.0",
+        "fileSize": "2.3 MB",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 15.0 or later (Apple Silicon & Intel Universal)",
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "https://bloodkilory.github.io/ScrCtl/assets/og-preview.png",
+        "description": "Free and open-source native macOS menu bar utility for freeze screenshots, fast annotation, scrolling capture, floating desktop pins, MP4/GIF screen recording, and local image editing.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "bloodkilory",
+          "url": "https://github.com/bloodkilory"
+        },
+        "featureList": [
+          "Instant multi-display freeze screenshots and unobstructed window capture",
+          "Outside-first smart floating toolbar with drag-to-move and auto-hide while drawing",
+          "Gentle Shottr-style freehand curve smoothing, shapes, arrows, pixel mosaic, and frameless text",
+          "Scrolling screenshot stitching and always-on-top desktop pins",
+          "Live region and window screen recording to compressed MP4 or GIF with clipboard auto-copy",
+          "Multi-window local image editor with interactive crop, 90-degree rotation, and unified undo/redo"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I take a scrolling screenshot on macOS with ScrCtl?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Press Shift+Command+A (region) or Shift+Command+W (window) to select the scrollable area, click the Scrolling Capture button in the floating toolbar, and scroll smoothly through the page. Press Esc when done to open the stitched image in the editor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What if the toolbar covers my content during a full-screen screenshot?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ScrCtl docks the toolbar outside your selection (below, above, right, or left) whenever space allows. On full-screen captures where it docks inside, you can drag the grip handle on its left edge to move it anywhere (double-click to reset), and it automatically fades out while you actively draw lines or boxes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I record a GIF on macOS and paste it into chat apps?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Press Shift+Command+D or Shift+Command+Z, select a region or window, switch the output format to GIF, and start recording. Press Enter to finish — ScrCtl merges static frames for a compact file size and copies the output directly to your clipboard for instant Command+V pasting."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "macOS says the developer cannot be verified on first launch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Community releases are ad-hoc signed rather than notarized with an Apple Developer ID. After attempting to open ScrCtl once, go to System Settings -> Privacy & Security -> Open Anyway to allow it without disabling Gatekeeper."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does ScrCtl support both Apple Silicon and Intel Macs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. ScrCtl-1.0.0-macOS-universal.dmg ships a native arm64 and x86_64 Universal binary compatible with Apple Silicon (M1-M4) and Intel Macs running macOS 15.0 or later."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="../assets/icon.png" alt="ScrCtl">
+        <span>ScrCtl</span>
+        <span class="brand-ver squircle-badge">v1.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#compare">Comparison</a>
+        <a href="#shortcuts">Shortcuts</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/bloodkilory/ScrCtl">GitHub</a>
+        <a class="lang-switch squircle-badge" href="../" hreflang="zh-Hans">中文</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow squircle-badge">
+            <span class="eyebrow-dot circle-dot"></span>
+            <span>MIT Open-Source · Native Swift 6 · 2.3 MB</span>
+          </div>
+          <h1>Fast, open-source screenshot &amp; screen recorder for macOS</h1>
+          <p class="hero-desc">
+            Built natively with Swift, AppKit, and <code>ScreenCaptureKit</code> — zero Electron, zero subscriptions. Freeze multi-display screenshots, unobstructed window capture, unobtrusive outside toolbar, gentle freehand smoothing, scrolling capture, desktop pins, MP4/GIF recording, and local image editing in one menu bar app.
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary squircle-button" href="https://github.com/bloodkilory/ScrCtl/releases/download/v1.0.0/ScrCtl-1.0.0-macOS-universal.dmg">
+              Download macOS Universal (DMG)
+            </a>
+            <a class="btn-secondary squircle-button" href="https://github.com/bloodkilory/ScrCtl">
+              View Source on GitHub
+            </a>
+          </div>
+          <div class="spec-strip">
+            <span>macOS 15.0+</span>
+            <span>·</span>
+            <span>Apple Silicon &amp; Intel</span>
+            <span>·</span>
+            <a href="https://github.com/bloodkilory/ScrCtl/releases/tag/v1.0.0">Release Notes &amp; SHA-256</a>
+          </div>
+        </div>
+
+        <figure class="hero-stage squircle-panel" style="margin: 0;">
+          <img src="../assets/og-preview.png" width="1200" height="630" alt="ScrCtl darkroom viewfinder frame with outside floating toolbar and smooth freehand annotation">
+          <figcaption class="stage-caption">
+            <span>VIEWFINDER · OUTSIDE TOOLBAR</span>
+            <span>⌘⇧A / ⌘⇧W / ⌘⇧D / ⌘⇧Z</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-kicker">Features</div>
+        <h2>Everything you need in one quiet menu bar utility</h2>
+        <p class="section-lead">Thoughtful details that stay out of your way: outside-first toolbars, natural hand-drawn ink, and instant clipboard-ready MP4 &amp; GIF exports.</p>
+
+        <div class="features-grid">
+          <article class="feature-card squircle-card">
+            <div class="feature-index">01 / FREEZE CAPTURE</div>
+            <h3>Instant Freeze &amp; Unobstructed Window Capture</h3>
+            <p>Freeze all displays immediately to capture hover menus and popovers. Window mode highlights hovered windows and grabs a clean, unobstructed frame in the background.</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">02 / SMART TOOLBAR</div>
+            <h3>Outside-First Toolbar, Drag &amp; Auto-Hide</h3>
+            <p>Docks outside your selection (below, above, right, or left) whenever space allows. When inside on full-screen captures, it auto-hides while you draw and drags anywhere via its grip handle.</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">03 / MARKUP &amp; INK</div>
+            <h3>Gentle Curve Smoothing &amp; Fast Redaction</h3>
+            <p>Rectangles, ellipses, lines, arrows, freehand ink, real-time pixel mosaic, and frameless text. Shottr-style gentle smoothing cleans mouse jitter without erasing your natural hand-drawn shape.</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">04 / SCROLL &amp; PIN</div>
+            <h3>Scrolling Capture &amp; Desktop Pins</h3>
+            <p>Select any scrollable area to stitch long web pages or chats live into one tall screenshot. Pin any screenshot above all windows as a floating reference card.</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">05 / MP4 &amp; GIF</div>
+            <h3>Live Screen Recording to MP4 &amp; GIF</h3>
+            <p>Select a region or window without freezing the live screen. Record 1080p/1440p H.264 MP4 with system audio or static-frame-merged GIFs, automatically copied to your clipboard.</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">06 / IMAGE EDITOR</div>
+            <h3>Multi-Window Local Image Quick Editor</h3>
+            <p>Integrates into Finder's "Open With" without replacing Preview. Open PNG, JPEG, WebP, HEIC, TIFF, BMP, GIF, ICO, or AVIF for crop, 90° rotate, annotation, and unified undo/redo.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="section-kicker">Comparison</div>
+        <h2>An open-source alternative to Shottr, CleanShot X &amp; Snipaste</h2>
+        <p class="section-lead">Compare how ScrCtl fits alongside macOS's built-in capture tool and popular closed-source screenshot utilities.</p>
+
+        <div class="table-wrap squircle-card">
+          <table>
+            <thead>
+              <tr>
+                <th>Capability</th>
+                <th>ScrCtl</th>
+                <th>Built-in macOS Screenshot</th>
+                <th>Commercial / Closed-Source Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>License &amp; Pricing</td>
+                <td class="col-scrctl"><strong>Free &amp; Open-Source (MIT)</strong></td>
+                <td>Built-in, closed-source</td>
+                <td>Closed-source; paid or subscription</td>
+              </tr>
+              <tr>
+                <td>Freeze Capture + Markup + Mosaic</td>
+                <td class="col-scrctl">Yes (outside toolbar + auto-hide)</td>
+                <td>Basic markup, no freeze flow</td>
+                <td>Supported by most</td>
+              </tr>
+              <tr>
+                <td>Scrolling Screenshot Stitching</td>
+                <td class="col-scrctl">Yes</td>
+                <td>No</td>
+                <td>Select paid tools</td>
+              </tr>
+              <tr>
+                <td>Pin Screenshot to Desktop</td>
+                <td class="col-scrctl">Yes</td>
+                <td>No</td>
+                <td>Separate app or paid suite</td>
+              </tr>
+              <tr>
+                <td>Region / Window Recorder (MP4 + GIF)</td>
+                <td class="col-scrctl">Yes (compressed &amp; auto-copied)</td>
+                <td>MOV only, no GIF</td>
+                <td>Select paid suites only</td>
+              </tr>
+              <tr>
+                <td>Local Image Crop / Rotate / Annotate</td>
+                <td class="col-scrctl">Yes (Finder "Open With", multi-window)</td>
+                <td>Requires Preview</td>
+                <td>Mostly screenshot-only</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="shortcuts">
+      <div class="container">
+        <div class="section-kicker">Workflow</div>
+        <h2>Keyboard shortcuts &amp; checksum verification</h2>
+        <p class="section-lead">All four global hotkeys are customizable in Preferences &amp; Shortcuts from the menu bar.</p>
+
+        <div class="shortcuts-grid">
+          <div class="table-wrap squircle-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Default Shortcut</th>
+                  <th>Global Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><kbd>⇧⌘A</kbd></td>
+                  <td>Region screenshot (freeze, annotate, pin, scroll-stitch)</td>
+                </tr>
+                <tr>
+                  <td><kbd>⇧⌘W</kbd></td>
+                  <td>Window screenshot (hover highlight, unobstructed capture)</td>
+                </tr>
+                <tr>
+                  <td><kbd>⇧⌘D</kbd></td>
+                  <td>Region screen recording (live desktop, MP4 / GIF)</td>
+                </tr>
+                <tr>
+                  <td><kbd>⇧⌘Z</kbd></td>
+                  <td>Window screen recording (tracks window, copies file)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap squircle-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>Editor Shortcut</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><kbd>Enter</kbd> / <kbd>⌘C</kbd></td>
+                  <td>Copy annotated image to clipboard (or stop &amp; save recording)</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘S</kbd> / <kbd>⇧⌘S</kbd></td>
+                  <td>Save original file / Save a copy</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td>
+                  <td>Undo / Redo</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘L</kbd> / <kbd>⌘R</kbd> / <kbd>[</kbd> <kbd>]</kbd></td>
+                  <td>Rotate 90° left or right / Nudge stroke or font size</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="code-box squircle-card">
+          <div># Verify the Universal DMG integrity</div>
+          <code>shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg</code><br>
+          <span style="color: var(--text-muted);">SHA-256: 67b6b5761cf6819c2249250306203620b36e3e788bc938e5297734ba412f2184</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-kicker">FAQ</div>
+        <h2>Frequently asked questions</h2>
+        <div class="faq-list">
+          <details class="faq-item squircle-card" open>
+            <summary>macOS says the developer cannot be verified on first launch?</summary>
+            <p>Community builds are ad-hoc signed rather than notarized with an Apple Developer ID. After opening ScrCtl once, go to <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> to allow it without disabling Gatekeeper.</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>How do I take a scrolling screenshot on macOS?</summary>
+            <p>Press <code>⇧⌘A</code> (region) or <code>⇧⌘W</code> (window) to pick the scrollable region, click the Scrolling Capture button in the floating toolbar, and scroll smoothly down the page. Press <code>Esc</code> to finish and open the stitched long image.</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>What if the toolbar overlaps content on a full-screen screenshot?</summary>
+            <p>ScrCtl places the toolbar outside the selection whenever space permits. On full-screen captures where it docks inside, drag the grip handle on the left edge to move it anywhere (double-click to reset), and it automatically fades out while you actively draw.</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>How do I record a GIF and paste it directly into Slack or messaging apps?</summary>
+            <p>Press <code>⇧⌘D</code> or <code>⇧⌘Z</code>, select your region or window, switch the format toggle to GIF, and start recording. Press <code>Enter</code> when finished — ScrCtl merges static frames and copies the file straight to your clipboard so <code>⌘V</code> pastes it right away.</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>Does ScrCtl support Apple Silicon (M1–M4) and Intel Macs?</summary>
+            <p>Yes. <code>ScrCtl-1.0.0-macOS-universal.dmg</code> contains native <code>arm64</code> and <code>x86_64</code> binaries for all Macs running macOS 15.0 or later.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ScrCtl · MIT Open-Source Software · Built natively with Swift &amp; AppKit</span>
+      <span>
+        <a href="https://github.com/bloodkilory/ScrCtl">GitHub</a> ·
+        <a href="https://github.com/bloodkilory/ScrCtl/releases/latest">Releases</a> ·
+        <a href="https://github.com/bloodkilory/ScrCtl/issues">Issues</a> ·
+        <a href="../" hreflang="zh-Hans">中文</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>

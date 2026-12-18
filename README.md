@@ -1,45 +1,62 @@
-<p align="center"><img src="Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" alt="ScrCtl icon"></p>
+<p align="center"><img src="Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" alt="ScrCtl macOS 截图与录屏工具图标"></p>
 <h1 align="center">ScrCtl</h1>
-<p align="center"><b>原生轻量 macOS 截图、标注、滚动长图与录屏工具。</b><br>Native macOS screenshot, annotation, scrolling capture, and screen recording utility.</p>
+<p align="center"><b>免费开源的原生 macOS 截图、标注、滚动长图、桌面贴图与录屏工具</b><br>Free &amp; open-source native macOS screenshot, annotation, scrolling capture, pin &amp; screen recorder (MP4 / GIF).</p>
 <p align="center">
 <img src="https://img.shields.io/badge/macOS-15%2B-111827?logo=apple&logoColor=white" alt="macOS 15+">
 <img src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-06b6d4" alt="Universal binary">
 <img src="https://img.shields.io/badge/Swift-6%20Native-f97316?logo=swift&logoColor=white" alt="Native Swift">
+<a href="https://github.com/bloodkilory/ScrCtl/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-F59E0B" alt="Latest Release v1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8b5cf6" alt="MIT License"></a>
 </p>
-<p align="center"><a href="#功能亮点">功能亮点</a> · <a href="#安装">安装</a> · <a href="#快捷键">快捷键</a> · <a href="#权限说明">权限说明</a> · <a href="#从源码构建">从源码构建</a></p>
+<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="https://bloodkilory.github.io/ScrCtl/">项目主页</a> · <a href="#安装">安装下载</a> · <a href="#功能亮点">功能亮点</a> · <a href="#常见问题">常见问题</a></p>
+
+<p align="center">
+<a href="https://bloodkilory.github.io/ScrCtl/"><img src="docs/assets/og-preview.png" width="760" alt="ScrCtl — macOS 开源截图、标注、滚动长图、贴图与 MP4/GIF 录屏工具概览"></a>
+</p>
 
 ---
 
-ScrCtl 是一款常驻 macOS 菜单栏的原生截屏与录屏应用，采用 Swift + AppKit / SwiftUI 构建，无 Electron 依赖。支持瞬时冻结多屏截图、无遮挡窗口取景、自由标注、滚动长图拼接、桌面贴图、区域/窗口录屏（MP4 / GIF）以及本地图片快速编辑。
+**ScrCtl** 是一款常驻 macOS 菜单栏的**免费开源（MIT）**原生截屏、标注与录屏软件，完全采用 Swift + AppKit / SwiftUI 和系统原生 `ScreenCaptureKit` 构建，无 Electron、无订阅、无遥测追踪。
 
-**v1.0.0 首个正式版**：完整包含截图、标注、滚动长图、贴图、MP4 / GIF 录屏与本地图片编辑能力；截图操作栏智能外置停靠并支持拖拽挪位与绘制自动隐藏，画笔采用温和曲线平滑保留自然手绘感。[下载正式版](https://github.com/bloodkilory/ScrCtl/releases/tag/v1.0.0)
+如果你在寻找一款比 macOS 系统自带截图更顺手，或希望用免费开源方案替代 **Shottr、CleanShot X、Snipaste** 的日常截图与录屏工作流，ScrCtl 将**多屏冻结截图、无遮挡窗口取景、矢量标注与马赛克、滚动长图拼接、桌面贴图、MP4 / GIF 录屏**以及**本地图片编辑**集成在仅约 2.3 MB 的轻量通用安装包内。
+
+**v1.0.0 正式版**：支持 Apple Silicon（M1 / M2 / M3 / M4）与 Intel 双架构通用安装包；截图悬浮操作栏智能停靠在框外，支持拖拽挪位与划线/拉选框时自动隐藏；画笔采用温和曲线平滑，忠实保留自然手绘感。[立即下载 v1.0.0](https://github.com/bloodkilory/ScrCtl/releases/tag/v1.0.0) · [English Documentation](README.en.md)
 
 ## 功能亮点
 
-- **瞬时冻结截图与窗口取景**：按下快捷键立即冻结多显示器画面；窗口模式自动识别悬停窗口，并后台截取不被遮挡的干净窗口画面。
-- **不挡画面的悬浮操作栏**：
-  - 优先停靠在截图框外（依次尝试选区下方 → 上方 → 右外侧 → 左外侧 → 紧凑外置），尽量避免侵入截图内容。
-  - 全屏或大窗口截图被迫落入框内时，**开始划线、拉选框会自动淡出隐藏，松手立即恢复**；操作栏左侧带拖拽抓手，可随时拖到任意位置，双击抓手一键复位。
-- **自然顺手的标注体验**：
-  - 支持矩形、椭圆、直线、箭头、画笔、实时马赛克与纯透明无底框文字标注。
-  - **温和曲线平滑**：画笔仅过滤鼠标/触控板抖动并平滑折角，保留手绘轮廓、拐角与起终点，不强行替换成死板几何图形。
-  - **无极滑块与智能匹配**：按当前画布大小自动匹配默认笔触粗细和字号，同时支持无极滑块拖动、滚轮微调与一键恢复自动推荐。
-- **滚动长图与桌面贴图**：框选区域后一键启动滚动截图，自动拼接长图并进入编辑器；截图与编辑结果均可一键贴图置顶在桌面上随时对照。
-- **轻量录屏（MP4 & GIF）**：选区过程不冻结实时桌面；支持「社交标准（1080p）」与「高清画质（1440p）」两档压缩、系统声音采集以及 GIF 静止帧合并（超时自动无缝改存 MP4），停止录制后自动复制文件到剪贴板，可直接粘贴发送。
-- **本地图片快速编辑**：集成到访达「打开方式」（不抢占默认预览应用），支持多窗口与拖放打开 PNG / JPG / WebP / HEIC / TIFF / BMP / GIF（首帧）/ ICO / AVIF，提供交互式裁剪、90° 旋转、标注及统一撤销重做。
+- **瞬时冻结多屏截图与无遮挡窗口取景**：按下快捷键立即冻结多显示器画面，轻松定格悬停菜单与瞬态界面；窗口模式自动高亮悬停窗口，并在后台抓取不被其他窗口遮挡的干净画面。
+- **不挡画面的智能悬浮操作栏**：
+  - 自动按 **选区下方 → 上方 → 右外侧 → 左外侧 → 紧凑外置** 的顺序优先将操作栏放在截图框外，最大限度减少遮挡。
+  - 全屏或最大化窗口截图被迫落入框内时，**按下鼠标划线或拉选框即自动淡出隐藏，松手立即恢复**；操作栏最左侧提供拖拽抓手，可随时拖到屏幕任意角落，双击抓手一键复位。
+- **顺手的标注工具与温和曲线平滑**：
+  - 内置矩形、椭圆、直线、箭头、画笔、实时像素马赛克与纯透明无底框文字输入（原生兼容中文输入法）。
+  - **Shottr 风格温和曲线平滑**：画笔松手仅滤除鼠标/触控板抖动并轻度顺滑曲线，忠实保留手绘圈、下划线、方框与打勾的自然轮廓和拐角，不强行替换成死板几何图形。
+  - **无极滑块与智能笔触匹配**：根据截图或图片尺寸自动匹配默认笔触粗细和文字字号，同时支持无极滑块拖动、鼠标滚轮微调与一键恢复自动推荐。
+- **滚动长图拼接与桌面贴图**：框选长页面区域后点击滚动按钮，滚动鼠标即可自动实时拼接长图并进入编辑；截图或编辑结果一键贴图置顶到桌面，方便对照代码、文档与设计稿。
+- **实时区域 / 窗口录屏（MP4 & GIF）**：录屏选区不冻结实时桌面；内置「社交标准（1080p）」与「高清画质（1440p）」两档 H.264 压缩预设、系统声音录制以及 GIF 静止帧自动合并（超时自动无缝改存 MP4）；停止录屏后自动复制文件到剪贴板，可直接粘贴到微信、飞书、Slack 等聊天软件。
+- **轻量本地图片编辑**：集成到访达右键「打开方式」（不抢占系统默认「预览」），支持多窗口与拖放打开 PNG / JPG / WebP / HEIC / TIFF / BMP / GIF（首帧）/ ICO / AVIF，自动处理 EXIF 方向，支持交互式裁剪、90° 旋转、标注与统一撤销/重做。
+
+## 与常见 macOS 截图工具的定位对照
+
+| 能力 | ScrCtl | macOS 自带截图 | 常见商业 / 闭源工具（如 CleanShot X / Shottr / Snipaste） |
+| --- | --- | --- | --- |
+| 开源与授权 | **免费开源（MIT）** | 系统内置闭源 | 闭源，部分高级功能需付费或订阅 |
+| 原生体积与技术栈 | Swift 6 + AppKit / ScreenCaptureKit（DMG 约 2.3 MB） | 系统原生 | 原生或跨端，体积与策略各异 |
+| 多屏冻结截图 + 标注 + 马赛克 | 支持（操作栏智能外置 + 绘制自动隐藏） | 基础标注，无冻结标注流 | 多数支持 |
+| 滚动长图拼接 | 支持 | 不支持 | 部分付费版或特定工具支持 |
+| 截图贴图置顶桌面 | 支持 | 不支持 | 需单独使用贴图工具或商业套件 |
+| 区域 / 窗口录屏（MP4 + GIF） | 支持（自动压缩并复制文件） | 仅录 MOV，不支持 GIF | 仅部分商业套件集成 |
+| 本地图片打开 / 裁剪 / 旋转编辑 | 支持（访达「打开方式」多窗口） | 需另开「预览」 | 多数聚焦截图本身 |
 
 ## 安装
 
-**系统要求：macOS 15.0 及以上**，DMG 内含 Apple Silicon 与 Intel 通用二进制。
+**系统要求：macOS 15.0 及以上**，DMG 内含 Apple Silicon（M 系列芯片）与 Intel 通用二进制。
 
 1. 前往 **[Releases](https://github.com/bloodkilory/ScrCtl/releases/latest)** 页面下载 `ScrCtl-1.0.0-macOS-universal.dmg`。
 2. 打开 DMG，将 **ScrCtl.app** 拖入 **Applications** 文件夹。
 3. 从「应用程序」启动 ScrCtl，应用将常驻顶部菜单栏。
 
-**首次打开提示无法验证开发者？** 当前社区构建使用 ad-hoc 签名，尚未经过 Apple Developer ID 公证。首次尝试打开后，在 **系统设置 → 隐私与安全性 → 仍要打开** 中允许运行即可，无需关闭 Gatekeeper。
-
-下载后可对照 Release 中的 `SHA256SUMS.txt` 校验文件完整性：
+下载后可对照 Release 中的 `SHA256SUMS.txt` 校验安装包完整性：
 
 ```sh
 shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg
@@ -47,16 +64,16 @@ shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg
 
 ## 快捷键
 
-所有全局快捷键均可在菜单栏 **偏好设置与快捷键…** 中自定义。
+所有全局快捷键均可在菜单栏 **偏好设置与快捷键…** 中自由修改。
 
 ### 全局操作
 
 | 默认快捷键 | 功能 | 说明 |
 | --- | --- | --- |
-| `⇧⌘A` | 范围截图 | 冻结屏幕后拖选任意范围，支持标注与滚动长图 |
-| `⇧⌘W` | 窗口选择截图 | 悬停识别窗口，单击选定并获取无遮挡画面 |
+| `⇧⌘A` | 范围截图 | 冻结屏幕后拖选任意范围，支持标注、贴图与滚动长图 |
+| `⇧⌘W` | 窗口选择截图 | 悬停识别窗口，单击选定并获取无遮挡干净画面 |
 | `⇧⌘D` | 范围录屏 | 不冻结桌面，拖选区域录制 MP4 或 GIF |
-| `⇧⌘Z` | 窗口选择录屏 | 选择实时窗口录制视频并自动复制文件 |
+| `⇧⌘Z` | 窗口选择录屏 | 选择实时窗口录制视频并自动复制文件到剪贴板 |
 
 ### 截图与图片编辑内常用快捷键
 
@@ -80,6 +97,28 @@ shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg
 - **输入监控 / 麦克风（可选）**：分别用于辅助滚动监听与录屏麦克风解说。
 
 仅通过访达「打开方式」或菜单栏「打开图片编辑…」编辑本地图片时，不依赖屏幕录制权限。
+
+## 常见问题
+
+### 首次打开提示“无法验证开发者”怎么处理？
+
+当前社区 Release 使用 ad-hoc 签名，尚未经过 Apple Developer ID 公证。首次尝试打开后，前往 **系统设置 → 隐私与安全性 → 仍要打开** 单独允许 ScrCtl 运行即可，无需关闭系统 Gatekeeper。
+
+### 如何在 Mac 上截取滚动长图？
+
+按 `⇧⌘A`（范围截图）或 `⇧⌘W`（窗口截图）选定需要截取的滚动区域后，点击悬浮操作栏中的**滚动截图**图标，然后匀速向下滚动目标窗口，ScrCtl 会实时拼接画面；完成后按 `Esc` 即可自动进入编辑器进行标注、复制或保存。
+
+### 全屏截图时，操作栏挡住要标注的内容怎么办？
+
+ScrCtl 会优先将操作栏放在截图框外部；当全屏或最大化窗口四周确实没有空间时，你可以按住操作栏最左侧的点阵抓手将它拖到任意不挡事的位置（双击抓手复位）。此外，在选区内按下鼠标划线或拉选框时，位于框内的操作栏会自动淡出隐藏，松手立即恢复。
+
+### 如何录屏导出 GIF 并直接粘贴到微信或飞书？
+
+按 `⇧⌘D`（范围录屏）或 `⇧⌘Z`（窗口录屏）选好区域后，在下方预备条切换格式为 **GIF**（或 **MP4**）并点击「开始录制」。录完按 `Enter` 停止后，ScrCtl 会自动压缩合并静止帧并将文件复制到剪贴板，切到聊天框直接按 `⌘V` 即可发送。
+
+### 支持 Apple Silicon 和 Intel Mac 吗？
+
+支持。Release 提供的 `ScrCtl-1.0.0-macOS-universal.dmg` 为 `arm64` + `x86_64` 通用二进制，兼容 Apple Silicon（M1 / M2 / M3 / M4）与 Intel Mac（需 macOS 15.0 及以上）。
 
 ## 从源码构建
 

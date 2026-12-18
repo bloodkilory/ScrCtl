@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScrCtl — 免费开源的 macOS 截图、标注、滚动长图与录屏工具</title>
+  <meta name="description" content="ScrCtl 是一款免费开源（MIT）的原生 macOS 截图、标注、滚动长图、桌面贴图与 MP4/GIF 录屏工具，采用 Swift 原生开发，兼容 Apple Silicon 与 Intel，可轻量替代 Shottr、CleanShot X 与 Snipaste。">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#141312">
+
+  <link rel="canonical" href="https://bloodkilory.github.io/ScrCtl/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://bloodkilory.github.io/ScrCtl/">
+  <link rel="alternate" hreflang="en" href="https://bloodkilory.github.io/ScrCtl/en/">
+  <link rel="alternate" hreflang="x-default" href="https://bloodkilory.github.io/ScrCtl/en/">
+  <link rel="icon" type="image/png" href="assets/icon.png">
+  <link rel="apple-touch-icon" href="assets/icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ScrCtl">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="ScrCtl — 免费开源的 macOS 截图、标注、滚动长图与录屏工具">
+  <meta property="og:description" content="Swift 6 原生 macOS 菜单栏工具：瞬时冻结多屏截图、不挡画面的外置可拖拽操作栏、温和曲线平滑画笔、滚动长图拼接、桌面贴图、MP4/GIF 录屏与本地图片编辑。">
+  <meta property="og:url" content="https://bloodkilory.github.io/ScrCtl/">
+  <meta property="og:image" content="https://bloodkilory.github.io/ScrCtl/assets/og-preview.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="ScrCtl macOS 截图、标注、滚动长图与录屏工具预览">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ScrCtl — 免费开源的 macOS 截图、标注、滚动长图与录屏工具">
+  <meta name="twitter:description" content="原生轻量 Swift macOS 截屏与录屏软件，兼容 Apple Silicon 与 Intel，MIT 开源免费。">
+  <meta name="twitter:image" content="https://bloodkilory.github.io/ScrCtl/assets/og-preview.png">
+
+  <link rel="stylesheet" href="assets/site.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "ScrCtl",
+        "alternateName": "ScrCtl for macOS",
+        "url": "https://bloodkilory.github.io/ScrCtl/",
+        "downloadUrl": "https://github.com/bloodkilory/ScrCtl/releases/download/v1.0.0/ScrCtl-1.0.0-macOS-universal.dmg",
+        "softwareVersion": "1.0.0",
+        "fileSize": "2.3 MB",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "macOS 15.0 or later (Apple Silicon & Intel Universal)",
+        "license": "https://opensource.org/licenses/MIT",
+        "image": "https://bloodkilory.github.io/ScrCtl/assets/og-preview.png",
+        "description": "免费开源的原生 macOS 截图、标注、滚动长图、桌面贴图、MP4/GIF 录屏与本地图片编辑工具，采用 Swift 6、AppKit 与 ScreenCaptureKit 构建。",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "author": {
+          "@type": "Person",
+          "name": "bloodkilory",
+          "url": "https://github.com/bloodkilory"
+        },
+        "featureList": [
+          "多显示器瞬时冻结截图与无遮挡窗口取景",
+          "智能外置悬浮操作栏，支持拖拽挪位与绘制时自动隐藏",
+          "温和曲线平滑画笔、矩形、椭圆、箭头、实时马赛克与无底框文字标注",
+          "滚动长图自动拼接与桌面贴图置顶",
+          "区域与窗口实时录屏，支持 MP4 压缩与 GIF 静止帧合并并自动复制文件",
+          "本地图片多窗口裁剪、90度旋转与标注编辑"
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "如何在 Mac 上截取滚动长图？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "按 Shift+Command+A（范围截图）或 Shift+Command+W（窗口截图）框选需要滚动的区域，点击操作栏中的滚动截图按钮，匀速向下滚动页面即可实时拼接长图，按 Esc 结束并进入编辑器。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "全屏截图时操作栏挡住要标注的内容怎么办？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "ScrCtl 会优先将操作栏放在截图框外部（下、上、右、左）；当全屏截图四周无空间被迫落入框内时，可按住操作栏左侧抓手自由拖动到任意位置（双击复位），且划线或拉选框过程中操作栏会自动淡出隐藏，松手立即恢复。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "如何录屏导出 GIF 并直接粘贴到微信或飞书？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "按 Shift+Command+D 或 Shift+Command+Z 选好录屏区域或窗口，在预备条中将格式切换为 GIF 后开始录制，按 Enter 结束。ScrCtl 会自动合并静止帧压缩体积并将文件复制到剪贴板，按 Command+V 即可直接粘贴发送。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "首次打开提示无法验证开发者怎么处理？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "当前社区版本使用 ad-hoc 签名，尚未经过 Apple Developer ID 公证。首次尝试打开后，在系统设置 → 隐私与安全性 → 仍要打开中单独允许 ScrCtl 运行即可，无需关闭系统 Gatekeeper。"
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "ScrCtl 支持 Apple Silicon 和 Intel Mac 吗？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "支持。正式发布的 ScrCtl-1.0.0-macOS-universal.dmg 包含 arm64 与 x86_64 双架构原生二进制，适用于搭载 M1/M2/M3/M4 芯片及 Intel 处理器的 Mac（需 macOS 15.0 及以上）。"
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">
+        <img src="assets/icon.png" alt="ScrCtl">
+        <span>ScrCtl</span>
+        <span class="brand-ver squircle-badge">v1.0.0</span>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#features">核心功能</a>
+        <a href="#compare">定位对照</a>
+        <a href="#shortcuts">快捷键</a>
+        <a href="#faq">常见问题</a>
+        <a href="https://github.com/bloodkilory/ScrCtl">GitHub</a>
+        <a class="lang-switch squircle-badge" href="en/" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow squircle-badge">
+            <span class="eyebrow-dot circle-dot"></span>
+            <span>MIT 开源免费 · 原生 Swift 6 · 仅 2.3 MB</span>
+          </div>
+          <h1>顺手的 macOS 开源截图、长图与录屏工具</h1>
+          <p class="hero-desc">
+            常驻菜单栏，基于系统原生 <code>ScreenCaptureKit</code> 构建。集瞬时冻结多屏截图、不挡画面的外置操作栏、温和曲线平滑画笔、滚动长图、桌面贴图、MP4 / GIF 录屏与本地图片编辑于一体，零订阅、无 Electron。
+          </p>
+          <div class="cta-row">
+            <a class="btn-primary squircle-button" href="https://github.com/bloodkilory/ScrCtl/releases/download/v1.0.0/ScrCtl-1.0.0-macOS-universal.dmg">
+              下载 macOS 通用版 (DMG)
+            </a>
+            <a class="btn-secondary squircle-button" href="https://github.com/bloodkilory/ScrCtl">
+              查看 GitHub 源码
+            </a>
+          </div>
+          <div class="spec-strip">
+            <span>macOS 15.0+</span>
+            <span>·</span>
+            <span>Apple Silicon &amp; Intel Universal</span>
+            <span>·</span>
+            <a href="https://github.com/bloodkilory/ScrCtl/releases/tag/v1.0.0">Release 说明与 SHA-256</a>
+          </div>
+        </div>
+
+        <figure class="hero-stage squircle-panel" style="margin: 0;">
+          <img src="assets/og-preview.png" width="1200" height="630" alt="ScrCtl 暗房取景框、外置悬浮操作栏与手绘曲线标注界面展示">
+          <figcaption class="stage-caption">
+            <span>VIEWFINDER · OUTSIDE TOOLBAR</span>
+            <span>⌘⇧A / ⌘⇧W / ⌘⇧D / ⌘⇧Z</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-kicker">Features</div>
+        <h2>为一气呵成的截屏与演示工作流设计</h2>
+        <p class="section-lead">针对日常高频痛点做减法与打磨——截图时不遮挡、画笔不过度篡改、录屏完直接粘贴。</p>
+
+        <div class="features-grid">
+          <article class="feature-card squircle-card">
+            <div class="feature-index">01 / FREEZE CAPTURE</div>
+            <h3>多屏瞬时冻结与无遮挡窗口取景</h3>
+            <p>按下快捷键立即定格所有显示器，连悬停菜单也不会消失；窗口模式自动高亮悬停窗口，后台抓取不被前景窗口遮挡的干净画面。</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">02 / SMART TOOLBAR</div>
+            <h3>外置操作栏、拖拽挪位与绘制隐身</h3>
+            <p>依次按选区下、上、右、左优先把操作栏放在截图框外；全屏落入框内时，开始划线或拉选框自动淡出隐藏，也可按住左侧抓手任意拖走并双击复位。</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">03 / MARKUP &amp; INK</div>
+            <h3>温和曲线平滑画笔与完整标注</h3>
+            <p>提供矩形、椭圆、直线、箭头、画笔、实时马赛克与无底框文字输入。画笔仅做 Shottr 风格温和去抖平滑，忠实保留手绘走势与尖角，配无极笔触滑块。</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">04 / SCROLL &amp; PIN</div>
+            <h3>滚动长图拼接与桌面贴图置顶</h3>
+            <p>选区后一键开启滚动长图，边滚动边实时拼接长页面并进入编辑器；任意截图均可一键贴图置顶在桌面，随时对照代码、文档与设计稿。</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">05 / MP4 &amp; GIF</div>
+            <h3>区域 / 窗口实时录屏并自动复制</h3>
+            <p>选区不冻结桌面，支持 1080p 社交标准 / 1440p 高清两档 MP4（含系统声音）及 GIF 静止帧合并，录完自动复制文件到剪贴板，切到聊天软件直接 ⌘V 发送。</p>
+          </article>
+
+          <article class="feature-card squircle-card">
+            <div class="feature-index">06 / IMAGE EDITOR</div>
+            <h3>轻量本地图片多窗口编辑</h3>
+            <p>接入访达右键「打开方式」且不抢占默认「预览」，支持 PNG/JPG/WebP/HEIC/TIFF/BMP/GIF/ICO/AVIF 多窗口裁剪、90° 旋转、标注与统一撤销重做。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="compare">
+      <div class="container">
+        <div class="section-kicker">Comparison</div>
+        <h2>与 macOS 自带截图及同类工具的定位对照</h2>
+        <p class="section-lead">如果你希望一款原生、免费开源、无需多套工具拼装的 Mac 截图录屏方案（替代 Shottr、CleanShot X 或 Snipaste 的日常功能），可以参考下面的能力对照。</p>
+
+        <div class="table-wrap squircle-card">
+          <table>
+            <thead>
+              <tr>
+                <th>核心能力</th>
+                <th>ScrCtl</th>
+                <th>macOS 系统自带截图</th>
+                <th>常见商业 / 闭源工具</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>开源与费用</td>
+                <td class="col-scrctl"><strong>完全免费 · MIT 开源</strong></td>
+                <td>系统内置闭源</td>
+                <td>闭源，进阶功能通常收费或订阅</td>
+              </tr>
+              <tr>
+                <td>冻结截图 + 标注 + 马赛克</td>
+                <td class="col-scrctl">支持（外置操作栏 + 绘制自动隐身）</td>
+                <td>基础标注，无冻结标注流</td>
+                <td>多数支持</td>
+              </tr>
+              <tr>
+                <td>滚动长图拼接</td>
+                <td class="col-scrctl">支持</td>
+                <td>不支持</td>
+                <td>仅部分付费或专用工具支持</td>
+              </tr>
+              <tr>
+                <td>桌面贴图置顶</td>
+                <td class="col-scrctl">支持</td>
+                <td>不支持</td>
+                <td>需单独贴图软件或付费套件</td>
+              </tr>
+              <tr>
+                <td>区域 / 窗口录屏（MP4 &amp; GIF）</td>
+                <td class="col-scrctl">支持（智能压缩 + 自动复制文件）</td>
+                <td>仅录 MOV，不支持 GIF</td>
+                <td>仅部分商业套件集成</td>
+              </tr>
+              <tr>
+                <td>本地图片裁剪 / 旋转 / 标注</td>
+                <td class="col-scrctl">支持（访达「打开方式」多窗口）</td>
+                <td>需单独使用「预览」</td>
+                <td>多数专注截图本身</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="shortcuts">
+      <div class="container">
+        <div class="section-kicker">Workflow</div>
+        <h2>快捷键与校验安装</h2>
+        <p class="section-lead">四组全局快捷键均可在菜单栏「偏好设置与快捷键…」中自由自定义。</p>
+
+        <div class="shortcuts-grid">
+          <div class="table-wrap squircle-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>默认快捷键</th>
+                  <th>全局功能</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><kbd>⇧⌘A</kbd></td>
+                  <td>范围截图（冻结屏幕、标注、贴图、滚动长图）</td>
+                </tr>
+                <tr>
+                  <td><kbd>⇧⌘W</kbd></td>
+                  <td>窗口选择截图（悬停高亮，无遮挡干净取景）</td>
+                </tr>
+                <tr>
+                  <td><kbd>⇧⌘D</kbd></td>
+                  <td>范围录屏（实时不冻结，导出 MP4 / GIF）</td>
+                </tr>
+                <tr>
+                  <td><kbd>⇧⌘Z</kbd></td>
+                  <td>窗口选择录屏（实时跟踪窗口并复制文件）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="table-wrap squircle-card">
+            <table>
+              <thead>
+                <tr>
+                  <th>编辑快捷键</th>
+                  <th>作用</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><kbd>Enter</kbd> / <kbd>⌘C</kbd></td>
+                  <td>完成并复制到剪贴板（录屏中按 Enter 保存停止）</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘S</kbd> / <kbd>⇧⌘S</kbd></td>
+                  <td>保存原图 / 另存为副本</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td>
+                  <td>撤销 / 重做</td>
+                </tr>
+                <tr>
+                  <td><kbd>⌘L</kbd> / <kbd>⌘R</kbd> / <kbd>[</kbd> <kbd>]</kbd></td>
+                  <td>左旋或右旋 90° / 微调笔触与字号</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="code-box squircle-card">
+          <div># 校验下载的 Universal DMG 完整性</div>
+          <code>shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg</code><br>
+          <span style="color: var(--text-muted);">SHA-256: 67b6b5761cf6819c2249250306203620b36e3e788bc938e5297734ba412f2184</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <div class="section-kicker">FAQ</div>
+        <h2>常见问题</h2>
+        <div class="faq-list">
+          <details class="faq-item squircle-card" open>
+            <summary>首次打开提示“无法验证开发者”怎么处理？</summary>
+            <p>当前社区正式版采用 ad-hoc 签名，尚未经过 Apple Developer ID 公证。尝试打开一次后，前往「系统设置 → 隐私与安全性 → 仍要打开」单独允许 ScrCtl 运行即可，无需关闭 Gatekeeper。</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>如何在 Mac 上截取滚动长图？</summary>
+            <p>按 <code>⇧⌘A</code>（范围截图）或 <code>⇧⌘W</code>（窗口截图）选定要滚动的区域，点击操作栏中的「滚动截图」图标，随后匀速向下滚动页面即可实时拼接长图，完成后按 <code>Esc</code> 自动进入编辑器标注或保存。</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>全屏截图时操作栏挡住画面怎么解决？</summary>
+            <p>非全屏场景下操作栏会自动停靠在截图框外部（下、上、右、左）；全屏截图被迫落入框内时，你可以按住左侧的点阵抓手把操作栏拖到屏幕任意角落（双击复位），且划线或拉选框期间操作栏会自动隐身，松手即恢复。</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>如何录屏转 GIF 并直接粘贴到微信、飞书或 Slack？</summary>
+            <p>按 <code>⇧⌘D</code> 或 <code>⇧⌘Z</code> 选定录制区域或窗口，在预备条切换格式为 GIF 后开始录制，按 <code>Enter</code> 停止。ScrCtl 会自动合并静止帧减小体积并将文件复制到剪贴板，切回聊天窗口直接 <code>⌘V</code> 即可发送。</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>支持 Apple Silicon（M1–M4）和 Intel Mac 吗？</summary>
+            <p>支持。发布页提供的 <code>ScrCtl-1.0.0-macOS-universal.dmg</code> 内含 <code>arm64</code> 与 <code>x86_64</code> 双架构原生二进制，支持所有运行 macOS 15.0 及以上的 Mac。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>ScrCtl · MIT Open-Source Software · Built natively with Swift &amp; AppKit</span>
+      <span>
+        <a href="https://github.com/bloodkilory/ScrCtl">GitHub</a> ·
+        <a href="https://github.com/bloodkilory/ScrCtl/releases/latest">Releases</a> ·
+        <a href="https://github.com/bloodkilory/ScrCtl/issues">Issues</a> ·
+        <a href="en/" hreflang="en">English</a>
+      </span>
+    </div>
+  </footer>
+</body>
+</html>
