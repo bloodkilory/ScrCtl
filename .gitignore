@@ -1,0 +1,29 @@
+# macOS
+.DS_Store
+._*
+
+# Xcode & Build Artifacts
+build/
+build.noindex/
+dist/
+DerivedData/
+*.xcresult
+*.xcarchive
+*.ipa
+*.dSYM.zip
+*.dSYM
+*.dmg
+SHA256SUMS.txt
+
+# Xcode User State
+*.xcuserstate
+xcuserdata/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# SwiftPM / Editor
+.build/
+.swiftpm/
+.idea/
+.vscode/

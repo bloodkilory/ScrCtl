@@ -1,0 +1,273 @@
+import AppKit
+import SwiftUI
+
+@MainActor
+public final class OnboardingWindowController: NSObject, NSWindowDelegate {
+    private var window: NSWindow?
+    private let permissionManager: PermissionManager
+    private let launchManager: LaunchAtLoginManager
+    private let onComplete: () -> Void
+
+    public init(
+        permissionManager: PermissionManager,
+        launchManager: LaunchAtLoginManager,
+        onComplete: @escaping () -> Void
+    ) {
+        self.permissionManager = permissionManager
+        self.launchManager = launchManager
+        self.onComplete = onComplete
+        super.init()
+    }
+
+    public func present() {
+        permissionManager.refresh()
+        permissionManager.startPolling()
+
+        if let existing = window {
+            NSApp.activate(ignoringOtherApps: true)
+            existing.makeKeyAndOrderFront(nil)
+            return
+        }
+
+        let contentView = OnboardingView(
+            permissionManager: permissionManager,
+            launchManager: launchManager,
+            onDone: { [weak self] in
+                self?.dismiss()
+                self?.onComplete()
+            }
+        )
+
+        let hostingController = NSHostingController(rootView: contentView)
+        let win = NSWindow(
+            contentRect: NSRect(x: 0, y: 0, width: 600, height: 590),
+            styleMask: [.titled, .closable, .fullSizeContentView],
+            backing: .buffered,
+            defer: false
+        )
+        win.title = "ScrCtl 权限初始化"
+        win.titlebarAppearsTransparent = true
+        win.backgroundColor = DarkroomTheme.nsBgCanvas
+        win.appearance = NSAppearance(named: .darkAqua)
+        win.isReleasedWhenClosed = false
+        win.delegate = self
+        win.contentViewController = hostingController
+        win.setContentSize(NSSize(width: 600, height: 590))
+        win.center()
+
+        window = win
+        NSApp.activate(ignoringOtherApps: true)
+        win.makeKeyAndOrderFront(nil)
+    }
+
+    public func dismiss() {
+        permissionManager.stopGuidedFlow()
+        permissionManager.stopPolling()
+        window?.orderOut(nil)
+        window?.close()
+        window = nil
+    }
+
+    public func windowWillClose(_ notification: Notification) {
+        permissionManager.stopGuidedFlow()
+        permissionManager.stopPolling()
+        window = nil
+    }
+}
+
+private struct OnboardingView: View {
+    @Bindable var permissionManager: PermissionManager
+    let launchManager: LaunchAtLoginManager
+    let onDone: () -> Void
+
+    @State private var launchAtLogin: Bool = false
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            // Header
+            HStack(spacing: 12) {
+                ViewfinderLogoMark(size: 40)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("欢迎使用 ScrCtl")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(DarkroomTheme.textPrimary)
+                    Text("一次性完成系统隐私授权，即可无干扰冻结截图、滚动长图与轻量录屏")
+                        .font(.system(size: 12.5))
+                        .foregroundStyle(DarkroomTheme.textSecondary)
+                }
+                Spacer()
+            }
+            .padding(.top, 8)
+
+            // Guided Flow Banner
+            if permissionManager.isGuidedFlowRunning, let current = permissionManager.guidedCurrentStep {
+                DarkroomCard(padding: 10) {
+                    HStack(spacing: 10) {
+                        ProgressView()
+                            .controlSize(.small)
+                            .tint(DarkroomTheme.accentAmber)
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("正在引导授权：\(current.title)")
+                                .font(.system(size: 12.5, weight: .semibold))
+                                .foregroundStyle(DarkroomTheme.accentAmber)
+                            Text("请在刚刚打开的系统设置中开启「ScrCtl」开关，完成后将自动跳往下一项。")
+                                .font(.system(size: 11.5))
+                                .foregroundStyle(DarkroomTheme.textSecondary)
+                        }
+                        Spacer()
+                        DarkroomSecondaryButton("跳过此项") {
+                            permissionManager.skipCurrentGuidedStep()
+                        }
+                    }
+                }
+            }
+
+            // Permission List
+            VStack(spacing: 8) {
+                ForEach(PermissionKind.allCases) { kind in
+                    PermissionRowView(
+                        kind: kind,
+                        isGranted: permissionManager.isGranted(kind),
+                        isCurrentGuided: permissionManager.guidedCurrentStep == kind,
+                        onAuthorize: {
+                            permissionManager.requestAndFocus(kind)
+                        }
+                    )
+                }
+            }
+
+            if permissionManager.anyPermissionPending {
+                Text("如系统设置中已开启「ScrCtl」但此处仍显示未授权，点击下方「重启刷新权限」即可生效；若列表未出现应用，可点击系统设置左下角 + 添加 /Applications/ScrCtl.app。")
+                    .font(.system(size: 11))
+                    .foregroundStyle(DarkroomTheme.textMuted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+
+            // Launch at login toggle
+            DarkroomCard(padding: 11) {
+                HStack {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("开机自动启动并常驻顶部状态栏")
+                            .font(.system(size: 13, weight: .medium))
+                            .foregroundStyle(DarkroomTheme.textPrimary)
+                        Text(launchManager.statusDescription)
+                            .font(.system(size: 11.5))
+                            .foregroundStyle(DarkroomTheme.textSecondary)
+                    }
+                    Spacer()
+                    Toggle("", isOn: $launchAtLogin)
+                        .labelsHidden()
+                        .toggleStyle(.switch)
+                        .tint(DarkroomTheme.accentAmber)
+                        .onChange(of: launchAtLogin) { _, newValue in
+                            _ = launchManager.setEnabled(newValue)
+                        }
+                }
+            }
+
+            HairlineDivider(.horizontal)
+
+            // Footer CTAs
+            HStack(spacing: 10) {
+                if !permissionManager.allCorePermissionsGranted {
+                    DarkroomPrimaryButton(
+                        permissionManager.isGuidedFlowRunning ? "重新定位当前权限" : "一键依次申请权限",
+                        systemImage: "arrow.up.right.square"
+                    ) {
+                        permissionManager.startSequentialGuidedFlow(includeOptional: true)
+                    }
+                }
+
+                if permissionManager.anyPermissionPending {
+                    DarkroomSecondaryButton("重启刷新权限", systemImage: "arrow.clockwise") {
+                        permissionManager.relaunchApp()
+                    }
+                } else {
+                    Button("刷新状态") {
+                        permissionManager.refresh()
+                    }
+                    .buttonStyle(.plain)
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(DarkroomTheme.textSecondary)
+                    .padding(.horizontal, 8)
+                }
+
+                Spacer()
+
+                if permissionManager.hasEssentialPermissions {
+                    DarkroomPrimaryButton("开始使用", systemImage: "checkmark", accent: DarkroomTheme.semanticConfirm, action: onDone)
+                } else {
+                    DarkroomSecondaryButton("稍后设置", action: onDone)
+                }
+            }
+        }
+        .padding(20)
+        .frame(width: 600)
+        .background(DarkroomTheme.bgCanvas)
+        .onAppear {
+            launchAtLogin = launchManager.isEnabled
+        }
+    }
+}
+
+private struct PermissionRowView: View {
+    let kind: PermissionKind
+    let isGranted: Bool
+    let isCurrentGuided: Bool
+    let onAuthorize: () -> Void
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ZStack {
+                RoundedRectangle(cornerRadius: 4, style: .continuous)
+                    .fill(isGranted ? DarkroomTheme.semanticConfirmSoft : DarkroomTheme.surfaceRaised)
+                    .frame(width: 30, height: 30)
+                Image(systemName: isGranted ? "checkmark" : "lock.shield")
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(isGranted ? DarkroomTheme.semanticConfirm : DarkroomTheme.accentAmber)
+            }
+
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 6) {
+                    Text(kind.title)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(DarkroomTheme.textPrimary)
+
+                    Text(kind.requirementBadge)
+                        .font(.system(size: 10.5, weight: .medium))
+                        .foregroundStyle(kind == .screenRecording ? DarkroomTheme.accentAmber : DarkroomTheme.textSecondary)
+                        .padding(.horizontal, 5)
+                        .padding(.vertical, 1.5)
+                        .background(
+                            RoundedRectangle(cornerRadius: 3, style: .continuous)
+                                .fill(kind == .screenRecording ? DarkroomTheme.accentAmberSoft : DarkroomTheme.surfaceRaised)
+                        )
+                }
+                Text(kind.description)
+                    .font(.system(size: 11.5))
+                    .foregroundStyle(DarkroomTheme.textSecondary)
+                    .lineLimit(2)
+            }
+
+            Spacer()
+
+            if isGranted {
+                Text("已授权")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(DarkroomTheme.semanticConfirm)
+                    .padding(.horizontal, 8)
+            } else {
+                DarkroomSecondaryButton("去授权", systemImage: "arrow.up.forward.app", tint: DarkroomTheme.accentAmber, action: onAuthorize)
+            }
+        }
+        .padding(11)
+        .background(
+            RoundedRectangle(cornerRadius: DarkroomTheme.panelRadius, style: .continuous)
+                .fill(DarkroomTheme.surfacePanel)
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: DarkroomTheme.panelRadius, style: .continuous)
+                .strokeBorder(isCurrentGuided ? DarkroomTheme.accentAmber : DarkroomTheme.borderHairline, lineWidth: isCurrentGuided ? 1.5 : 1)
+        )
+    }
+}
