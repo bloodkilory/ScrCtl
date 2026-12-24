@@ -922,6 +922,151 @@ struct LiveOverlayInteractionTests {
         #expect(selectedWindowID == win.windowID)
     }
 
+    @MainActor
+    @Test func recordingOverlayWindowModeDisallowsFreehandDragAndPlacesPromptBelowMenuBar() {
+        guard let screen = NSScreen.screens.first else {
+            Issue.record("No NSScreen available")
+            return
+        }
+        let frame = screen.frame
+        let primaryHeight = CoordinateConverter.primaryDisplayHeight()
+        let topSystemInset = max(screen.safeAreaInsets.top, max(0, screen.frame.maxY - screen.visibleFrame.maxY))
+
+        func sendMouse(_ panel: KeyableOverlayPanel, on canvas: RecordingSelectionCanvasView, type: NSEvent.EventType, at localPt: CGPoint) {
+            let winPt = canvas.convert(localPt, to: nil)
+            let event = NSEvent.mouseEvent(
+                with: type,
+                location: winPt,
+                modifierFlags: [],
+                timestamp: ProcessInfo.processInfo.systemUptime,
+                windowNumber: panel.windowNumber,
+                context: nil,
+                eventNumber: 1,
+                clickCount: 1,
+                pressure: type == .leftMouseUp ? 0.0 : 1.0
+            )!
+            panel.sendEvent(event)
+            RunLoop.main.run(until: Date().addingTimeInterval(0.02))
+        }
+
+        // 1. Window mode: prompt below status bar/notch, freehand drags rejected, click selects window, click outside clears
+        let winLocal = CGRect(x: 160, y: 180, width: 420, height: 280)
+        let winAppKit = CGRect(
+            x: frame.minX + winLocal.minX,
+            y: frame.minY + winLocal.minY,
+            width: winLocal.width,
+            height: winLocal.height
+        )
+        let win = WindowInfo(
+            windowID: 800_004,
+            ownerPID: 5004,
+            ownerName: "NoDragWindowApp",
+            title: "Main",
+            cgFrame: CoordinateConverter.appKitToCG(winAppKit, primaryDisplayHeight: primaryHeight),
+            appKitFrame: winAppKit,
+            layer: 0
+        )
+
+        let winBarModel = PreRecordBarModel(qualityPreset: .socialBalanced, capturesSystemAudio: true)
+        let winPanel = KeyableOverlayPanel(contentRect: frame)
+        let winCanvas = RecordingSelectionCanvasView(
+            frame: NSRect(origin: .zero, size: frame.size),
+            screen: screen,
+            displayID: CoordinateConverter.displayID(for: screen),
+            primaryDisplayHeight: primaryHeight,
+            mode: .window,
+            barModel: winBarModel,
+            initialWindows: [win]
+        )
+        var winStartCount = 0
+        winCanvas.onStartRecording = { _, _, _, _ in winStartCount += 1 }
+        winPanel.contentView = winCanvas
+        winPanel.orderFrontRegardless()
+        defer {
+            winPanel.orderOut(nil)
+            winPanel.close()
+        }
+
+        #expect(winCanvas.topPromptBadgeFrameForTesting.maxY <= frame.height - topSystemInset)
+
+        // Drag across empty space -> must NOT create a selection
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseDown, at: CGPoint(x: 40, y: 60))
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseDragged, at: CGPoint(x: 180, y: 200))
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseUp, at: CGPoint(x: 180, y: 200))
+        #expect(!winCanvas.hasSelection)
+        #expect(winCanvas.selectionRectForTesting == .zero)
+        #expect(winCanvas.barViewForTesting == nil || winCanvas.barViewForTesting?.isHidden == true)
+        winCanvas.triggerStartIfReady()
+        #expect(winStartCount == 0)
+
+        // Drag across the window (distance > 100pt) -> must NOT create a freehand selection or lock window
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseDown, at: CGPoint(x: winLocal.minX + 40, y: winLocal.minY + 40))
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseDragged, at: CGPoint(x: winLocal.maxX - 40, y: winLocal.maxY - 40))
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseUp, at: CGPoint(x: winLocal.maxX - 40, y: winLocal.maxY - 40))
+        #expect(!winCanvas.hasSelection)
+        #expect(winCanvas.selectionRectForTesting == .zero)
+        #expect(winCanvas.barViewForTesting == nil || winCanvas.barViewForTesting?.isHidden == true)
+        winCanvas.triggerStartIfReady()
+        #expect(winStartCount == 0)
+
+        // Simple click inside the window selects it cleanly and labels it as a window
+        let winCenter = CGPoint(x: winLocal.midX, y: winLocal.midY)
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseDown, at: winCenter)
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseUp, at: winCenter)
+        #expect(winCanvas.hasSelection)
+        #expect(winCanvas.selectionRectForTesting == winLocal)
+        #expect(winCanvas.selectionLabelTextForTesting.hasPrefix("录屏窗口 · "))
+
+        // Click outside the window in empty space clears selection
+        let emptyPt = CGPoint(x: 40, y: 60)
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseDown, at: emptyPt)
+        sendMouse(winPanel, on: winCanvas, type: .leftMouseUp, at: emptyPt)
+        #expect(!winCanvas.hasSelection)
+
+        // 2. Region mode: prompt below status bar/notch, dragging from inside top status bar works and labels as region
+        let regionBarModel = PreRecordBarModel(qualityPreset: .socialBalanced, capturesSystemAudio: true)
+        let regionPanel = KeyableOverlayPanel(contentRect: frame)
+        let regionCanvas = RecordingSelectionCanvasView(
+            frame: NSRect(origin: .zero, size: frame.size),
+            screen: screen,
+            displayID: CoordinateConverter.displayID(for: screen),
+            primaryDisplayHeight: primaryHeight,
+            mode: .region,
+            barModel: regionBarModel
+        )
+        var capturedRegionCGRect: CGRect?
+        regionCanvas.onStartRecording = { target, _, _, _ in
+            if case let .region(_, cgRect, _) = target {
+                capturedRegionCGRect = cgRect
+            }
+        }
+        regionPanel.contentView = regionCanvas
+        regionPanel.orderFrontRegardless()
+        defer {
+            regionPanel.orderOut(nil)
+            regionPanel.close()
+        }
+
+        #expect(regionCanvas.topPromptBadgeFrameForTesting.maxY <= frame.height - topSystemInset)
+
+        let dragStart = CGPoint(x: 200, y: frame.height - 8)
+        let dragEnd = CGPoint(x: 500, y: frame.height - 260)
+        sendMouse(regionPanel, on: regionCanvas, type: .leftMouseDown, at: dragStart)
+        sendMouse(regionPanel, on: regionCanvas, type: .leftMouseDragged, at: dragEnd)
+        sendMouse(regionPanel, on: regionCanvas, type: .leftMouseUp, at: dragEnd)
+        #expect(regionCanvas.hasSelection)
+        #expect(abs(regionCanvas.selectionRectForTesting.maxY - (frame.height - 8)) < 1.0)
+        #expect(regionCanvas.selectionLabelTextForTesting.hasPrefix("录屏区域 · "))
+
+        regionCanvas.triggerStartIfReady()
+        guard let regionCGRect = capturedRegionCGRect else {
+            Issue.record("Expected region recording target")
+            return
+        }
+        let expectedMinY = primaryHeight - (frame.minY + frame.height - 8)
+        #expect(abs(regionCGRect.minY - expectedMinY) < 1.0)
+    }
+
     private static func makeSolidImage(width: Int, height: Int, r: CGFloat, g: CGFloat, b: CGFloat) -> CGImage {
         let cs = CGColorSpaceCreateDeviceRGB()
         let ctx = CGContext(

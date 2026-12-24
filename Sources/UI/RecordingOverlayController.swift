@@ -419,6 +419,7 @@ public final class RecordingOverlayController {
 internal final class RecordingSelectionCanvasView: NSView {
     private enum Phase {
         case idle
+        case selectingWindow(start: CGPoint)
         case draggingNew(start: CGPoint)
         case selected
         case moving(offset: CGPoint)
@@ -470,6 +471,9 @@ internal final class RecordingSelectionCanvasView: NSView {
 
     var barViewForTesting: NSView? { barHostingView }
     var hoveredWindowForTesting: WindowInfo? { hoveredWindow }
+    var selectionRectForTesting: CGRect { selectionRect }
+    var topPromptBadgeFrameForTesting: CGRect { topPromptBadge.frame }
+    var selectionLabelTextForTesting: String { selectionLabelBadge.textForTesting }
 
     func applySelectionForTesting(_ rect: CGRect) {
         selectionRect = rect.intersection(bounds)
@@ -612,7 +616,8 @@ internal final class RecordingSelectionCanvasView: NSView {
 
     func triggerStartIfReady() {
         guard hasSelection else { return }
-        if mode == .window, let win = lockedWindow {
+        if mode == .window {
+            guard let win = lockedWindow else { return }
             onStartRecording?(
                 .window(windowInfo: win, screen: screen),
                 barModel.qualityPreset,
@@ -677,12 +682,14 @@ internal final class RecordingSelectionCanvasView: NSView {
 
         if showTopPrompt {
             let hint = mode == .window
-                ? "窗口录屏 · 移动鼠标高亮切换窗口，单击选定（支持拖拽框选 · Esc 退出）"
+                ? "窗口录屏 · 移动鼠标高亮切换窗口，单击选定（Esc 退出）"
                 : "拖拽选择要录制的屏幕区域（实时桌面不会冻结）"
             let promptSize = topPromptBadge.update(text: hint)
+            let topSystemInset = max(screen.safeAreaInsets.top, max(0, screen.frame.maxY - screen.visibleFrame.maxY))
+            let topMargin = max(20, topSystemInset + 14)
             topPromptBadge.frame = CGRect(
                 x: bounds.midX - promptSize.width / 2,
-                y: bounds.height - 54,
+                y: max(12, bounds.height - topMargin - promptSize.height),
                 width: promptSize.width,
                 height: promptSize.height
             )
@@ -709,7 +716,9 @@ internal final class RecordingSelectionCanvasView: NSView {
             }
 
             let label: String
-            if let win = (lockedWindow ?? hoveredWindow), !win.ownerName.isEmpty {
+            if let win = lockedWindow, !win.ownerName.isEmpty {
+                label = "录屏窗口 · \(win.ownerName) (\(Int(cutout.width)) × \(Int(cutout.height)))"
+            } else if isWindowHover, let win = hoveredWindow, !win.ownerName.isEmpty {
                 label = "录屏窗口 · \(win.ownerName) (\(Int(cutout.width)) × \(Int(cutout.height)))"
             } else {
                 label = "录屏区域 · \(Int(cutout.width)) × \(Int(cutout.height))"
@@ -797,6 +806,16 @@ internal final class RecordingSelectionCanvasView: NSView {
             return
         }
 
+        if mode == .window {
+            if case .selected = phase {
+                resetSelection()
+            }
+            phase = .selectingWindow(start: local)
+            barHostingView?.isHidden = true
+            updateOverlayVisuals()
+            return
+        }
+
         if case .selected = phase {
             if lockedWindow == nil, let handle = hitTestHandle(at: local) {
                 phase = .resizing(handle: handle, anchor: selectionRect)
@@ -811,6 +830,7 @@ internal final class RecordingSelectionCanvasView: NSView {
             resetSelection()
         }
 
+        hoveredWindow = nil
         phase = .draggingNew(start: local)
         selectionRect = CGRect(origin: local, size: .zero)
         barHostingView?.isHidden = true
@@ -848,15 +868,20 @@ internal final class RecordingSelectionCanvasView: NSView {
 
     override func mouseUp(with event: NSEvent) {
         switch phase {
-        case let .draggingNew(start):
+        case let .selectingWindow(start):
             let end = clamped(convert(event.locationInWindow, from: nil))
             let dist = hypot(end.x - start.x, end.y - start.y)
-            if dist < 5, mode == .window {
+            if dist < 8 {
                 let globalClickPt = CGPoint(
                     x: screen.frame.origin.x + end.x,
                     y: screen.frame.origin.y + end.y
                 )
-                let targetWin = hoveredWindow ?? WindowSnapshotService.hitTest(appKitPoint: globalClickPt, windows: cachedWindows)
+                let targetWin: WindowInfo? = {
+                    if let hovered = hoveredWindow, hovered.appKitFrame.contains(globalClickPt) {
+                        return hovered
+                    }
+                    return WindowSnapshotService.hitTest(appKitPoint: globalClickPt, windows: cachedWindows)
+                }()
                 if let win = targetWin {
                     let winLocal = localRect(fromAppKitGlobal: win.appKitFrame).intersection(bounds)
                     if !winLocal.isNull && winLocal.width >= 16 && winLocal.height >= 16 {
@@ -869,6 +894,9 @@ internal final class RecordingSelectionCanvasView: NSView {
                     }
                 }
             }
+            resetSelection()
+
+        case .draggingNew:
             if selectionRect.width >= 16 && selectionRect.height >= 16 {
                 commitReady()
             } else {
@@ -1044,7 +1072,7 @@ private struct PreRecordControlBarView: View {
                             )
                     }
                     .buttonStyle(.plain)
-                    .help(format.detailLabel)
+                    .darkroomTooltip(format.detailLabel)
                 }
             }
 
@@ -1072,7 +1100,7 @@ private struct PreRecordControlBarView: View {
                             )
                     }
                     .buttonStyle(.plain)
-                    .help(preset.detailLabel)
+                    .darkroomTooltip(preset.detailLabel)
                 }
             }
 
@@ -1108,7 +1136,7 @@ private struct PreRecordControlBarView: View {
                             RoundedRectangle(cornerRadius: 3, style: .continuous)
                                 .fill(DarkroomTheme.surfaceRaised.opacity(0.7))
                         )
-                        .help("GIF 无声音；超过 \(model.gifMaxDurationSeconds) 秒自动无缝改存 MP4")
+                        .darkroomTooltip("无声 · 超 \(model.gifMaxDurationSeconds)s 自动转 MP4")
                 }
             }
             .frame(width: 96, alignment: .center)
@@ -1146,6 +1174,7 @@ private final class OverlayPillBadgeView: NSView {
     private let style: Style
     private var text: String = ""
     private var cachedSize: CGSize = .zero
+    var textForTesting: String { text }
 
     private var textAttributes: [NSAttributedString.Key: Any] {
         switch style {
@@ -1261,7 +1290,7 @@ private struct ActiveRecordingBarView: View {
 
             DarkroomToolbarIconButton(
                 systemName: "xmark",
-                tooltip: "取消录屏（不保存） (Esc)",
+                tooltip: "取消录屏 (Esc)",
                 tint: DarkroomTheme.semanticDanger,
                 size: 26
             ) {

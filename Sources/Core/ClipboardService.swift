@@ -34,4 +34,13 @@ public enum ClipboardService {
         pasteboard.clearContents()
         return pasteboard.writeObjects([url as NSURL])
     }
+
+    /// Silently writes plain UTF-8 text to the general pasteboard without activating the app.
+    @MainActor
+    @discardableResult
+    public static func copyText(_ text: String) -> Bool {
+        let pasteboard = NSPasteboard.general
+        pasteboard.clearContents()
+        return pasteboard.setString(text, forType: .string)
+    }
 }

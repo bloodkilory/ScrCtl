@@ -109,6 +109,18 @@ public final class ScreenshotEditorWindowController: NSObject {
         sessions.count
     }
 
+    internal var activeSessionTextOverlayForTesting: LiveTextSelectionOverlayView? {
+        sessions.values.first?.textSelectionOverlayForTesting
+    }
+
+    internal var activeSessionToolbarModelForTesting: ToolbarViewModel? {
+        sessions.values.first?.toolbarModelForTesting
+    }
+
+    internal var activeSessionWindowForTesting: NSWindow? {
+        sessions.values.first?.windowForTesting
+    }
+
     private func nextCascadeOffset() -> CGPoint {
         let activeCount = sessions.count
         if activeCount == 0 {
@@ -167,12 +179,15 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
     private let backingScale: CGFloat
 
     private var annotationCanvas: AnnotationCanvasView?
+    private var textSelectionOverlay: LiveTextSelectionOverlayView?
     private var cropOverlay: ImageCropOverlayView?
     private var docContainer: CenteredDocumentView?
     private var scrollView: NSScrollView?
     private var toolbarModel: ToolbarViewModel?
     private var footerModel: EditorFooterViewModel?
     private var keyMonitor: Any?
+    private var ocrTask: Task<Void, Never>?
+    private var ocrGeneration: UInt64 = 0
     private var allowCloseWithoutPrompt = false
 
     private var zoomScale: CGFloat = 1.0
@@ -184,6 +199,10 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
     private let onDropImageURLs: (([URL]) -> Void)?
     private let onShowToast: ((String, String?, ToastHUDController.Tone, String?, (() -> Void)?) -> Void)?
     var onDidClose: (() -> Void)?
+
+    internal var textSelectionOverlayForTesting: LiveTextSelectionOverlayView? { textSelectionOverlay }
+    internal var toolbarModelForTesting: ToolbarViewModel? { toolbarModel }
+    internal var windowForTesting: NSWindow? { window }
 
     init(
         initialImage: CGImage,
@@ -282,6 +301,22 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
         canvas.referenceSize = refSize
         canvas.setBaseImage(history.currentBaseImage)
 
+        let textOverlay = LiveTextSelectionOverlayView(frame: canvas.bounds)
+        textOverlay.onAugmentContextMenu = { [weak self] menu in
+            guard let self else { return }
+            if !menu.items.isEmpty {
+                menu.addItem(.separator())
+            }
+            if let all = self.textSelectionOverlay?.allText, !all.isEmpty {
+                let copyAll = NSMenuItem(title: "复制全部文字", action: #selector(self.handleMenuCopyAllText), keyEquivalent: "")
+                copyAll.target = self
+                menu.addItem(copyAll)
+            }
+            let copyImg = NSMenuItem(title: "复制图片并关闭", action: #selector(self.handleMenuConfirmCopy), keyEquivalent: "")
+            copyImg.target = self
+            menu.addItem(copyImg)
+        }
+
         let crop = ImageCropOverlayView(frame: canvas.bounds)
         crop.imagePixelSize = CGSize(width: history.currentBaseImage.width, height: history.currentBaseImage.height)
         crop.isHidden = true
@@ -289,7 +324,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
             self?.applyCrop()
         }
 
-        let docClip = CenteredDocumentView(canvas: canvas, cropOverlay: crop)
+        let docClip = CenteredDocumentView(canvas: canvas, textOverlay: textOverlay, cropOverlay: crop)
         scroll.documentView = docClip
         docClip.updateCanvasLayout(minViewportSize: scroll.contentSize)
 
@@ -331,6 +366,10 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
                 self.exitCropMode()
             }
             self.annotationCanvas?.activeTool = tool
+            self.syncTextSelectionEnabled()
+        }
+        model.onCopyAllText = { [weak self] in
+            self?.copyAllRecognizedText()
         }
         model.onStyleChanged = { [weak canvas] style in
             canvas?.currentStyle = style
@@ -406,6 +445,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
         win.contentView = rootContainer
         self.window = win
         self.annotationCanvas = canvas
+        self.textSelectionOverlay = textOverlay
         self.cropOverlay = crop
         self.docContainer = docClip
         self.scrollView = scroll
@@ -414,6 +454,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
 
         syncWindowTitleAndDirtyFlag()
         installKeyMonitor()
+        startOCR(for: history.currentBaseImage)
 
         NSApp.activate(ignoringOtherApps: true)
         win.makeKeyAndOrderFront(nil)
@@ -446,9 +487,14 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
             NSEvent.removeMonitor(keyMonitor)
             self.keyMonitor = nil
         }
+        ocrTask?.cancel()
+        ocrTask = nil
+        DarkroomTooltipController.shared.hideImmediately()
+        textSelectionOverlay?.cleanup()
         let closingWindow = window
         window = nil
         annotationCanvas = nil
+        textSelectionOverlay = nil
         cropOverlay = nil
         docContainer = nil
         toolbarModel = nil
@@ -499,8 +545,13 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
             NSEvent.removeMonitor(keyMonitor)
             self.keyMonitor = nil
         }
+        ocrTask?.cancel()
+        ocrTask = nil
+        DarkroomTooltipController.shared.hideImmediately()
+        textSelectionOverlay?.cleanup()
         window = nil
         annotationCanvas = nil
+        textSelectionOverlay = nil
         cropOverlay = nil
         docContainer = nil
         toolbarModel = nil
@@ -514,7 +565,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
     private func installKeyMonitor() {
         keyMonitor = NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
             guard let self, let win = self.window, win.isKeyWindow else { return event }
-            if let first = win.firstResponder, first is NSTextView {
+            if let first = win.firstResponder as? NSTextView, first.isEditable {
                 return event
             }
             let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
@@ -526,6 +577,9 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
                 } else if self.toolbarModel?.activeTool != nil {
                     self.toolbarModel?.activeTool = nil
                     self.annotationCanvas?.activeTool = nil
+                    self.syncTextSelectionEnabled()
+                } else if self.textSelectionOverlay?.hasActiveSelection == true {
+                    self.textSelectionOverlay?.clearSelection()
                 } else {
                     self.requestCloseWindow()
                 }
@@ -563,9 +617,26 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
                 }
                 return nil
             }
+            if flags == .command && keyChar == "a" {
+                if self.toolbarModel?.isCropping != true,
+                   self.toolbarModel?.activeTool == nil,
+                   self.textSelectionOverlay?.selectAllText() == true {
+                    return nil
+                }
+            }
+            if flags == [.command, .shift] && keyChar == "c" {
+                if self.toolbarModel?.isCropping != true {
+                    self.copyAllRecognizedText()
+                }
+                return nil
+            }
             if flags == .command && keyChar == "c" {
                 if self.toolbarModel?.isCropping != true {
-                    self.triggerConfirmCopy()
+                    if let selected = self.textSelectionOverlay?.selectedText, !selected.isEmpty {
+                        self.copyRecognizedText(selected, isAll: false)
+                    } else {
+                        self.triggerConfirmCopy()
+                    }
                 }
                 return nil
             }
@@ -643,6 +714,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
         let ref = history.currentReferenceSize
         let newSize = CGSize(width: ref.width * clamped, height: ref.height * clamped)
         canvas.frame.size = newSize
+        textSelectionOverlay?.frame = canvas.frame
         cropOverlay?.frame = canvas.frame
         doc.updateCanvasLayout(minViewportSize: scroll.contentSize)
         footerModel?.zoomPercent = Double((clamped * 100).rounded())
@@ -671,11 +743,62 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
         crop.isHidden = false
         toolbarModel?.cropAspectRatio = .free
         toolbarModel?.isCropping = true
+        syncTextSelectionEnabled()
     }
 
     private func exitCropMode() {
         cropOverlay?.isHidden = true
         toolbarModel?.isCropping = false
+        syncTextSelectionEnabled()
+    }
+
+    // MARK: - Live Text OCR
+
+    private func syncTextSelectionEnabled() {
+        let enabled = (toolbarModel?.activeTool == nil && toolbarModel?.isCropping != true)
+        textSelectionOverlay?.isSelectionEnabled = enabled
+    }
+
+    private func startOCR(for image: CGImage) {
+        ocrGeneration &+= 1
+        let gen = ocrGeneration
+        ocrTask?.cancel()
+        textSelectionOverlay?.clearOCRResult()
+        toolbarModel?.hasRecognizedText = false
+
+        ocrTask = Task { @MainActor [weak self] in
+            let result = await ImageOCRService.analyze(image: image)
+            guard !Task.isCancelled, let self, self.ocrGeneration == gen else { return }
+            self.textSelectionOverlay?.applyOCRResult(result)
+            self.syncTextSelectionEnabled()
+            self.toolbarModel?.hasRecognizedText = result.hasText
+        }
+    }
+
+    private func copyAllRecognizedText() {
+        guard let all = textSelectionOverlay?.allText, !all.isEmpty else { return }
+        copyRecognizedText(all, isAll: true)
+    }
+
+    private func copyRecognizedText(_ text: String, isAll: Bool) {
+        ClipboardService.copyText(text)
+        let trimmed = text.replacingOccurrences(of: "\n", with: " ")
+        let preview = trimmed.count > 26 ? String(trimmed.prefix(26)) + "…" : trimmed
+        onShowToast?(
+            isAll ? "已复制全部识别文字" : "已复制选中文字",
+            "\(text.count) 字 · \(preview)",
+            .success,
+            nil,
+            nil
+        )
+    }
+
+    @objc private func handleMenuCopyAllText() {
+        copyAllRecognizedText()
+    }
+
+    @objc private func handleMenuConfirmCopy() {
+        triggerConfirmCopy()
     }
 
     private func applyCrop() {
@@ -744,10 +867,14 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
             toolbarModel?.applyRecommendedSizing(forLogicalSize: ref)
         }
         canvas.frame.size = CGSize(width: ref.width * zoomScale, height: ref.height * zoomScale)
+        textSelectionOverlay?.frame = canvas.frame
         cropOverlay?.frame = canvas.frame
         doc.updateCanvasLayout(minViewportSize: scroll.contentSize)
 
         syncUIStateFromHistory()
+        if refitZoom {
+            startOCR(for: img)
+        }
     }
 
     private func syncUIStateFromHistory() {
@@ -922,15 +1049,22 @@ private final class EditorDropContainerView: NSView {
 
 private final class CenteredDocumentView: NSView {
     private let canvas: AnnotationCanvasView
+    private let textOverlay: LiveTextSelectionOverlayView
     private let cropOverlay: ImageCropOverlayView
 
     override var isFlipped: Bool { true }
 
-    init(canvas: AnnotationCanvasView, cropOverlay: ImageCropOverlayView) {
+    init(
+        canvas: AnnotationCanvasView,
+        textOverlay: LiveTextSelectionOverlayView,
+        cropOverlay: ImageCropOverlayView
+    ) {
         self.canvas = canvas
+        self.textOverlay = textOverlay
         self.cropOverlay = cropOverlay
         super.init(frame: canvas.bounds)
         addSubview(canvas)
+        addSubview(textOverlay)
         addSubview(cropOverlay)
         canvas.layer?.borderWidth = 1
         canvas.layer?.borderColor = DarkroomTheme.nsBorderHairline.cgColor
@@ -939,6 +1073,11 @@ private final class CenteredDocumentView: NSView {
     @available(*, unavailable)
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+
+    override func mouseDown(with event: NSEvent) {
+        textOverlay.clearSelection()
+        super.mouseDown(with: event)
     }
 
     func updateCanvasLayout(minViewportSize: CGSize) {
@@ -952,6 +1091,8 @@ private final class CenteredDocumentView: NSView {
             y: max(pad, (docH - bottomClearance - canvas.frame.height) / 2 + pad * 0.5)
         )
         canvas.frame.origin = canvasOrigin
+        textOverlay.frame = canvas.frame
+        textOverlay.syncGeometry()
         cropOverlay.frame = canvas.frame
     }
 }
@@ -1073,7 +1214,7 @@ private struct EditorFooterMetadataSwiftUI: View {
                         RoundedRectangle(cornerRadius: 4, style: .continuous)
                             .strokeBorder(DarkroomTheme.borderHairline, lineWidth: 1)
                     )
-                    .help("缩放至适应窗口 (⌘0)")
+                    .darkroomTooltip("适应窗口 (⌘0)")
 
                     Menu {
                         Button("适应窗口 (⌘0)") { onZoomToFit() }

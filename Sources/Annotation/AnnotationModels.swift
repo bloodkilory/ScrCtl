@@ -19,7 +19,7 @@ public enum AnnotationTool: String, CaseIterable, Identifiable, Sendable {
         case .ellipse: return "椭圆"
         case .line: return "直线"
         case .arrow: return "箭头"
-        case .freehand: return "画笔（温和曲线平滑）"
+        case .freehand: return "画笔"
         case .mosaic: return "马赛克"
         case .text: return "文字"
         }

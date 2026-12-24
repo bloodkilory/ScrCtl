@@ -71,6 +71,8 @@ targets:
       - sdk: ServiceManagement.framework
       - sdk: ApplicationServices.framework
       - sdk: CoreImage.framework
+      - sdk: Vision.framework
+      - sdk: VisionKit.framework
 
   ScrCtlTests:
     type: bundle.unit-test

@@ -164,6 +164,18 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
                     onCancel: { [weak self] in
                         self?.freezeEngine.clearPrefetchedContent()
                     },
+                    onCopyText: { [weak self] text, isAll in
+                        let trimmed = text.replacingOccurrences(of: "\n", with: " ")
+                        let preview = trimmed.count > 26 ? String(trimmed.prefix(26)) + "…" : trimmed
+                        let overlayTopLevel = NSWindow.Level(rawValue: NSWindow.Level.screenSaver.rawValue + 1)
+                        self?.toastHUD.show(
+                            title: isAll ? "已复制全部识别文字" : "已复制选中文字",
+                            subtitle: "\(text.count) 字 · \(preview)",
+                            tone: .success,
+                            duration: 2.0,
+                            level: overlayTopLevel
+                        )
+                    },
                     captureWindowImage: { [weak self] win, scale in
                         await self?.freezeEngine.captureWindowImage(windowInfo: win, scaleFactor: scale)
                     }
@@ -347,6 +359,16 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             },
             onCopy: { [weak self] img in
                 self?.copyImageSilently(img)
+            },
+            onCopyText: { [weak self] text, isAll in
+                let trimmed = text.replacingOccurrences(of: "\n", with: " ")
+                let preview = trimmed.count > 26 ? String(trimmed.prefix(26)) + "…" : trimmed
+                self?.toastHUD.show(
+                    title: isAll ? "已复制全部识别文字" : "已复制选中文字",
+                    subtitle: "\(text.count) 字 · \(preview)",
+                    tone: .success,
+                    duration: 2.0
+                )
             }
         )
     }

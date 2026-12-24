@@ -191,7 +191,10 @@ public struct DarkroomToolbarIconButton: View {
     }
 
     public var body: some View {
-        Button(action: action) {
+        Button {
+            DarkroomTooltipController.shared.hideImmediately()
+            action()
+        } label: {
             Image(systemName: systemName)
                 .font(.system(size: 13.5, weight: isSelected ? .semibold : .regular))
                 .foregroundStyle(iconColor)
@@ -209,7 +212,7 @@ public struct DarkroomToolbarIconButton: View {
         .buttonStyle(.plain)
         .disabled(!isEnabled)
         .onHover { isHovered = $0 }
-        .help(tooltip)
+        .darkroomTooltip(tooltip)
     }
 
     private var iconColor: Color {

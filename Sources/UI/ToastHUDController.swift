@@ -22,6 +22,7 @@ public final class ToastHUDController {
         tone: Tone = .success,
         actionTitle: String? = nil,
         duration: TimeInterval = 2.6,
+        level: NSWindow.Level = .floating,
         onAction: (() -> Void)? = nil
     ) {
         dismissTask?.cancel()
@@ -54,7 +55,7 @@ public final class ToastHUDController {
             height: fit.height
         )
 
-        let hud = NonActivatingHUDPanel(contentRect: frame, level: .floating, ignoresMouseEvents: false)
+        let hud = NonActivatingHUDPanel(contentRect: frame, level: level, ignoresMouseEvents: false)
         HostedPanelContent.attach(host, size: fit, to: hud)
         hud.alphaValue = 0
         hud.orderFrontRegardless()

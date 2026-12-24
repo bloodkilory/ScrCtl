@@ -27,6 +27,13 @@ public final class KeyableOverlayPanel: NSPanel {
     public override var canBecomeKey: Bool { true }
     public override var canBecomeMain: Bool { true }
 
+    public override func sendEvent(_ event: NSEvent) {
+        if (event.type == .leftMouseDown || event.type == .rightMouseDown) && !isKeyWindow {
+            makeKey()
+        }
+        super.sendEvent(event)
+    }
+
     public override func cancelOperation(_ sender: Any?) {
         onEscapeKey?()
     }
@@ -42,6 +49,7 @@ public final class NonActivatingHUDPanel: NSPanel {
             backing: .buffered,
             defer: false
         )
+        isFloatingPanel = true
         self.level = level
         self.ignoresMouseEvents = ignoresMouseEvents
         collectionBehavior = [.canJoinAllSpaces, .fullScreenAuxiliary, .stationary, .ignoresCycle]
@@ -49,7 +57,6 @@ public final class NonActivatingHUDPanel: NSPanel {
         backgroundColor = .clear
         hasShadow = !ignoresMouseEvents
         hidesOnDeactivate = false
-        isFloatingPanel = true
         becomesKeyOnlyIfNeeded = true
         isReleasedWhenClosed = false
     }

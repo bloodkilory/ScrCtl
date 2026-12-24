@@ -261,6 +261,7 @@ public final class FreezeCaptureOverlayController {
     private var onCompletePin: ((CGImage, CGRect) -> Void)?
     private var onStartScroll: ((ScrollLaunchRequest) -> Void)?
     private var onCancel: (() -> Void)?
+    private var onCopyText: ((String, Bool) -> Void)?
 
     public init(shortcutManager: ShortcutManager? = nil) {
         self.shortcutManager = shortcutManager
@@ -278,6 +279,7 @@ public final class FreezeCaptureOverlayController {
         onCompletePin: @escaping (CGImage, CGRect) -> Void,
         onStartScroll: @escaping (ScrollLaunchRequest) -> Void,
         onCancel: @escaping () -> Void,
+        onCopyText: ((String, Bool) -> Void)? = nil,
         captureWindowImage: ((WindowInfo, CGFloat) async -> CGImage?)? = nil
     ) {
         dismiss(restoreFocus: false)
@@ -294,6 +296,7 @@ public final class FreezeCaptureOverlayController {
         self.onCompletePin = onCompletePin
         self.onStartScroll = onStartScroll
         self.onCancel = onCancel
+        self.onCopyText = onCopyText
 
         for (displayID, capture) in session.displays {
             let panel = KeyableOverlayPanel(contentRect: capture.screenFrame)
@@ -322,6 +325,10 @@ public final class FreezeCaptureOverlayController {
             }
             canvas.onCancel = { [weak self] in
                 self?.cancel()
+            }
+            canvas.onCopyText = { [weak self] text, isAll in
+                ClipboardService.copyText(text)
+                self?.onCopyText?(text, isAll)
             }
 
             panel.onEscapeKey = { [weak canvas] in
@@ -371,6 +378,7 @@ public final class FreezeCaptureOverlayController {
     }
 
     public func dismiss(restoreFocus: Bool = true) {
+        DarkroomTooltipController.shared.hideImmediately()
         shortcutManager?.unregisterSessionKeys()
         if let keyMonitor {
             NSEvent.removeMonitor(keyMonitor)
@@ -379,6 +387,9 @@ public final class FreezeCaptureOverlayController {
         if let mouseMonitor {
             NSEvent.removeMonitor(mouseMonitor)
             self.mouseMonitor = nil
+        }
+        for canvas in canvasViews.values {
+            canvas.cleanupOCR()
         }
         for panel in panels.values {
             panel.orderOut(nil)
@@ -438,8 +449,9 @@ public final class FreezeCaptureOverlayController {
     }
 
     private func handleLocalKeyDown(_ event: NSEvent) -> Bool {
-        // Let active NSTextView handle typing & IME cleanly
-        if let firstResponder = NSApp.keyWindow?.firstResponder, firstResponder is NSTextView {
+        // Let active editable annotation NSTextView handle typing & IME cleanly,
+        // without letting read-only VisionKit selection views bypass Cmd+C / Esc handling.
+        if let firstResponder = NSApp.keyWindow?.firstResponder as? NSTextView, firstResponder.isEditable {
             return false
         }
 
@@ -466,7 +478,24 @@ public final class FreezeCaptureOverlayController {
             activeCanvas?.triggerSave()
             return true
         }
+        if flags == .command && event.charactersIgnoringModifiers?.lowercased() == "a" {
+            if activeCanvas?.selectAllRecognizedText() == true {
+                return true
+            }
+        }
+        if flags == [.command, .shift] && event.charactersIgnoringModifiers?.lowercased() == "c" {
+            if let all = activeCanvas?.allRecognizedText(), !all.isEmpty {
+                ClipboardService.copyText(all)
+                onCopyText?(all, true)
+                return true
+            }
+        }
         if flags == .command && event.charactersIgnoringModifiers?.lowercased() == "c" {
+            if let selected = activeCanvas?.selectedRecognizedText(), !selected.isEmpty {
+                ClipboardService.copyText(selected)
+                onCopyText?(selected, false)
+                return true
+            }
             activeCanvas?.triggerConfirm()
             return true
         }
@@ -548,6 +577,7 @@ internal final class FreezeOverlayCanvasView: NSView {
     var onPin: ((CGImage, CGRect) -> Void)?
     var onScrollCapture: ((FreezeCaptureOverlayController.ScrollLaunchRequest) -> Void)?
     var onCancel: (() -> Void)?
+    var onCopyText: ((String, Bool) -> Void)?
     var onRequestWindowImage: ((WindowInfo, CGFloat) async -> CGImage?)?
 
     private var phase: SelectionPhase = .idle
@@ -561,6 +591,11 @@ internal final class FreezeOverlayCanvasView: NSView {
     private var isAwaitingExport = false
 
     private let annotationCanvas = AnnotationCanvasView(showsBaseImage: false)
+    private let textSelectionOverlay: LiveTextSelectionOverlayView
+    private var ocrTask: Task<Void, Never>?
+    private var ocrGeneration: UInt64 = 0
+    private var lastOCRSelectionRect: CGRect = .null
+    private var lastOCRUsedLockedWindow = false
     private let toolbarModel = ToolbarViewModel(showScrollButton: true, showPinButton: true, showsDragHandle: true)
     private var toolbarHostingView: NSHostingView<FloatingToolbarView>?
     private var toolbarLayoutConstraints: [NSLayoutConstraint] = []
@@ -604,11 +639,17 @@ internal final class FreezeOverlayCanvasView: NSView {
         frame: NSRect,
         capture: FrozenDisplayCapture,
         windows: [WindowInfo],
-        mode: FreezeCaptureOverlayController.Mode
+        mode: FreezeCaptureOverlayController.Mode,
+        preferLiveTextOverlay: Bool = true
     ) {
         self.capture = capture
         self.windows = windows
         self.mode = mode
+        self.textSelectionOverlay = LiveTextSelectionOverlayView(
+            frame: .zero,
+            trackingImageView: nil,
+            preferLiveTextOverlay: preferLiveTextOverlay
+        )
         super.init(frame: frame)
         wantsLayer = true
         setupLayers()
@@ -705,6 +746,44 @@ internal final class FreezeOverlayCanvasView: NSView {
     }
 
     private func setupSubsystems() {
+        textSelectionOverlay.wantsLayer = true
+        textSelectionOverlay.layer?.zPosition = 3.5
+        textSelectionOverlay.isHidden = true
+        textSelectionOverlay.shouldAllowBeginAtLocalPoint = { [weak self] localPoint in
+            guard let self, case .selected = self.phase, self.toolbarModel.activeTool == nil else {
+                return false
+            }
+            let canvasPoint = self.convert(localPoint, from: self.textSelectionOverlay)
+            if self.hitTestHandle(at: canvasPoint) != nil {
+                return false
+            }
+            if let host = self.toolbarHostingView,
+               !host.isHidden,
+               !self.isToolbarHiddenForDrawing,
+               host.frame.insetBy(dx: -4, dy: -4).contains(canvasPoint) {
+                return false
+            }
+            return true
+        }
+        textSelectionOverlay.onAugmentContextMenu = { [weak self] menu in
+            guard let self else { return }
+            if !menu.items.isEmpty {
+                menu.addItem(.separator())
+            }
+            if let all = self.allRecognizedText(), !all.isEmpty {
+                let item = NSMenuItem(title: "复制全部文字", action: #selector(self.handleMenuCopyAllText), keyEquivalent: "")
+                item.target = self
+                menu.addItem(item)
+            }
+            let copyImg = NSMenuItem(title: "复制截图并关闭", action: #selector(self.handleMenuConfirmCopy), keyEquivalent: "")
+            copyImg.target = self
+            menu.addItem(copyImg)
+            let pinItem = NSMenuItem(title: "贴图置顶到桌面", action: #selector(self.handleMenuPin), keyEquivalent: "")
+            pinItem.target = self
+            menu.addItem(pinItem)
+        }
+        addSubview(textSelectionOverlay)
+
         annotationCanvas.wantsLayer = true
         annotationCanvas.layer?.zPosition = 4
         annotationCanvas.isHidden = true
@@ -720,7 +799,11 @@ internal final class FreezeOverlayCanvasView: NSView {
         toolbarModel.onSelectTool = { [weak self] tool in
             guard let self else { return }
             self.annotationCanvas.activeTool = tool
+            self.textSelectionOverlay.isSelectionEnabled = (tool == nil)
             self.window?.invalidateCursorRects(for: self)
+        }
+        toolbarModel.onCopyAllText = { [weak self] in
+            self?.copyAllRecognizedText()
         }
         toolbarModel.onStyleChanged = { [weak self] style in
             self?.annotationCanvas.currentStyle = style
@@ -790,8 +873,46 @@ internal final class FreezeOverlayCanvasView: NSView {
     }
 
     override func resetCursorRects() {
+        let shouldYieldSelectionCursor: Bool = {
+            guard case .selected = phase,
+                  toolbarModel.activeTool == nil,
+                  textSelectionOverlay.hasRecognizedText,
+                  hasSelection else {
+                return false
+            }
+            return true
+        }()
+
+        if !shouldYieldSelectionCursor {
+            for region in plannedCursorRegions() {
+                addCursorRect(region.rect, cursor: region.cursor.nsCursor)
+            }
+            return
+        }
+
+        // Keep crosshair outside selectionRect and arrow on toolbar, while letting Live Text
+        // show its native I-beam cursor over recognized text inside selectionRect.
+        let excludedSelection = selectionRect.intersection(bounds)
         for region in plannedCursorRegions() {
-            addCursorRect(region.rect, cursor: region.cursor.nsCursor)
+            if region.cursor == .arrow {
+                addCursorRect(region.rect, cursor: .arrow)
+                continue
+            }
+            let r = region.rect
+            if !r.intersects(excludedSelection) {
+                addCursorRect(r, cursor: .crosshair)
+                continue
+            }
+            let cut = r.intersection(excludedSelection)
+            let strips = [
+                CGRect(x: r.minX, y: r.minY, width: r.width, height: cut.minY - r.minY),
+                CGRect(x: r.minX, y: cut.maxY, width: r.width, height: r.maxY - cut.maxY),
+                CGRect(x: r.minX, y: cut.minY, width: cut.minX - r.minX, height: cut.height),
+                CGRect(x: cut.maxX, y: cut.minY, width: r.maxX - cut.maxX, height: cut.height),
+            ]
+            for strip in strips where strip.width > 0 && strip.height > 0 {
+                addCursorRect(strip, cursor: .crosshair)
+            }
         }
     }
 
@@ -825,9 +946,77 @@ internal final class FreezeOverlayCanvasView: NSView {
     var toolbarViewForTesting: NSView? { toolbarHostingView }
     var toolbarModelForTesting: ToolbarViewModel { toolbarModel }
     var annotationCanvasForTesting: AnnotationCanvasView { annotationCanvas }
+    var textSelectionOverlayForTesting: LiveTextSelectionOverlayView { textSelectionOverlay }
     var toolbarPlanForTesting: ToolbarPlacement.Plan? { currentToolbarPlan }
     var isToolbarHiddenForDrawingForTesting: Bool { isToolbarHiddenForDrawing }
     var hasManualToolbarPositionForTesting: Bool { hasManualToolbarPosition }
+
+    var hasActiveTextSelection: Bool {
+        textSelectionOverlay.hasActiveSelection
+    }
+
+    func selectedRecognizedText() -> String? {
+        textSelectionOverlay.selectedText
+    }
+
+    func allRecognizedText() -> String? {
+        textSelectionOverlay.allText
+    }
+
+    @discardableResult
+    func selectAllRecognizedText() -> Bool {
+        guard case .selected = phase, toolbarModel.activeTool == nil else { return false }
+        return textSelectionOverlay.selectAllText()
+    }
+
+    func clearTextSelection() {
+        textSelectionOverlay.clearSelection()
+    }
+
+    func copyAllRecognizedText() {
+        guard let all = allRecognizedText(), !all.isEmpty else { return }
+        onCopyText?(all, true)
+    }
+
+    func cleanupOCR() {
+        ocrTask?.cancel()
+        ocrTask = nil
+        textSelectionOverlay.cleanup()
+    }
+
+    internal func applyOCRResultForTesting(_ result: PinnedImageOCRResult) {
+        ocrTask?.cancel()
+        ocrTask = nil
+        textSelectionOverlay.isSelectionEnabled = (toolbarModel.activeTool == nil)
+        textSelectionOverlay.applyOCRResult(result)
+        textSelectionOverlay.isHidden = !hasSelection
+        toolbarModel.hasRecognizedText = result.hasText
+        window?.invalidateCursorRects(for: self)
+    }
+
+    internal func shouldRouteToTextOverlay(at local: CGPoint, modifierFlags: NSEvent.ModifierFlags = NSEvent.modifierFlags) -> Bool {
+        guard case .selected = phase,
+              toolbarModel.activeTool == nil,
+              !textSelectionOverlay.isHidden,
+              selectionRect.contains(local),
+              hitTestHandle(at: local) == nil else {
+            return false
+        }
+        let overlayPoint = textSelectionOverlay.convert(local, from: self)
+        return textSelectionOverlay.hasText(at: overlayPoint, modifierFlags: modifierFlags)
+    }
+
+    @objc private func handleMenuCopyAllText() {
+        copyAllRecognizedText()
+    }
+
+    @objc private func handleMenuConfirmCopy() {
+        triggerConfirm()
+    }
+
+    @objc private func handleMenuPin() {
+        triggerPin()
+    }
 
     func applySelectionForTesting(_ rect: CGRect) {
         selectionRect = rect.intersection(bounds)
@@ -836,6 +1025,7 @@ internal final class FreezeOverlayCanvasView: NSView {
 
     func resetSelection() {
         clearLockedWindowImage()
+        cancelAndClearOCR()
         annotationCanvas.cancelActiveDrawingIfNeeded()
         setDrawingOverlayObscurationHidden(false, animated: false)
         hasManualToolbarPosition = false
@@ -846,12 +1036,14 @@ internal final class FreezeOverlayCanvasView: NSView {
         selectionRect = .zero
         hoveredWindow = nil
         toolbarModel.activeTool = nil
+        toolbarModel.hasRecognizedText = false
         toolbarModel.expandsSubbarUpward = false
         toolbarModel.isUsingAutoStrokeWidth = true
         toolbarModel.isUsingAutoFontSize = true
         annotationCanvas.activeTool = nil
         annotationCanvas.document.clear()
         annotationCanvas.isHidden = true
+        textSelectionOverlay.isHidden = true
         toolbarHostingView?.isHidden = true
         updateOverlayVisuals()
     }
@@ -862,7 +1054,12 @@ internal final class FreezeOverlayCanvasView: NSView {
             annotationCanvas.cancelActiveTextIfNeeded()
             return
         }
+        if textSelectionOverlay.hasActiveSelection {
+            textSelectionOverlay.clearSelection()
+            return
+        }
         clearLockedWindowImage()
+        cancelAndClearOCR()
         onCancel?()
     }
 
@@ -1154,6 +1351,7 @@ internal final class FreezeOverlayCanvasView: NSView {
             if let handle = hitTestHandle(at: local) {
                 annotationCanvas.cancelActiveDrawingIfNeeded()
                 annotationCanvas.commitActiveTextIfNeeded()
+                cancelAndClearOCR()
                 setDrawingOverlayObscurationHidden(false, animated: false)
                 clearLockedWindowImage()
                 phase = .resizing(handle: handle, anchorRect: selectionRect)
@@ -1172,6 +1370,7 @@ internal final class FreezeOverlayCanvasView: NSView {
                     triggerConfirm()
                     return
                 }
+                textSelectionOverlay.clearSelection()
                 setDrawingOverlayObscurationHidden(false, animated: false)
                 clearLockedWindowImage()
                 phase = .movingSelection(offsetFromOrigin: CGPoint(x: local.x - selectionRect.minX, y: local.y - selectionRect.minY))
@@ -1209,6 +1408,9 @@ internal final class FreezeOverlayCanvasView: NSView {
             var origin = CGPoint(x: local.x - offset.x, y: local.y - offset.y)
             origin.x = min(max(0, origin.x), max(0, bounds.width - selectionRect.width))
             origin.y = min(max(0, origin.y), max(0, bounds.height - selectionRect.height))
+            if origin != selectionRect.origin {
+                cancelAndClearOCR()
+            }
             selectionRect.origin = origin
             updateAnnotationCanvasFrame()
             updateOverlayVisuals()
@@ -1277,6 +1479,9 @@ internal final class FreezeOverlayCanvasView: NSView {
             if toolbarModel.activeTool != nil, !annotationCanvas.isHidden, annotationCanvas.frame.contains(local) {
                 return annotationCanvas.hitTest(local) ?? annotationCanvas
             }
+            if shouldRouteToTextOverlay(at: local), let textHit = textSelectionOverlay.hitTest(local) {
+                return textHit
+            }
         }
         return self
     }
@@ -1287,20 +1492,67 @@ internal final class FreezeOverlayCanvasView: NSView {
         dragStartToolbarFrame = nil
         didMoveToolbarDuringDrag = false
         setDrawingOverlayObscurationHidden(false, animated: false)
-        if let rawCropped = cropRawSelectionImage() {
+        let rawCropped = cropRawSelectionImage()
+        if let rawCropped {
             annotationCanvas.setBaseImage(rawCropped)
         }
         updateAnnotationCanvasFrame()
         toolbarModel.applyRecommendedSizing(forLogicalSize: selectionRect.size)
         annotationCanvas.currentStyle = toolbarModel.style
         annotationCanvas.isHidden = false
+        textSelectionOverlay.isHidden = false
+        textSelectionOverlay.isSelectionEnabled = (toolbarModel.activeTool == nil)
         layoutToolbar()
         toolbarHostingView?.isHidden = false
         updateOverlayVisuals()
+
+        let usingLockedWindow = (lockedWindowImage != nil)
+        if let rawCropped,
+           (lastOCRSelectionRect != selectionRect || lastOCRUsedLockedWindow != usingLockedWindow || !textSelectionOverlay.hasRecognizedText) {
+            startOCRForSelection(image: rawCropped, selectionRect: selectionRect, usingLockedWindow: usingLockedWindow)
+        }
     }
 
     private func updateAnnotationCanvasFrame() {
         annotationCanvas.frame = selectionRect
+        textSelectionOverlay.frame = selectionRect
+        textSelectionOverlay.syncGeometry()
+    }
+
+    private func cancelAndClearOCR() {
+        ocrGeneration &+= 1
+        ocrTask?.cancel()
+        ocrTask = nil
+        lastOCRSelectionRect = .null
+        lastOCRUsedLockedWindow = false
+        textSelectionOverlay.clearOCRResult()
+        textSelectionOverlay.isHidden = true
+        toolbarModel.hasRecognizedText = false
+    }
+
+    private func startOCRForSelection(image: CGImage, selectionRect: CGRect, usingLockedWindow: Bool) {
+        ocrGeneration &+= 1
+        let gen = ocrGeneration
+        ocrTask?.cancel()
+        lastOCRSelectionRect = selectionRect
+        lastOCRUsedLockedWindow = usingLockedWindow
+        textSelectionOverlay.clearOCRResult()
+        toolbarModel.hasRecognizedText = false
+
+        ocrTask = Task { @MainActor [weak self] in
+            let result = await ImageOCRService.analyze(image: image)
+            guard !Task.isCancelled,
+                  let self,
+                  self.ocrGeneration == gen,
+                  case .selected = self.phase else {
+                return
+            }
+            self.textSelectionOverlay.isSelectionEnabled = (self.toolbarModel.activeTool == nil)
+            self.textSelectionOverlay.applyOCRResult(result)
+            self.textSelectionOverlay.isHidden = false
+            self.toolbarModel.hasRecognizedText = result.hasText
+            self.window?.invalidateCursorRects(for: self)
+        }
     }
 
     private func layoutToolbar() {
@@ -1368,6 +1620,7 @@ internal final class FreezeOverlayCanvasView: NSView {
     private func setDrawingOverlayObscurationHidden(_ hidden: Bool, animated: Bool = true) {
         guard let host = toolbarHostingView else { return }
         if hidden {
+            DarkroomTooltipController.shared.hideImmediately()
             let shouldHideToolbar = !host.isHidden && ToolbarPlacement.shouldHideDuringDrawing(
                 toolbarFrame: host.frame,
                 selectionRect: selectionRect
@@ -1571,6 +1824,9 @@ internal final class FreezeOverlayCanvasView: NSView {
             self.lockedWindowLayer.isHidden = false
             self.annotationCanvas.setBaseImage(aligned)
             self.updateOverlayVisuals()
+            if case .selected = self.phase {
+                self.startOCRForSelection(image: aligned, selectionRect: self.selectionRect, usingLockedWindow: true)
+            }
             return aligned
         }
     }
