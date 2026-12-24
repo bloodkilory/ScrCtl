@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ScrCtl — 免费开源的 macOS 截图、标注、滚动长图与录屏工具</title>
-  <meta name="description" content="ScrCtl 是一款免费开源（MIT）的原生 macOS 截图、标注、滚动长图、桌面贴图与 MP4/GIF 录屏工具，采用 Swift 原生开发，兼容 Apple Silicon 与 Intel，可轻量替代 Shottr、CleanShot X 与 Snipaste。">
+  <title>ScrCtl — 免费开源的 macOS 截图、离线实况识字、滚动长图与录屏工具</title>
+  <meta name="description" content="ScrCtl 是一款免费开源（MIT）的原生 macOS 截图、离线实况选字、标注、滚动长图、自由拖动桌面贴图与 MP4/GIF 录屏工具，采用 Swift 原生开发，兼容 Apple Silicon 与 Intel，可轻量替代 Shottr、CleanShot X 与 Snipaste。">
   <meta name="robots" content="index,follow">
   <meta name="google-site-verification" content="henlv9jiIny6wpVTFhJEP964qOBI176NJPRI8Uti5VU">
   <meta name="theme-color" content="#141312">
@@ -64,11 +64,12 @@
         },
         "featureList": [
           "多显示器瞬时冻结截图与无遮挡窗口取景",
-          "智能外置悬浮操作栏，支持拖拽挪位与绘制时自动隐藏",
+          "基于 VisionKit 的离线实况文字识别，截图完成页、桌面贴图与图片编辑器均支持直接鼠标划选复制文字",
+          "智能外置悬浮操作栏，支持拖拽挪位、绘制时自动隐藏与克制快捷键悬浮说明",
           "温和曲线平滑画笔、矩形、椭圆、箭头、实时马赛克与无底框文字标注",
-          "滚动长图自动拼接与桌面贴图置顶",
+          "滚动长图自动拼接与跨多屏自由拖动桌面贴图置顶",
           "区域与窗口实时录屏，支持 MP4 压缩与 GIF 静止帧合并并自动复制文件",
-          "本地图片多窗口裁剪、90度旋转与标注编辑"
+          "本地图片多窗口裁剪、90度旋转、标注与同步实况识字"
         ]
       },
       {
@@ -129,6 +130,7 @@
         <span class="brand-ver squircle-badge">v1.0.0</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
+        <a href="#showcase">真机截图</a>
         <a href="#features">核心功能</a>
         <a href="#compare">定位对照</a>
         <a href="#shortcuts">快捷键</a>
@@ -147,9 +149,9 @@
             <span class="eyebrow-dot circle-dot"></span>
             <span>MIT 开源免费 · 原生 Swift 6 · 仅 2.3 MB</span>
           </div>
-          <h1>顺手的 macOS 开源截图、长图与录屏工具</h1>
+          <h1>顺手的 macOS 开源截图、识字与录屏工具</h1>
           <p class="hero-desc">
-            常驻菜单栏，基于系统原生 <code>ScreenCaptureKit</code> 构建。集瞬时冻结多屏截图、不挡画面的外置操作栏、温和曲线平滑画笔、滚动长图、桌面贴图、MP4 / GIF 录屏与本地图片编辑于一体，零订阅、无 Electron。
+            常驻菜单栏，基于系统原生 <code>ScreenCaptureKit</code> 与离线 <code>VisionKit</code> 构建。集瞬时冻结多屏截图、三端直接鼠标划选识字、不挡画面的外置操作栏、温和曲线平滑画笔、滚动长图、跨屏自由拖动桌面贴图、MP4 / GIF 录屏与本地图片编辑于一体，零订阅、无 Electron。
           </p>
           <div class="cta-row">
             <a class="btn-primary squircle-button" href="https://github.com/bloodkilory/ScrCtl/releases/download/v1.0.0/ScrCtl-1.0.0-macOS-universal.dmg">
@@ -169,12 +171,68 @@
         </div>
 
         <figure class="hero-stage squircle-panel" style="margin: 0;">
-          <img src="assets/og-preview.png" width="1200" height="630" alt="ScrCtl 暗房取景框、外置悬浮操作栏与手绘曲线标注界面展示">
+          <a href="assets/screenshot-capture.png" target="_blank" rel="noopener">
+            <img src="assets/screenshot-capture.png" width="1600" height="1000" alt="ScrCtl macOS 真机实拍 — 冻结截图、温和曲线平滑标注、外置悬浮操作栏与离线实况选字">
+          </a>
           <figcaption class="stage-caption">
-            <span>VIEWFINDER · OUTSIDE TOOLBAR</span>
+            <span>REAL MACOS UI · CAPTURE &amp; LIVE TEXT</span>
             <span>⌘⇧A / ⌘⇧W / ⌘⇧D / ⌘⇧Z</span>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <div class="container">
+        <div class="section-kicker">Real-Machine Screenshots</div>
+        <h2>macOS 真机界面预览</h2>
+        <p class="section-lead">覆盖截图框选与标注、MP4 / GIF 实时录屏、桌面贴图实况划选文字与本地图片多窗口编辑，点击任意真机图可查看 1600×1000 高清原图。</p>
+
+        <div class="showcase-grid">
+          <article class="showcase-card squircle-card">
+            <a class="showcase-shot" href="assets/screenshot-recording.png" target="_blank" rel="noopener">
+              <img src="assets/screenshot-recording.png" width="1600" height="1000" loading="lazy" alt="ScrCtl 实时区域录屏选区与 MP4/GIF 预备条真机截图">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">01 / LIVE RECORDING · MP4 &amp; GIF</div>
+              <h3>实时录屏选区与 MP4 / GIF 预备条</h3>
+              <p>不冻结实时桌面即可精细框选录屏区域，预备条一键切换 MP4 或 GIF 动图、1080p 社交标准 / 1440p 高清画质及系统声音，按钮附克制悬浮提示。</p>
+            </div>
+          </article>
+
+          <article class="showcase-card squircle-card">
+            <a class="showcase-shot" href="assets/screenshot-recording-active.png" target="_blank" rel="noopener">
+              <img src="assets/screenshot-recording-active.png" width="1600" height="1000" loading="lazy" alt="ScrCtl 录屏进行中红色录制框与底部悬浮控制条真机截图">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">02 / ACTIVE RECORDING HUD</div>
+              <h3>录屏进行中边界提示与悬浮停止条</h3>
+              <p>录制过程中以清晰红框标示画面范围，底部轻量悬浮条实时计时；按 <code>Enter</code> 立即结束保存，自动压缩并把文件复制到剪贴板随时粘贴发送。</p>
+            </div>
+          </article>
+
+          <article class="showcase-card squircle-card">
+            <a class="showcase-shot" href="assets/screenshot-pin-ocr.png" target="_blank" rel="noopener">
+              <img src="assets/screenshot-pin-ocr.png" width="1600" height="1000" loading="lazy" alt="ScrCtl 桌面贴图自由拖动与 Apple VisionKit 离线实况选字真机截图">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">03 / PIN &amp; OFFLINE LIVE TEXT OCR</div>
+              <h3>桌面贴图自由拖动 + 离线实况选字</h3>
+              <p>截图一键 Pin 到桌面置顶，支持跨多显示器任意位置拖动摆放与 25%–300% 滚轮缩放；直接用鼠标拖选图片文字按 <code>⌘C</code> 复制，或 <code>⇧⌘C</code> 提取全文。</p>
+            </div>
+          </article>
+
+          <article class="showcase-card squircle-card">
+            <a class="showcase-shot" href="assets/screenshot-editor.png" target="_blank" rel="noopener">
+              <img src="assets/screenshot-editor.png" width="1600" height="1000" loading="lazy" alt="ScrCtl 本地图片与长截图多窗口编辑界面真机截图">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">04 / LOCAL IMAGE EDITOR</div>
+              <h3>本地图片 &amp; 长截图多窗口无损编辑</h3>
+              <p>原生暗房独立编辑窗口支持交互式裁剪、90° 旋转、矢量标注、打码与同步实况识字；<code>⌘S</code> 安全覆写原图，<code>⇧⌘S</code> 另存副本，也可一键重新 Pin 回桌面。</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -204,9 +262,9 @@
           </article>
 
           <article class="feature-card squircle-card">
-            <div class="feature-index">04 / SCROLL &amp; PIN</div>
-            <h3>滚动长图拼接与桌面贴图置顶</h3>
-            <p>选区后一键开启滚动长图，边滚动边实时拼接长页面并进入编辑器；任意截图均可一键贴图置顶在桌面，随时对照代码、文档与设计稿。</p>
+            <div class="feature-index">04 / LIVE TEXT OCR &amp; PIN</div>
+            <h3>离线实况选字与自由拖动桌面贴图</h3>
+            <p>内置离线 <code>VisionKit</code> 文字识别，截图完成页、桌面贴图与图片编辑器均可直接鼠标划选复制（<code>⌘C</code> / <code>⇧⌘C</code>）；贴图支持跨多屏任意拖动摆放与滚动长图拼接。</p>
           </article>
 
           <article class="feature-card squircle-card">
@@ -254,14 +312,20 @@
                 <td>多数支持</td>
               </tr>
               <tr>
+                <td>离线实况选字 / OCR 识字</td>
+                <td class="col-scrctl"><strong>支持（截图页 / 贴图 / 编辑器均支持直接划选）</strong></td>
+                <td>仅「预览」内支持</td>
+                <td>部分付费版或单独工具支持</td>
+              </tr>
+              <tr>
                 <td>滚动长图拼接</td>
                 <td class="col-scrctl">支持</td>
                 <td>不支持</td>
                 <td>仅部分付费或专用工具支持</td>
               </tr>
               <tr>
-                <td>桌面贴图置顶</td>
-                <td class="col-scrctl">支持</td>
+                <td>桌面贴图置顶与跨屏拖动</td>
+                <td class="col-scrctl"><strong>支持（任意拖动 + 缩放 + 划选文字）</strong></td>
                 <td>不支持</td>
                 <td>需单独贴图软件或付费套件</td>
               </tr>
@@ -329,20 +393,20 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><kbd>Enter</kbd> / <kbd>⌘C</kbd></td>
-                  <td>完成并复制到剪贴板（录屏中按 Enter 保存停止）</td>
+                  <td><kbd>⌘C</kbd> / <kbd>⇧⌘C</kbd></td>
+                  <td>智能复制选区文字或图片 / 复制图中全部文字（离线 OCR）</td>
+                </tr>
+                <tr>
+                  <td><kbd>Enter</kbd> / <kbd>⌘A</kbd></td>
+                  <td>完成并复制图片（录屏中停止保存） / 全选识别文字</td>
                 </tr>
                 <tr>
                   <td><kbd>⌘S</kbd> / <kbd>⇧⌘S</kbd></td>
                   <td>保存原图 / 另存为副本</td>
                 </tr>
                 <tr>
-                  <td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td>
-                  <td>撤销 / 重做</td>
-                </tr>
-                <tr>
-                  <td><kbd>⌘L</kbd> / <kbd>⌘R</kbd> / <kbd>[</kbd> <kbd>]</kbd></td>
-                  <td>左旋或右旋 90° / 微调笔触与字号</td>
+                  <td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd> / <kbd>⌘L</kbd> <kbd>⌘R</kbd></td>
+                  <td>撤销与重做 / 左旋或右旋 90°</td>
                 </tr>
               </tbody>
             </table>
@@ -365,6 +429,10 @@
           <details class="faq-item squircle-card" open>
             <summary>首次打开提示“无法验证开发者”怎么处理？</summary>
             <p>当前社区正式版采用 ad-hoc 签名，尚未经过 Apple Developer ID 公证。尝试打开一次后，前往「系统设置 → 隐私与安全性 → 仍要打开」单独允许 ScrCtl 运行即可，无需关闭 Gatekeeper。</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>如何在截图后或桌面贴图上直接选取复制文字？</summary>
+            <p>框选截图完成、Pin 到桌面，或在本地图片编辑器中打开图片后，ScrCtl 会通过本机 <code>VisionKit</code> 自动离线识别中英文文字。未开启画笔/形状标注工具时，直接把鼠标移到文字上拖选并按 <code>⌘C</code> 即可复制选中文本；未选文字时按 <code>⌘C</code> 仍会复制整张图片，按 <code>⇧⌘C</code> 可一键复制全文。</p>
           </details>
           <details class="faq-item squircle-card">
             <summary>如何在 Mac 上截取滚动长图？</summary>

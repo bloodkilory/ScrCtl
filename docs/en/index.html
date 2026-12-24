@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ScrCtl — Free Open-Source macOS Screenshot, Annotation &amp; Screen Recorder</title>
-  <meta name="description" content="Free, open-source (MIT) native macOS screenshot, annotation, scrolling capture, desktop pin, and MP4/GIF screen recorder. Built with Swift &amp; ScreenCaptureKit for Apple Silicon and Intel — a lightweight alternative to Shottr, CleanShot X, and Snipaste.">
+  <title>ScrCtl — Free Open-Source macOS Screenshot, Offline Live Text OCR &amp; Screen Recorder</title>
+  <meta name="description" content="Free, open-source (MIT) native macOS screenshot, offline Live Text OCR, annotation, scrolling capture, freely draggable desktop pin, and MP4/GIF screen recorder. Built with Swift, ScreenCaptureKit &amp; VisionKit for Apple Silicon and Intel.">
   <meta name="robots" content="index,follow">
   <meta name="google-site-verification" content="henlv9jiIny6wpVTFhJEP964qOBI176NJPRI8Uti5VU">
   <meta name="theme-color" content="#141312">
@@ -64,11 +64,12 @@
         },
         "featureList": [
           "Instant multi-display freeze screenshots and unobstructed window capture",
-          "Outside-first smart floating toolbar with drag-to-move and auto-hide while drawing",
+          "Offline VisionKit Live Text OCR with direct mouse text selection on capture overlays, desktop pins, and the image editor",
+          "Outside-first smart floating toolbar with drag-to-move, auto-hide while drawing, and compact shortcut hover tooltips",
           "Gentle Shottr-style freehand curve smoothing, shapes, arrows, pixel mosaic, and frameless text",
-          "Scrolling screenshot stitching and always-on-top desktop pins",
+          "Scrolling screenshot stitching and freely draggable always-on-top desktop pins",
           "Live region and window screen recording to compressed MP4 or GIF with clipboard auto-copy",
-          "Multi-window local image editor with interactive crop, 90-degree rotation, and unified undo/redo"
+          "Multi-window local image editor with interactive crop, 90-degree rotation, OCR, and unified undo/redo"
         ]
       },
       {
@@ -129,6 +130,7 @@
         <span class="brand-ver squircle-badge">v1.0.0</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#showcase">Screenshots</a>
         <a href="#features">Features</a>
         <a href="#compare">Comparison</a>
         <a href="#shortcuts">Shortcuts</a>
@@ -147,9 +149,9 @@
             <span class="eyebrow-dot circle-dot"></span>
             <span>MIT Open-Source · Native Swift 6 · 2.3 MB</span>
           </div>
-          <h1>Fast, open-source screenshot &amp; screen recorder for macOS</h1>
+          <h1>Fast, open-source screenshot, OCR &amp; screen recorder for macOS</h1>
           <p class="hero-desc">
-            Built natively with Swift, AppKit, and <code>ScreenCaptureKit</code> — zero Electron, zero subscriptions. Freeze multi-display screenshots, unobstructed window capture, unobtrusive outside toolbar, gentle freehand smoothing, scrolling capture, desktop pins, MP4/GIF recording, and local image editing in one menu bar app.
+            Built natively with Swift, AppKit, <code>ScreenCaptureKit</code>, and offline <code>VisionKit</code> — zero Electron, zero subscriptions. Freeze multi-display screenshots, select Live Text right on captures and pins, mark up with gentle curve smoothing, stitch scrolling screenshots, record MP4/GIF, and edit local images in one quiet menu bar app.
           </p>
           <div class="cta-row">
             <a class="btn-primary squircle-button" href="https://github.com/bloodkilory/ScrCtl/releases/download/v1.0.0/ScrCtl-1.0.0-macOS-universal.dmg">
@@ -169,12 +171,68 @@
         </div>
 
         <figure class="hero-stage squircle-panel" style="margin: 0;">
-          <img src="../assets/og-preview.png" width="1200" height="630" alt="ScrCtl darkroom viewfinder frame with outside floating toolbar and smooth freehand annotation">
+          <a href="../assets/screenshot-capture.png" target="_blank" rel="noopener">
+            <img src="../assets/screenshot-capture.png" width="1600" height="1000" alt="ScrCtl real macOS screenshot — freeze capture, smooth freehand markup, outside floating toolbar, offline Live Text OCR and tooltips">
+          </a>
           <figcaption class="stage-caption">
-            <span>VIEWFINDER · OUTSIDE TOOLBAR</span>
+            <span>REAL MACOS UI · CAPTURE &amp; LIVE TEXT</span>
             <span>⌘⇧A / ⌘⇧W / ⌘⇧D / ⌘⇧Z</span>
           </figcaption>
         </figure>
+      </div>
+    </section>
+
+    <section id="showcase">
+      <div class="container">
+        <div class="section-kicker">Real-Machine Screenshots</div>
+        <h2>Captured straight from macOS</h2>
+        <p class="section-lead">Real interface captures covering screenshot markup, live MP4/GIF screen recording, freely draggable desktop pins with Live Text selection, and local image editing. Click any image for full 1600×1000 resolution.</p>
+
+        <div class="showcase-grid">
+          <article class="showcase-card squircle-card">
+            <a class="showcase-shot" href="../assets/screenshot-recording.png" target="_blank" rel="noopener">
+              <img src="../assets/screenshot-recording.png" width="1600" height="1000" loading="lazy" alt="ScrCtl live region screen recording selection and MP4/GIF pre-record bar">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">01 / LIVE RECORDING · MP4 &amp; GIF</div>
+              <h3>Live Region Selection &amp; MP4 / GIF Bar</h3>
+              <p>Frame any region without freezing the live desktop. Switch between MP4 and GIF, 1080p social or 1440p HD presets, and system audio in one compact bar with restrained hover tooltips.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card squircle-card">
+            <a class="showcase-shot" href="../assets/screenshot-recording-active.png" target="_blank" rel="noopener">
+              <img src="../assets/screenshot-recording-active.png" width="1600" height="1000" loading="lazy" alt="ScrCtl active screen recording perimeter frame and live HUD stop bar">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">02 / ACTIVE RECORDING HUD</div>
+              <h3>Live Recording Perimeter &amp; Floating HUD</h3>
+              <p>A crisp red border tracks the active recording area while the compact floating HUD displays live elapsed time. Press <code>Enter</code> to stop, save, and copy the file straight to your clipboard.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card squircle-card">
+            <a class="showcase-shot" href="../assets/screenshot-pin-ocr.png" target="_blank" rel="noopener">
+              <img src="../assets/screenshot-pin-ocr.png" width="1600" height="1000" loading="lazy" alt="ScrCtl freely draggable desktop pin with Apple VisionKit Live Text selection">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">03 / PIN &amp; OFFLINE LIVE TEXT OCR</div>
+              <h3>Freely Draggable Pin + Live Text Selection</h3>
+              <p>Pin any screenshot above all windows and drag it freely anywhere across displays with 25%–300% scroll zoom. Drag right across text to copy with <code>⌘C</code>, or extract all text via <code>⇧⌘C</code>.</p>
+            </div>
+          </article>
+
+          <article class="showcase-card squircle-card">
+            <a class="showcase-shot" href="../assets/screenshot-editor.png" target="_blank" rel="noopener">
+              <img src="../assets/screenshot-editor.png" width="1600" height="1000" loading="lazy" alt="ScrCtl multi-window local image and long screenshot editor">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">04 / LOCAL IMAGE EDITOR</div>
+              <h3>Multi-Window Local Image &amp; Long Capture Editor</h3>
+              <p>Native darkroom editor with interactive crop, 90° rotate, vector markup, mosaic, and automatic Live Text OCR. Save in place with <code>⌘S</code>, save a copy with <code>⇧⌘S</code>, or pin back to your desktop.</p>
+            </div>
+          </article>
+        </div>
       </div>
     </section>
 
@@ -204,9 +262,9 @@
           </article>
 
           <article class="feature-card squircle-card">
-            <div class="feature-index">04 / SCROLL &amp; PIN</div>
-            <h3>Scrolling Capture &amp; Desktop Pins</h3>
-            <p>Select any scrollable area to stitch long web pages or chats live into one tall screenshot. Pin any screenshot above all windows as a floating reference card.</p>
+            <div class="feature-index">04 / LIVE TEXT OCR &amp; PIN</div>
+            <h3>Offline Live Text OCR &amp; Draggable Pins</h3>
+            <p>Native offline <code>VisionKit</code> text selection works on capture overlays, desktop pins, and the image editor (<code>⌘C</code> / <code>⇧⌘C</code>). Drag pinned cards freely across displays or stitch scrolling screenshots.</p>
           </article>
 
           <article class="feature-card squircle-card">
@@ -254,14 +312,20 @@
                 <td>Supported by most</td>
               </tr>
               <tr>
+                <td>Offline Live Text OCR Selection</td>
+                <td class="col-scrctl"><strong>Yes (Capture overlay, pins &amp; editor)</strong></td>
+                <td>Preview app only</td>
+                <td>Paid tier or separate app</td>
+              </tr>
+              <tr>
                 <td>Scrolling Screenshot Stitching</td>
                 <td class="col-scrctl">Yes</td>
                 <td>No</td>
                 <td>Select paid tools</td>
               </tr>
               <tr>
-                <td>Pin Screenshot to Desktop</td>
-                <td class="col-scrctl">Yes</td>
+                <td>Freely Draggable Desktop Pin</td>
+                <td class="col-scrctl"><strong>Yes (multi-display drag + zoom + OCR)</strong></td>
                 <td>No</td>
                 <td>Separate app or paid suite</td>
               </tr>
@@ -329,20 +393,20 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><kbd>Enter</kbd> / <kbd>⌘C</kbd></td>
-                  <td>Copy annotated image to clipboard (or stop &amp; save recording)</td>
+                  <td><kbd>⌘C</kbd> / <kbd>⇧⌘C</kbd></td>
+                  <td>Smart copy selected text or image / Copy all recognized text (OCR)</td>
+                </tr>
+                <tr>
+                  <td><kbd>Enter</kbd> / <kbd>⌘A</kbd></td>
+                  <td>Finish &amp; copy image (or stop recording) / Select all recognized text</td>
                 </tr>
                 <tr>
                   <td><kbd>⌘S</kbd> / <kbd>⇧⌘S</kbd></td>
                   <td>Save original file / Save a copy</td>
                 </tr>
                 <tr>
-                  <td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd></td>
-                  <td>Undo / Redo</td>
-                </tr>
-                <tr>
-                  <td><kbd>⌘L</kbd> / <kbd>⌘R</kbd> / <kbd>[</kbd> <kbd>]</kbd></td>
-                  <td>Rotate 90° left or right / Nudge stroke or font size</td>
+                  <td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd> / <kbd>⌘L</kbd> <kbd>⌘R</kbd></td>
+                  <td>Undo &amp; Redo / Rotate 90° left or right</td>
                 </tr>
               </tbody>
             </table>
@@ -365,6 +429,10 @@
           <details class="faq-item squircle-card" open>
             <summary>macOS says the developer cannot be verified on first launch?</summary>
             <p>Community builds are ad-hoc signed rather than notarized with an Apple Developer ID. After opening ScrCtl once, go to <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> to allow it without disabling Gatekeeper.</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>How do I select and copy text from a screenshot or desktop pin?</summary>
+            <p>After selecting a capture region, pinning a screenshot to your desktop, or opening an image in the editor, ScrCtl runs Apple's on-device <code>VisionKit</code> offline OCR automatically. When no drawing tool is active, drag over any text and press <code>⌘C</code> to copy just the text (with no selection, <code>⌘C</code> copies the image), or press <code>⇧⌘C</code> to copy all recognized text at once.</p>
           </details>
           <details class="faq-item squircle-card">
             <summary>How do I take a scrolling screenshot on macOS?</summary>

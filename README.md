@@ -1,6 +1,6 @@
 <p align="center"><img src="Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" alt="ScrCtl macOS 截图与录屏工具图标"></p>
 <h1 align="center">ScrCtl</h1>
-<p align="center"><b>免费开源的原生 macOS 截图、标注、滚动长图、桌面贴图与录屏工具</b><br>Free &amp; open-source native macOS screenshot, annotation, scrolling capture, pin &amp; screen recorder (MP4 / GIF).</p>
+<p align="center"><b>免费开源的原生 macOS 截图、离线实况识字、标注、滚动长图、桌面贴图与录屏工具</b><br>Free &amp; open-source native macOS screenshot, offline Live Text OCR, annotation, scrolling capture, pin &amp; screen recorder (MP4 / GIF).</p>
 <p align="center">
 <img src="https://img.shields.io/badge/macOS-15%2B-111827?logo=apple&logoColor=white" alt="macOS 15+">
 <img src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-06b6d4" alt="Universal binary">
@@ -8,43 +8,80 @@
 <a href="https://github.com/bloodkilory/ScrCtl/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-F59E0B" alt="Latest Release v1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8b5cf6" alt="MIT License"></a>
 </p>
-<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="https://bloodkilory.github.io/ScrCtl/">项目主页</a> · <a href="#安装">安装下载</a> · <a href="#功能亮点">功能亮点</a> · <a href="#常见问题">常见问题</a></p>
+<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="https://bloodkilory.github.io/ScrCtl/">项目主页</a> · <a href="#真机界面预览">真机截图</a> · <a href="#安装">安装下载</a> · <a href="#功能亮点">功能亮点</a> · <a href="#常见问题">常见问题</a></p>
 
 <p align="center">
-<a href="https://bloodkilory.github.io/ScrCtl/"><img src="docs/assets/og-preview.png" width="760" alt="ScrCtl — macOS 开源截图、标注、滚动长图、贴图与 MP4/GIF 录屏工具概览"></a>
+<a href="docs/assets/screenshot-capture.png"><img src="docs/assets/screenshot-capture.png" width="840" alt="ScrCtl 真机界面 — 冻结截图、温和曲线平滑标注、外置悬浮操作栏与离线实况选字"></a>
+<br><sub>macOS 真机实拍：多屏瞬时冻结截图 · 温和曲线平滑标注 · 外置智能操作栏 · 离线实况识字与克制悬浮提示</sub>
 </p>
 
 ---
 
-**ScrCtl** 是一款常驻 macOS 菜单栏的**免费开源（MIT）**原生截屏、标注与录屏软件，完全采用 Swift + AppKit / SwiftUI 和系统原生 `ScreenCaptureKit` 构建，无 Electron、无订阅、无遥测追踪。
+**ScrCtl** 是一款常驻 macOS 菜单栏的**免费开源（MIT）**原生截屏、识字、标注与录屏软件，完全采用 Swift 6 + AppKit / SwiftUI、系统原生 `ScreenCaptureKit` 与离线 `VisionKit` 构建，无 Electron、无订阅、无遥测追踪。
 
-如果你在寻找一款比 macOS 系统自带截图更顺手，或希望用免费开源方案替代 **Shottr、CleanShot X、Snipaste** 的日常截图与录屏工作流，ScrCtl 将**多屏冻结截图、无遮挡窗口取景、矢量标注与马赛克、滚动长图拼接、桌面贴图、MP4 / GIF 录屏**以及**本地图片编辑**集成在仅约 2.3 MB 的轻量通用安装包内。
+如果你在寻找一款比 macOS 系统自带截图更顺手，或希望用免费开源方案替代 **Shottr、CleanShot X、Snipaste** 的日常截图与录屏工作流，ScrCtl 将**多屏冻结截图、无遮挡窗口取景、离线实况文字识别（截图页 / 贴图 / 编辑器均支持直接划选复制）、矢量标注与马赛克、滚动长图拼接、可跨屏自由拖动的桌面贴图、MP4 / GIF 录屏**以及**本地图片多窗口编辑**集成在仅约 2.3 MB 的轻量通用安装包内。
 
-**v1.0.0 正式版**：支持 Apple Silicon（M1 / M2 / M3 / M4）与 Intel 双架构通用安装包；截图悬浮操作栏智能停靠在框外，支持拖拽挪位与划线/拉选框时自动隐藏；画笔采用温和曲线平滑，忠实保留自然手绘感。[立即下载 v1.0.0](https://github.com/bloodkilory/ScrCtl/releases/tag/v1.0.0) · [English Documentation](README.en.md)
+**最新版本说明**：支持 Apple Silicon（M1 / M2 / M3 / M4）与 Intel 双架构通用安装包；最新 `main` 分支已新增**离线实况选字（截图完成页 / 桌面贴图 / 图片编辑器三端可用）**、**桌面贴图跨多屏自由拖动**与**工具栏克制悬浮说明与快捷键徽标**。[下载 Release 安装包](https://github.com/bloodkilory/ScrCtl/releases/latest) · [查看在线主页](https://bloodkilory.github.io/ScrCtl/) · [English Documentation](README.en.md)
+
+## 真机界面预览
+
+以下均为 macOS 真机实拍界面，完整呈现截图、MP4 / GIF 录屏、桌面贴图实况选字与本地图片编辑体验：
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/assets/screenshot-recording.png"><img src="docs/assets/screenshot-recording.png" alt="ScrCtl 实时区域录屏选区与 MP4/GIF 预备操作条"></a>
+      <br><b>实时区域 / 窗口录屏（MP4 &amp; GIF）</b><br>
+      <sub>选区不冻结实时桌面，预备条一键切换 MP4 / GIF、1080p 社交标准 / 1440p 高清画质与系统声音，按钮配克制悬浮提示。</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/assets/screenshot-recording-active.png"><img src="docs/assets/screenshot-recording-active.png" alt="ScrCtl 录屏进行中边界红框与实时计时悬浮控制条"></a>
+      <br><b>录屏进行中悬浮控制条</b><br>
+      <sub>清晰红框标记录制范围，底部轻量悬浮条实时计时；按 <code>Enter</code> 立即结束保存并自动复制视频文件到剪贴板。</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/assets/screenshot-pin-ocr.png"><img src="docs/assets/screenshot-pin-ocr.png" alt="ScrCtl 桌面贴图自由拖动与 Apple VisionKit 离线实况划选文字"></a>
+      <br><b>桌面贴图自由拖动 + 离线实况选字</b><br>
+      <sub>Pin 到桌面后跨多屏任意拖动摆放；直接鼠标划选图片文字按 <code>⌘C</code> 复制，或点 <code>⇧⌘C</code> 一键提取全文。</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/assets/screenshot-editor.png"><img src="docs/assets/screenshot-editor.png" alt="ScrCtl 本地图片与长截图多窗口编辑界面"></a>
+      <br><b>本地图片 &amp; 长截图多窗口编辑</b><br>
+      <sub>独立深色暗房窗口支持裁剪、90° 旋转、矢量标注、打码与同步实况识字；<code>⌘S</code> 安全覆写原图，<code>⇧⌘S</code> 另存副本。</sub>
+    </td>
+  </tr>
+</table>
 
 ## 功能亮点
 
 - **瞬时冻结多屏截图与无遮挡窗口取景**：按下快捷键立即冻结多显示器画面，轻松定格悬停菜单与瞬态界面；窗口模式自动高亮悬停窗口，并在后台抓取不被其他窗口遮挡的干净画面。
-- **不挡画面的智能悬浮操作栏**：
+- **离线实况文字识别（Live Text OCR）**：基于系统原生 `VisionKit`（含 `Vision` 自动兜底），全程本地离线识别中英文，**无需联网**：
+  - **三端均可直接鼠标划选**：无论是在**截图完成后的选区页面**、**Pin 到桌面的贴图窗口**，还是**本地图片 / 长截图编辑器**中，均可直接用鼠标拖选任意文字并按 `⌘C` 复制（未选文字时 `⌘C` 自动回退为复制图片），按 `⇧⌘C` 一键复制全部文字，按 `⌘A` 全选识别文字。
+  - **标注与选字无缝协同**：未选中标注工具时自由划选文字；切换任意画笔/形状工具立即进入标注，互不抢鼠标事件。
+- **不挡画面的智能悬浮操作栏与克制悬浮提示**：
   - 自动按 **选区下方 → 上方 → 右外侧 → 左外侧 → 紧凑外置** 的顺序优先将操作栏放在截图框外，最大限度减少遮挡。
   - 全屏或最大化窗口截图被迫落入框内时，**按下鼠标划线或拉选框即自动淡出隐藏，松手立即恢复**；操作栏最左侧提供拖拽抓手，可随时拖到屏幕任意角落，双击抓手一键复位。
+  - 所有工具栏按钮均配备克制小巧的暗房风格悬浮说明与快捷键徽标（自动避开屏幕边缘与二级样式栏）。
 - **顺手的标注工具与温和曲线平滑**：
   - 内置矩形、椭圆、直线、箭头、画笔、实时像素马赛克与纯透明无底框文字输入（原生兼容中文输入法）。
   - **Shottr 风格温和曲线平滑**：画笔松手仅滤除鼠标/触控板抖动并轻度顺滑曲线，忠实保留手绘圈、下划线、方框与打勾的自然轮廓和拐角，不强行替换成死板几何图形。
   - **无极滑块与智能笔触匹配**：根据截图或图片尺寸自动匹配默认笔触粗细和文字字号，同时支持无极滑块拖动、鼠标滚轮微调与一键恢复自动推荐。
-- **滚动长图拼接与桌面贴图**：框选长页面区域后点击滚动按钮，滚动鼠标即可自动实时拼接长图并进入编辑；截图或编辑结果一键贴图置顶到桌面，方便对照代码、文档与设计稿。
+- **滚动长图拼接与自由拖动桌面贴图**：框选长页面区域后点击滚动按钮，滚动鼠标即可自动实时拼接长图并进入编辑；截图或编辑结果一键 Pin 到桌面置顶显示，**支持跨多显示器任意位置拖动摆放**、滚轮 25%–300% 等比缩放、双击复制图片，以及直接划选复制文字。
 - **实时区域 / 窗口录屏（MP4 & GIF）**：录屏选区不冻结实时桌面；内置「社交标准（1080p）」与「高清画质（1440p）」两档 H.264 压缩预设、系统声音录制以及 GIF 静止帧自动合并（超时自动无缝改存 MP4）；停止录屏后自动复制文件到剪贴板，可直接粘贴到微信、飞书、Slack 等聊天软件。
-- **轻量本地图片编辑**：集成到访达右键「打开方式」（不抢占系统默认「预览」），支持多窗口与拖放打开 PNG / JPG / WebP / HEIC / TIFF / BMP / GIF（首帧）/ ICO / AVIF，自动处理 EXIF 方向，支持交互式裁剪、90° 旋转、标注与统一撤销/重做。
+- **轻量本地图片编辑**：集成到访达右键「打开方式」（不抢占系统默认「预览」），支持多窗口与拖放打开 PNG / JPG / WebP / HEIC / TIFF / BMP / GIF（首帧）/ ICO / AVIF，自动处理 EXIF 方向，支持交互式裁剪、90° 旋转、标注、实时识字与统一撤销/重做。
 
 ## 与常见 macOS 截图工具的定位对照
 
 | 能力 | ScrCtl | macOS 自带截图 | 常见商业 / 闭源工具（如 CleanShot X / Shottr / Snipaste） |
 | --- | --- | --- | --- |
 | 开源与授权 | **免费开源（MIT）** | 系统内置闭源 | 闭源，部分高级功能需付费或订阅 |
-| 原生体积与技术栈 | Swift 6 + AppKit / ScreenCaptureKit（DMG 约 2.3 MB） | 系统原生 | 原生或跨端，体积与策略各异 |
+| 原生体积与技术栈 | Swift 6 + AppKit / ScreenCaptureKit / VisionKit（DMG 约 2.3 MB） | 系统原生 | 原生或跨端，体积与策略各异 |
 | 多屏冻结截图 + 标注 + 马赛克 | 支持（操作栏智能外置 + 绘制自动隐藏） | 基础标注，无冻结标注流 | 多数支持 |
+| 离线实况选字 / OCR 提取文字 | **支持（截图页 / 贴图 / 编辑器均支持直接划选）** | 仅系统「预览」内支持 | 部分付费版或单独工具支持 |
 | 滚动长图拼接 | 支持 | 不支持 | 部分付费版或特定工具支持 |
-| 截图贴图置顶桌面 | 支持 | 不支持 | 需单独使用贴图工具或商业套件 |
+| 桌面贴图置顶与跨屏自由拖动 | **支持（自由拖动 + 缩放 + 划选文字）** | 不支持 | 需单独使用贴图工具或商业套件 |
 | 区域 / 窗口录屏（MP4 + GIF） | 支持（自动压缩并复制文件） | 仅录 MOV，不支持 GIF | 仅部分商业套件集成 |
 | 本地图片打开 / 裁剪 / 旋转编辑 | 支持（访达「打开方式」多窗口） | 需另开「预览」 | 多数聚焦截图本身 |
 
@@ -75,18 +112,21 @@ shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg
 | `⇧⌘D` | 范围录屏 | 不冻结桌面，拖选区域录制 MP4 或 GIF |
 | `⇧⌘Z` | 窗口选择录屏 | 选择实时窗口录制视频并自动复制文件到剪贴板 |
 
-### 截图与图片编辑内常用快捷键
+### 截图、桌面贴图与图片编辑内常用快捷键
 
 | 快捷键 | 作用 |
 | --- | --- |
-| `Enter` / `⌘C` | 完成标注并复制到剪贴板（录屏中按 `Enter` 停止并保存） |
+| `⌘C` | 智能复制：有划选文字时仅复制文字，否则复制图片到剪贴板 |
+| `⇧⌘C` | 一键复制图中全部识别文字（离线 OCR） |
+| `⌘A` | 全选图中已识别文字 |
+| `Enter` | 完成标注并复制图片到剪贴板（录屏中按 `Enter` 停止并保存） |
 | `⌘S` | 保存图片（本地文件直接安全覆盖原图，截图走另存为） |
 | `⇧⌘S` | 另存为副本（图片编辑窗口） |
 | `⌘Z` / `⇧⌘Z` | 撤销 / 重做 |
 | `⌘L` / `⌘R` | 向左 / 向右旋转 90°（图片编辑窗口） |
 | `[` / `]` | 微调当前笔触粗细或文字字号（图片编辑窗口） |
-| `⌘+` / `⌘-` / `⌘0` | 放大 / 缩小 / 适应窗口（图片编辑窗口） |
-| `Esc` | 退出当前操作或取消截图/录屏 |
+| `⌘+` / `⌘-` / `⌘0` | 放大 / 缩小 / 恢复缩放（贴图与图片编辑窗口） |
+| `Esc` | 清空文字选区、退出当前操作或取消截图/录屏 |
 
 ## 权限说明
 

@@ -1,6 +1,6 @@
 <p align="center"><img src="Resources/Assets.xcassets/AppIcon.appiconset/icon_256x256.png" width="128" alt="ScrCtl macOS screenshot and screen recorder app icon"></p>
 <h1 align="center">ScrCtl</h1>
-<p align="center"><b>Free &amp; open-source native macOS screenshot, annotation, scrolling capture, pin &amp; screen recorder.</b><br>Lightweight Swift / AppKit menu bar utility for Apple Silicon and Intel Macs (macOS 15+).</p>
+<p align="center"><b>Free &amp; open-source native macOS screenshot, offline Live Text OCR, annotation, scrolling capture, pin &amp; screen recorder.</b><br>Lightweight Swift / AppKit menu bar utility for Apple Silicon and Intel Macs (macOS 15+).</p>
 <p align="center">
 <img src="https://img.shields.io/badge/macOS-15%2B-111827?logo=apple&logoColor=white" alt="macOS 15+">
 <img src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-06b6d4" alt="Universal binary">
@@ -8,43 +8,80 @@
 <a href="https://github.com/bloodkilory/ScrCtl/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-F59E0B" alt="Latest Release v1.0.0"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8b5cf6" alt="MIT License"></a>
 </p>
-<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="https://bloodkilory.github.io/ScrCtl/en/">Website</a> · <a href="#installation">Download</a> · <a href="#features">Features</a> · <a href="#faq">FAQ</a></p>
+<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="https://bloodkilory.github.io/ScrCtl/en/">Website</a> · <a href="#real-machine-screenshots">Screenshots</a> · <a href="#installation">Download</a> · <a href="#features">Features</a> · <a href="#faq">FAQ</a></p>
 
 <p align="center">
-<a href="https://bloodkilory.github.io/ScrCtl/en/"><img src="docs/assets/og-preview.png" width="760" alt="ScrCtl — Open-source macOS screenshot, annotation, scrolling capture, pin to desktop, and MP4/GIF screen recorder"></a>
+<a href="docs/assets/screenshot-capture.png"><img src="docs/assets/screenshot-capture.png" width="840" alt="ScrCtl real-machine macOS screenshot — freeze capture, smooth freehand markup, outside floating toolbar, offline Live Text OCR and tooltips"></a>
+<br><sub>Real macOS capture: instant multi-display freeze · gentle curve smoothing · outside floating toolbar · offline Live Text OCR &amp; compact tooltips</sub>
 </p>
 
 ---
 
-**ScrCtl** is a free, open-source (MIT) macOS menu bar utility built natively with Swift 6, AppKit, SwiftUI, and Apple's `ScreenCaptureKit` — no Electron, no subscriptions, and no analytics telemetry.
+**ScrCtl** is a free, open-source (MIT) macOS menu bar utility built natively with Swift 6, AppKit, SwiftUI, Apple's `ScreenCaptureKit`, and offline `VisionKit` — no Electron, no subscriptions, and no analytics telemetry.
 
-Designed as an all-in-one, lightweight open-source alternative to tools like **Shottr, CleanShot X, and Snipaste**, ScrCtl packs instant multi-display freeze screenshots, unobstructed window capture, fast markup & pixelation, scrolling long screenshots, floating desktop pins, MP4 & GIF screen recording, and a local image editor into a ~2.3 MB Universal macOS app.
+Designed as an all-in-one, lightweight open-source alternative to tools like **Shottr, CleanShot X, and Snipaste**, ScrCtl packs instant multi-display freeze screenshots, unobstructed window capture, **offline Live Text OCR directly on capture overlays, desktop pins, and the image editor**, fast markup & pixelation, scrolling long screenshots, freely draggable desktop pins, MP4 & GIF screen recording, and a local image editor into a ~2.3 MB Universal macOS app.
 
-**v1.0.0 Release**: Universal DMG for Apple Silicon (M1 / M2 / M3 / M4) and Intel Macs; outside-first smart toolbar placement with drag-to-reposition and auto-hide while drawing; Shottr-style gentle freehand curve smoothing. [Download v1.0.0](https://github.com/bloodkilory/ScrCtl/releases/tag/v1.0.0) · [中文文档](README.md)
+**Latest Highlights**: Universal DMG for Apple Silicon (M1 / M2 / M3 / M4) and Intel Macs; the latest `main` branch adds **offline Live Text selection across screenshot overlays, desktop pins, and the image editor**, **unrestricted multi-display pin dragging**, and **compact Darkroom hover tooltips with shortcut keycaps**. [Download Latest Release](https://github.com/bloodkilory/ScrCtl/releases/latest) · [Project Website](https://bloodkilory.github.io/ScrCtl/en/) · [中文文档](README.md)
+
+## Real-Machine Screenshots
+
+All screenshots below are captured directly from ScrCtl's real macOS UI across screenshot capture, MP4/GIF screen recording, desktop pin Live Text OCR, and local image editing:
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/assets/screenshot-recording.png"><img src="docs/assets/screenshot-recording.png" alt="ScrCtl live region screen recording selection and MP4/GIF pre-record bar"></a>
+      <br><b>Live Region &amp; Window Recording (MP4 &amp; GIF)</b><br>
+      <sub>Select regions on a live desktop without freezing; switch MP4 / GIF, 1080p social / 1440p HD quality, and system audio in one compact pre-record bar.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/assets/screenshot-recording-active.png"><img src="docs/assets/screenshot-recording-active.png" alt="ScrCtl active screen recording perimeter frame and live HUD stop bar"></a>
+      <br><b>Active Recording Border &amp; Live HUD</b><br>
+      <sub>Crisp red recording frame with a compact live timer HUD; press <code>Enter</code> to stop, save, and copy the output file straight to your clipboard.</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/assets/screenshot-pin-ocr.png"><img src="docs/assets/screenshot-pin-ocr.png" alt="ScrCtl freely draggable desktop pin with Apple VisionKit Live Text selection"></a>
+      <br><b>Freely Draggable Desktop Pin + Live Text OCR</b><br>
+      <sub>Drag pinned cards anywhere across displays; drag directly over text to select and copy with <code>⌘C</code>, or extract all text with <code>⇧⌘C</code>.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/assets/screenshot-editor.png"><img src="docs/assets/screenshot-editor.png" alt="ScrCtl multi-window local image and long screenshot editor"></a>
+      <br><b>Multi-Window Local Image &amp; Long Screenshot Editor</b><br>
+      <sub>Native darkroom window with crop, 90° rotate, vector markup, mosaic, and automatic Live Text OCR; <code>⌘S</code> saves in place, <code>⇧⌘S</code> saves a copy.</sub>
+    </td>
+  </tr>
+</table>
 
 ## Features
 
 - **Instant Freeze Screenshot & Unobstructed Window Capture**: Freeze all displays immediately to capture hover menus and transient UI; Window mode highlights hovered windows and captures a clean unobstructed window image in the background.
-- **Unobtrusive Smart Floating Toolbar**:
+- **Offline Live Text OCR (Capture Overlay, Pins & Editor)**: Powered by native Apple `VisionKit` (with `Vision` fallback), running 100% locally offline with bilingual Chinese/English support:
+  - **Direct Mouse Text Selection Everywhere**: Drag right across text on the **post-capture freeze overlay**, **floating desktop pins**, or **local image editor** and press `⌘C` to copy selected text (falls back to copying the image when no text is selected). Press `⇧⌘C` to copy all recognized text or `⌘A` to select all text.
+  - **Seamless Markup Handoff**: Select text freely when no drawing tool is active; pick any annotation tool to draw immediately without input conflicts.
+- **Unobtrusive Smart Floating Toolbar & Compact Tooltips**:
   - Automatically docks outside your selection (**below → above → right → left → compact outside**) so action buttons stay clear of your content.
   - When a full-screen or maximized selection requires docking inside, the toolbar **automatically fades out while you draw lines or boxes and reappears on release**. Drag the leading grip handle to move it anywhere, or double-click the handle to reset.
+  - Every toolbar button features a restrained Darkroom hover tooltip with shortcut keycaps that automatically avoids screen edges and secondary style bars.
 - **Fast Annotation, Redaction & Gentle Curve Smoothing**:
   - Vector rectangles, ellipses, lines, arrows, freehand ink, real-time pixel mosaic blur, and frameless transparent inline text (full IME support).
   - **Gentle Freehand Smoothing**: Removes mouse/trackpad tremor while keeping your hand-drawn contours, endpoints, and corners natural — never forcefully replacing sketches with rigid geometric shapes.
   - **Continuous Precision Sliders & Smart Sizing**: Automatically scales default stroke width and font size to match your canvas, with smooth slider drag, scroll-wheel fine-tuning, and one-click auto reset.
-- **Scrolling Screenshot Stitching & Desktop Pins**: Select any scrollable region, scroll through the page to stitch a tall screenshot live, or pin any screenshot on top of your desktop as a floating reference window.
+- **Scrolling Screenshot Stitching & Freely Draggable Desktop Pins**: Select any scrollable region to stitch tall pages live; pin any screenshot on top of your desktop, **drag it freely anywhere across multiple displays**, scroll-zoom 25%–300%, double-click to copy the image, or drag over text to copy straight from the pin.
 - **Live Region & Window Screen Recording (MP4 & GIF)**: Select your recording area without freezing the live desktop. Supports H.264 presets (`1080p` social-friendly and `1440p` HD), system audio capture, and compact GIF export with static-frame merging (automatically falls back to MP4 if duration exceeds limit). Copies the finished file straight to your clipboard for instant paste.
-- **Local Image Quick Editor**: Registers in Finder's "Open With" menu without hijacking Preview as default. Open multiple PNG, JPEG, WebP, HEIC, TIFF, BMP, GIF (first frame), ICO, or AVIF files via menu, drag-and-drop, or Finder for interactive cropping, 90° rotation, annotation, and unified undo/redo.
+- **Local Image Quick Editor**: Registers in Finder's "Open With" menu without hijacking Preview as default. Open multiple PNG, JPEG, WebP, HEIC, TIFF, BMP, GIF (first frame), ICO, or AVIF files via menu, drag-and-drop, or Finder for interactive cropping, 90° rotation, annotation, Live Text OCR, and unified undo/redo.
 
 ## How ScrCtl Compares
 
 | Capability | ScrCtl | Built-in macOS Screenshot | Commercial / Closed-Source Tools (CleanShot X / Shottr / Snipaste) |
 | --- | --- | --- | --- |
 | License & Cost | **Free & Open-Source (MIT)** | Built-in, closed-source | Closed-source; paid or subscription for full features |
-| Architecture & Size | Native Swift 6 + AppKit / ScreenCaptureKit (~2.3 MB DMG) | System built-in | Varies by vendor |
+| Architecture & Size | Native Swift 6 + AppKit / ScreenCaptureKit / VisionKit (~2.3 MB DMG) | System built-in | Varies by vendor |
 | Freeze Screenshot + Markup + Mosaic | Yes (outside-first toolbar + auto-hide while drawing) | Basic markup, no freeze flow | Supported by most |
+| Offline Live Text OCR Selection | **Yes (Capture overlay, desktop pins & image editor)** | Preview app only | Paid tier or separate tool |
 | Scrolling Screenshot Stitching | Yes | No | Available in select paid tools |
-| Pin Screenshot to Desktop | Yes | No | Separate tool or paid suite |
+| Always-on-Top Freely Draggable Pin | **Yes (multi-display drag + zoom + text selection)** | No | Separate tool or paid suite |
 | Region / Window Recorder (MP4 + GIF) | Yes (compressed & auto-copied) | MOV only, no GIF | Only in selected paid suites |
 | Local Image Crop / Rotate / Annotate | Yes (Finder "Open With", multi-window) | Requires Preview | Mostly screenshot-focused |
 
@@ -75,18 +112,21 @@ All global hotkeys can be customized in **Preferences & Shortcuts…** from the 
 | `⇧⌘D` | Region Recording | Live selection without freezing; record compressed MP4 or GIF |
 | `⇧⌘Z` | Window Recording | Pick a live window to record and auto-copy the output file |
 
-### Capture Overlay & Image Editor Shortcuts
+### Capture Overlay, Desktop Pin & Image Editor Shortcuts
 
 | Shortcut | Action |
 | --- | --- |
-| `Enter` / `⌘C` | Finish and copy image to clipboard (or stop & save recording) |
+| `⌘C` | Smart copy: copies selected Live Text when highlighted, otherwise copies the image |
+| `⇧⌘C` | Copy all recognized text from the image (offline OCR) |
+| `⌘A` | Select all recognized text |
+| `Enter` | Finish and copy image to clipboard (or stop & save recording) |
 | `⌘S` | Save image (safely overwrites local file or opens Save As for captures) |
 | `⇧⌘S` | Save a copy (Image Editor) |
 | `⌘Z` / `⇧⌘Z` | Undo / Redo |
 | `⌘L` / `⌘R` | Rotate 90° left / right (Image Editor) |
 | `[` / `]` | Decrease / increase active stroke width or font size (Image Editor) |
-| `⌘+` / `⌘-` / `⌘0` | Zoom in / out / fit to window (Image Editor) |
-| `Esc` | Cancel current action, exit overlay, or discard recording |
+| `⌘+` / `⌘-` / `⌘0` | Zoom in / out / reset zoom (Desktop Pin & Image Editor) |
+| `Esc` | Clear text selection, exit overlay, or cancel recording |
 
 ## macOS Permissions
 
