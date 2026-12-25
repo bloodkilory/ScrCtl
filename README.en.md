@@ -5,7 +5,8 @@
 <img src="https://img.shields.io/badge/macOS-15%2B-111827?logo=apple&logoColor=white" alt="macOS 15+">
 <img src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-06b6d4" alt="Universal binary">
 <img src="https://img.shields.io/badge/Swift-6%20Native-f97316?logo=swift&logoColor=white" alt="Native Swift">
-<a href="https://github.com/bloodkilory/ScrCtl/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-F59E0B" alt="Latest Release v1.0.0"></a>
+<a href="https://github.com/bloodkilory/ScrCtl/releases/latest"><img src="https://img.shields.io/badge/Release-v1.1.0-F59E0B" alt="Latest Release v1.1.0"></a>
+<a href="https://github.com/jaywcjlove/awesome-mac#screenshot-tools"><img src="https://img.shields.io/badge/Awesome%20Mac-Featured-fc60a8?logo=awesomelists&logoColor=white" alt="Featured in Awesome Mac"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8b5cf6" alt="MIT License"></a>
 </p>
 <p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="https://bloodkilory.github.io/ScrCtl/en/">Website</a> · <a href="#real-machine-screenshots">Screenshots</a> · <a href="#installation">Download</a> · <a href="#features">Features</a> · <a href="#faq">FAQ</a></p>
@@ -19,9 +20,9 @@
 
 **ScrCtl** is a free, open-source (MIT) macOS menu bar utility built natively with Swift 6, AppKit, SwiftUI, Apple's `ScreenCaptureKit`, and offline `VisionKit` — no Electron, no subscriptions, and no analytics telemetry.
 
-Designed as an all-in-one, lightweight open-source alternative to tools like **Shottr, CleanShot X, and Snipaste**, ScrCtl packs instant multi-display freeze screenshots, unobstructed window capture, **offline Live Text OCR directly on capture overlays, desktop pins, and the image editor**, fast markup & pixelation, scrolling long screenshots, freely draggable desktop pins, MP4 & GIF screen recording, and a local image editor into a ~2.3 MB Universal macOS app.
+Designed as an all-in-one, lightweight open-source alternative to tools like **Shottr, CleanShot X, and Snipaste**, ScrCtl packs instant multi-display freeze screenshots, unobstructed window capture, **offline Live Text OCR directly on capture overlays, desktop pins, and the image editor**, fast markup & pixelation, scrolling long screenshots, freely draggable desktop pins, MP4 & GIF screen recording, and a local image editor into a ~2.6 MB Universal macOS app.
 
-**Latest Highlights**: Universal DMG for Apple Silicon (M1 / M2 / M3 / M4) and Intel Macs; the latest `main` branch adds **offline Live Text selection across screenshot overlays, desktop pins, and the image editor**, **unrestricted multi-display pin dragging**, and **compact Darkroom hover tooltips with shortcut keycaps**. [Download Latest Release](https://github.com/bloodkilory/ScrCtl/releases/latest) · [Project Website](https://bloodkilory.github.io/ScrCtl/en/) · [中文文档](README.md)
+**v1.1.0 Release Highlights**: Signed with an **Apple Developer ID certificate and notarized by Apple**; Universal DMG for Apple Silicon (M1 / M2 / M3 / M4) and Intel Macs. Ships **offline Live Text selection across screenshot overlays, desktop pins, and the image editor**, **unrestricted multi-display pin dragging**, and **compact Darkroom hover tooltips with shortcut keycaps** — now featured in [Awesome Mac](https://github.com/jaywcjlove/awesome-mac#screenshot-tools). [Download v1.1.0](https://github.com/bloodkilory/ScrCtl/releases/latest) · [Project Website](https://bloodkilory.github.io/ScrCtl/en/) · [中文文档](README.md)
 
 ## Real-Machine Screenshots
 
@@ -77,7 +78,7 @@ All screenshots below are captured directly from ScrCtl's real macOS UI across s
 | Capability | ScrCtl | Built-in macOS Screenshot | Commercial / Closed-Source Tools (CleanShot X / Shottr / Snipaste) |
 | --- | --- | --- | --- |
 | License & Cost | **Free & Open-Source (MIT)** | Built-in, closed-source | Closed-source; paid or subscription for full features |
-| Architecture & Size | Native Swift 6 + AppKit / ScreenCaptureKit / VisionKit (~2.3 MB DMG) | System built-in | Varies by vendor |
+| Architecture & Size | Native Swift 6 + AppKit / ScreenCaptureKit / VisionKit (~2.6 MB DMG) | System built-in | Varies by vendor |
 | Freeze Screenshot + Markup + Mosaic | Yes (outside-first toolbar + auto-hide while drawing) | Basic markup, no freeze flow | Supported by most |
 | Offline Live Text OCR Selection | **Yes (Capture overlay, desktop pins & image editor)** | Preview app only | Paid tier or separate tool |
 | Scrolling Screenshot Stitching | Yes | No | Available in select paid tools |
@@ -89,14 +90,14 @@ All screenshots below are captured directly from ScrCtl's real macOS UI across s
 
 **Requires macOS 15.0 or later.** The DMG ships a Universal binary for both Apple Silicon and Intel Macs.
 
-1. Download `ScrCtl-1.0.0-macOS-universal.dmg` from **[GitHub Releases](https://github.com/bloodkilory/ScrCtl/releases/latest)**.
+1. Download `ScrCtl-1.1.0-macOS-universal.dmg` (Developer ID signed & Apple notarized) from **[GitHub Releases](https://github.com/bloodkilory/ScrCtl/releases/latest)**.
 2. Open the DMG and drag **ScrCtl.app** into **Applications**.
 3. Launch ScrCtl from Applications; it runs quietly in your menu bar.
 
 Verify the download against `SHA256SUMS.txt`:
 
 ```sh
-shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg
+shasum -a 256 ~/Downloads/ScrCtl-1.1.0-macOS-universal.dmg
 ```
 
 ## Keyboard Shortcuts
@@ -140,9 +141,9 @@ Opening and editing local image files works without Screen Recording permission.
 
 ## FAQ
 
-### macOS says the developer cannot be verified on first launch?
+### Is ScrCtl signed and notarized for macOS Gatekeeper?
 
-Community releases are ad-hoc signed rather than notarized with an Apple Developer ID. After attempting to open ScrCtl once, go to **System Settings → Privacy & Security → Open Anyway** to allow it without disabling Gatekeeper.
+Yes. Starting with `v1.1.0`, official GitHub Releases are signed with an **Apple Developer ID certificate and notarized by Apple**, so ScrCtl opens directly after dragging into Applications. If you build locally from source without a signing certificate, you can allow it once via **System Settings → Privacy & Security → Open Anyway**.
 
 ### How do I take a scrolling screenshot on macOS with ScrCtl?
 
@@ -158,7 +159,7 @@ Press `⇧⌘D` or `⇧⌘Z`, select the target region or window, switch the for
 
 ### Does ScrCtl support Apple Silicon (M1–M4) and Intel Macs?
 
-Yes. `ScrCtl-1.0.0-macOS-universal.dmg` is a native Universal (`arm64` + `x86_64`) binary for macOS 15.0+.
+Yes. `ScrCtl-1.1.0-macOS-universal.dmg` is a native Universal (`arm64` + `x86_64`) binary for macOS 15.0+.
 
 ## Building from Source
 
@@ -172,7 +173,7 @@ xcodebuild test -project ScrCtl.xcodeproj -scheme ScrCtl -derivedDataPath build.
 ./Scripts/deploy_to_applications.sh
 
 # Package Universal DMG + SHA256SUMS.txt into dist/
-./Scripts/package_release_dmg.sh 1.0.0
+./Scripts/package_release_dmg.sh 1.1.0
 ```
 
 ## License

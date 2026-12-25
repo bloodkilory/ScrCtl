@@ -44,9 +44,9 @@
         "name": "ScrCtl",
         "alternateName": "ScrCtl for macOS",
         "url": "https://bloodkilory.github.io/ScrCtl/",
-        "downloadUrl": "https://github.com/bloodkilory/ScrCtl/releases/download/v1.0.0/ScrCtl-1.0.0-macOS-universal.dmg",
-        "softwareVersion": "1.0.0",
-        "fileSize": "2.3 MB",
+        "downloadUrl": "https://github.com/bloodkilory/ScrCtl/releases/download/v1.1.0/ScrCtl-1.1.0-macOS-universal.dmg",
+        "softwareVersion": "1.1.0",
+        "fileSize": "2.6 MB",
         "applicationCategory": "UtilitiesApplication",
         "operatingSystem": "macOS 15.0 or later (Apple Silicon & Intel Universal)",
         "license": "https://opensource.org/licenses/MIT",
@@ -101,10 +101,10 @@
           },
           {
             "@type": "Question",
-            "name": "首次打开提示无法验证开发者怎么处理？",
+            "name": "首次打开会提示无法验证开发者吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "当前社区版本使用 ad-hoc 签名，尚未经过 Apple Developer ID 公证。首次尝试打开后，在系统设置 → 隐私与安全性 → 仍要打开中单独允许 ScrCtl 运行即可，无需关闭系统 Gatekeeper。"
+              "text": "不会。从 v1.1.0 起，官方正式 Release 安装包已使用 Apple Developer ID 证书签名并完成 Apple 公证（Notarized），下载后直接拖入应用程序文件夹即可正常打开。"
             }
           },
           {
@@ -112,7 +112,7 @@
             "name": "ScrCtl 支持 Apple Silicon 和 Intel Mac 吗？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "支持。正式发布的 ScrCtl-1.0.0-macOS-universal.dmg 包含 arm64 与 x86_64 双架构原生二进制，适用于搭载 M1/M2/M3/M4 芯片及 Intel 处理器的 Mac（需 macOS 15.0 及以上）。"
+              "text": "支持。正式发布的 ScrCtl-1.1.0-macOS-universal.dmg 包含 arm64 与 x86_64 双架构原生二进制，适用于搭载 M1/M2/M3/M4 芯片及 Intel 处理器的 Mac（需 macOS 15.0 及以上）。"
             }
           }
         ]
@@ -127,7 +127,7 @@
       <a class="brand" href="./">
         <img src="assets/icon.png" alt="ScrCtl">
         <span>ScrCtl</span>
-        <span class="brand-ver squircle-badge">v1.0.0</span>
+        <span class="brand-ver squircle-badge">v1.1.0</span>
       </a>
       <nav class="nav-links" aria-label="主导航">
         <a href="#showcase">真机截图</a>
@@ -145,16 +145,21 @@
     <section class="hero" style="border-top: none;">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow squircle-badge">
-            <span class="eyebrow-dot circle-dot"></span>
-            <span>MIT 开源免费 · 原生 Swift 6 · 仅 2.3 MB</span>
+          <div class="eyebrow-row">
+            <div class="eyebrow squircle-badge">
+              <span class="eyebrow-dot circle-dot"></span>
+              <span>MIT 开源免费 · 原生 Swift 6 · 已公证 2.6 MB</span>
+            </div>
+            <a class="awesome-pill squircle-badge" href="https://github.com/jaywcjlove/awesome-mac/blob/master/README-zh.md#%E6%88%AA%E5%9B%BE%E5%B7%A5%E5%85%B7" target="_blank" rel="noopener">
+              <span>Awesome Mac 已收录</span>
+            </a>
           </div>
           <h1>顺手的 macOS 开源截图、识字与录屏工具</h1>
           <p class="hero-desc">
             常驻菜单栏，基于系统原生 <code>ScreenCaptureKit</code> 与离线 <code>VisionKit</code> 构建。集瞬时冻结多屏截图、三端直接鼠标划选识字、不挡画面的外置操作栏、温和曲线平滑画笔、滚动长图、跨屏自由拖动桌面贴图、MP4 / GIF 录屏与本地图片编辑于一体，零订阅、无 Electron。
           </p>
           <div class="cta-row">
-            <a class="btn-primary squircle-button" href="https://github.com/bloodkilory/ScrCtl/releases/download/v1.0.0/ScrCtl-1.0.0-macOS-universal.dmg">
+            <a class="btn-primary squircle-button" href="https://github.com/bloodkilory/ScrCtl/releases/download/v1.1.0/ScrCtl-1.1.0-macOS-universal.dmg">
               下载 macOS 通用版 (DMG)
             </a>
             <a class="btn-secondary squircle-button" href="https://github.com/bloodkilory/ScrCtl">
@@ -166,7 +171,9 @@
             <span>·</span>
             <span>Apple Silicon &amp; Intel Universal</span>
             <span>·</span>
-            <a href="https://github.com/bloodkilory/ScrCtl/releases/tag/v1.0.0">Release 说明与 SHA-256</a>
+            <span>Apple 公证</span>
+            <span>·</span>
+            <a href="https://github.com/bloodkilory/ScrCtl/releases/tag/v1.1.0">Release 说明与 SHA-256</a>
           </div>
         </div>
 
@@ -415,8 +422,8 @@
 
         <div class="code-box squircle-card">
           <div># 校验下载的 Universal DMG 完整性</div>
-          <code>shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg</code><br>
-          <span style="color: var(--text-muted);">SHA-256: 67b6b5761cf6819c2249250306203620b36e3e788bc938e5297734ba412f2184</span>
+          <code>shasum -a 256 ~/Downloads/ScrCtl-1.1.0-macOS-universal.dmg</code><br>
+          <span style="color: var(--text-muted);">SHA-256: d385636dd4621b57024858fff42d98ca5a397e248a2e9d685601d53f89922a61</span>
         </div>
       </div>
     </section>
@@ -427,8 +434,8 @@
         <h2>常见问题</h2>
         <div class="faq-list">
           <details class="faq-item squircle-card" open>
-            <summary>首次打开提示“无法验证开发者”怎么处理？</summary>
-            <p>当前社区正式版采用 ad-hoc 签名，尚未经过 Apple Developer ID 公证。尝试打开一次后，前往「系统设置 → 隐私与安全性 → 仍要打开」单独允许 ScrCtl 运行即可，无需关闭 Gatekeeper。</p>
+            <summary>首次打开会提示“无法验证开发者”吗？</summary>
+            <p>不会。从 <code>v1.1.0</code> 起，官方正式 Release 安装包已使用 Apple Developer ID 证书签名并完成 Apple 公证（Notarized），下载后直接拖入「应用程序」即可运行；仅自行从源码无证书编译时需要通过「系统设置 → 隐私与安全性 → 仍要打开」放行。</p>
           </details>
           <details class="faq-item squircle-card">
             <summary>如何在截图后或桌面贴图上直接选取复制文字？</summary>
@@ -448,7 +455,7 @@
           </details>
           <details class="faq-item squircle-card">
             <summary>支持 Apple Silicon（M1–M4）和 Intel Mac 吗？</summary>
-            <p>支持。发布页提供的 <code>ScrCtl-1.0.0-macOS-universal.dmg</code> 内含 <code>arm64</code> 与 <code>x86_64</code> 双架构原生二进制，支持所有运行 macOS 15.0 及以上的 Mac。</p>
+            <p>支持。发布页提供的 <code>ScrCtl-1.1.0-macOS-universal.dmg</code> 内含 <code>arm64</code> 与 <code>x86_64</code> 双架构原生二进制，支持所有运行 macOS 15.0 及以上的 Mac。</p>
           </details>
         </div>
       </div>

@@ -5,7 +5,8 @@
 <img src="https://img.shields.io/badge/macOS-15%2B-111827?logo=apple&logoColor=white" alt="macOS 15+">
 <img src="https://img.shields.io/badge/Universal-Apple%20Silicon%20%2B%20Intel-06b6d4" alt="Universal binary">
 <img src="https://img.shields.io/badge/Swift-6%20Native-f97316?logo=swift&logoColor=white" alt="Native Swift">
-<a href="https://github.com/bloodkilory/ScrCtl/releases/latest"><img src="https://img.shields.io/badge/Release-v1.0.0-F59E0B" alt="Latest Release v1.0.0"></a>
+<a href="https://github.com/bloodkilory/ScrCtl/releases/latest"><img src="https://img.shields.io/badge/Release-v1.1.0-F59E0B" alt="Latest Release v1.1.0"></a>
+<a href="https://github.com/jaywcjlove/awesome-mac/blob/master/README-zh.md#%E6%88%AA%E5%9B%BE%E5%B7%A5%E5%85%B7"><img src="https://img.shields.io/badge/Awesome%20Mac-Featured-fc60a8?logo=awesomelists&logoColor=white" alt="Featured in Awesome Mac"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8b5cf6" alt="MIT License"></a>
 </p>
 <p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="https://bloodkilory.github.io/ScrCtl/">项目主页</a> · <a href="#真机界面预览">真机截图</a> · <a href="#安装">安装下载</a> · <a href="#功能亮点">功能亮点</a> · <a href="#常见问题">常见问题</a></p>
@@ -19,9 +20,9 @@
 
 **ScrCtl** 是一款常驻 macOS 菜单栏的**免费开源（MIT）**原生截屏、识字、标注与录屏软件，完全采用 Swift 6 + AppKit / SwiftUI、系统原生 `ScreenCaptureKit` 与离线 `VisionKit` 构建，无 Electron、无订阅、无遥测追踪。
 
-如果你在寻找一款比 macOS 系统自带截图更顺手，或希望用免费开源方案替代 **Shottr、CleanShot X、Snipaste** 的日常截图与录屏工作流，ScrCtl 将**多屏冻结截图、无遮挡窗口取景、离线实况文字识别（截图页 / 贴图 / 编辑器均支持直接划选复制）、矢量标注与马赛克、滚动长图拼接、可跨屏自由拖动的桌面贴图、MP4 / GIF 录屏**以及**本地图片多窗口编辑**集成在仅约 2.3 MB 的轻量通用安装包内。
+如果你在寻找一款比 macOS 系统自带截图更顺手，或希望用免费开源方案替代 **Shottr、CleanShot X、Snipaste** 的日常截图与录屏工作流，ScrCtl 将**多屏冻结截图、无遮挡窗口取景、离线实况文字识别（截图页 / 贴图 / 编辑器均支持直接划选复制）、矢量标注与马赛克、滚动长图拼接、可跨屏自由拖动的桌面贴图、MP4 / GIF 录屏**以及**本地图片多窗口编辑**集成在仅约 2.6 MB 的轻量通用安装包内。
 
-**最新版本说明**：支持 Apple Silicon（M1 / M2 / M3 / M4）与 Intel 双架构通用安装包；最新 `main` 分支已新增**离线实况选字（截图完成页 / 桌面贴图 / 图片编辑器三端可用）**、**桌面贴图跨多屏自由拖动**与**工具栏克制悬浮说明与快捷键徽标**。[下载 Release 安装包](https://github.com/bloodkilory/ScrCtl/releases/latest) · [查看在线主页](https://bloodkilory.github.io/ScrCtl/) · [English Documentation](README.en.md)
+**v1.1.0 正式发布**：已通过 **Apple Developer ID 签名与公证（Notarized）**，原生支持 Apple Silicon（M1 / M2 / M3 / M4）与 Intel 双架构；新增**离线实况选字（截图完成页 / 桌面贴图 / 图片编辑器三端可用）**、**桌面贴图跨多屏自由拖动**与**工具栏克制悬浮说明与快捷键徽标**，并已被 [Awesome Mac](https://github.com/jaywcjlove/awesome-mac/blob/master/README-zh.md#%E6%88%AA%E5%9B%BE%E5%B7%A5%E5%85%B7) 收录。[下载 v1.1.0 安装包](https://github.com/bloodkilory/ScrCtl/releases/latest) · [查看在线主页](https://bloodkilory.github.io/ScrCtl/) · [English Documentation](README.en.md)
 
 ## 真机界面预览
 
@@ -77,7 +78,7 @@
 | 能力 | ScrCtl | macOS 自带截图 | 常见商业 / 闭源工具（如 CleanShot X / Shottr / Snipaste） |
 | --- | --- | --- | --- |
 | 开源与授权 | **免费开源（MIT）** | 系统内置闭源 | 闭源，部分高级功能需付费或订阅 |
-| 原生体积与技术栈 | Swift 6 + AppKit / ScreenCaptureKit / VisionKit（DMG 约 2.3 MB） | 系统原生 | 原生或跨端，体积与策略各异 |
+| 原生体积与技术栈 | Swift 6 + AppKit / ScreenCaptureKit / VisionKit（DMG 约 2.6 MB） | 系统原生 | 原生或跨端，体积与策略各异 |
 | 多屏冻结截图 + 标注 + 马赛克 | 支持（操作栏智能外置 + 绘制自动隐藏） | 基础标注，无冻结标注流 | 多数支持 |
 | 离线实况选字 / OCR 提取文字 | **支持（截图页 / 贴图 / 编辑器均支持直接划选）** | 仅系统「预览」内支持 | 部分付费版或单独工具支持 |
 | 滚动长图拼接 | 支持 | 不支持 | 部分付费版或特定工具支持 |
@@ -89,14 +90,14 @@
 
 **系统要求：macOS 15.0 及以上**，DMG 内含 Apple Silicon（M 系列芯片）与 Intel 通用二进制。
 
-1. 前往 **[Releases](https://github.com/bloodkilory/ScrCtl/releases/latest)** 页面下载 `ScrCtl-1.0.0-macOS-universal.dmg`。
+1. 前往 **[Releases](https://github.com/bloodkilory/ScrCtl/releases/latest)** 页面下载 `ScrCtl-1.1.0-macOS-universal.dmg`（已通过 Apple Developer ID 签名与公证）。
 2. 打开 DMG，将 **ScrCtl.app** 拖入 **Applications** 文件夹。
 3. 从「应用程序」启动 ScrCtl，应用将常驻顶部菜单栏。
 
 下载后可对照 Release 中的 `SHA256SUMS.txt` 校验安装包完整性：
 
 ```sh
-shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg
+shasum -a 256 ~/Downloads/ScrCtl-1.1.0-macOS-universal.dmg
 ```
 
 ## 快捷键
@@ -140,9 +141,9 @@ shasum -a 256 ~/Downloads/ScrCtl-1.0.0-macOS-universal.dmg
 
 ## 常见问题
 
-### 首次打开提示“无法验证开发者”怎么处理？
+### 首次打开会触发 Gatekeeper“无法验证开发者”提示吗？
 
-当前社区 Release 使用 ad-hoc 签名，尚未经过 Apple Developer ID 公证。首次尝试打开后，前往 **系统设置 → 隐私与安全性 → 仍要打开** 单独允许 ScrCtl 运行即可，无需关闭系统 Gatekeeper。
+从 `v1.1.0` 起，官方 Release 安装包均已使用 **Apple Developer ID 证书签名并完成 Apple 公证（Notarized）**，下载后直接拖入「应用程序」即可运行。如果你是从源码本地无证书自行编译，首次打开时可在 **系统设置 → 隐私与安全性 → 仍要打开** 中放行。
 
 ### 如何在 Mac 上截取滚动长图？
 
@@ -158,7 +159,7 @@ ScrCtl 会优先将操作栏放在截图框外部；当全屏或最大化窗口�
 
 ### 支持 Apple Silicon 和 Intel Mac 吗？
 
-支持。Release 提供的 `ScrCtl-1.0.0-macOS-universal.dmg` 为 `arm64` + `x86_64` 通用二进制，兼容 Apple Silicon（M1 / M2 / M3 / M4）与 Intel Mac（需 macOS 15.0 及以上）。
+支持。Release 提供的 `ScrCtl-1.1.0-macOS-universal.dmg` 为 `arm64` + `x86_64` 通用二进制，兼容 Apple Silicon（M1 / M2 / M3 / M4）与 Intel Mac（需 macOS 15.0 及以上）。
 
 ## 从源码构建
 
@@ -172,7 +173,7 @@ xcodebuild test -project ScrCtl.xcodeproj -scheme ScrCtl -derivedDataPath build.
 ./Scripts/deploy_to_applications.sh
 
 # 打包 Universal DMG 与 SHA256SUMS.txt（输出到 dist/）
-./Scripts/package_release_dmg.sh 1.0.0
+./Scripts/package_release_dmg.sh 1.1.0
 ```
 
 ## 开源许可

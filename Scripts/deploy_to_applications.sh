@@ -8,8 +8,11 @@ cd "$ROOT_DIR"
 # extra ScrCtl copies; /Applications/ScrCtl.app is the only installed app.
 DERIVED_DATA="$ROOT_DIR/build.noindex"
 
-# Pick the first valid Apple Development signing hash from the local keychain (fallback to ad-hoc "-")
+# Pick Apple Development first (preserves existing local TCC grants), then Developer ID Application, fallback to ad-hoc "-"
 SIGN_ID="$(security find-identity -v -p codesigning | awk '/Apple Development:/ {print $2; exit}')"
+if [[ -z "${SIGN_ID:-}" ]]; then
+    SIGN_ID="$(security find-identity -v -p codesigning | awk '/Developer ID Application:/ {print $2; exit}')"
+fi
 if [[ -z "${SIGN_ID:-}" ]]; then
     SIGN_ID="-"
 fi
@@ -36,7 +39,11 @@ rm -rf "$DEST_APP"
 ditto "$RELEASE_APP" "$DEST_APP"
 
 echo "Applying stable signature and verifying..."
-codesign --force --deep --sign "$SIGN_ID" --entitlements "$ROOT_DIR/Resources/ScrCtl.entitlements" --timestamp=none "$DEST_APP"
+if [[ "$SIGN_ID" == "-" ]]; then
+    codesign --force --deep --sign - --entitlements "$ROOT_DIR/Resources/ScrCtl.entitlements" --timestamp=none "$DEST_APP"
+else
+    codesign --force --deep --sign "$SIGN_ID" --entitlements "$ROOT_DIR/Resources/ScrCtl.entitlements" --options runtime --timestamp=none "$DEST_APP"
+fi
 codesign --verify --deep --strict "$DEST_APP"
 codesign -dv --verbose=2 "$DEST_APP" 2>&1
 
