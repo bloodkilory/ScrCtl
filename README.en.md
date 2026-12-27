@@ -176,6 +176,10 @@ xcodebuild test -project ScrCtl.xcodeproj -scheme ScrCtl -derivedDataPath build.
 ./Scripts/package_release_dmg.sh 1.1.0
 ```
 
+## Follow Updates
+
+Release notes, short demos, and new tools: [Bluesky](https://bsky.app/profile/miravalebuilds.bsky.social) · [YouTube](https://www.youtube.com/@miravalebuilds)
+
 ## License
 
 Released under the [MIT License](LICENSE).
