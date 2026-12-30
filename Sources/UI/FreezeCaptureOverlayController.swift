@@ -390,6 +390,7 @@ public final class FreezeCaptureOverlayController {
         }
         for canvas in canvasViews.values {
             canvas.cleanupOCR()
+            canvas.cleanupSignatureCreator()
         }
         for panel in panels.values {
             panel.orderOut(nil)
@@ -431,6 +432,9 @@ public final class FreezeCaptureOverlayController {
     }
 
     private func handleEscapePressed() {
+        if canvasViews.values.contains(where: { $0.isSignatureCreatorPresented }) {
+            return
+        }
         let activeCanvas = canvasViews.values.first(where: { $0.hasSelection }) ?? canvasViews.values.first
         if let activeCanvas {
             activeCanvas.handleEscapeKey()
@@ -449,6 +453,9 @@ public final class FreezeCaptureOverlayController {
     }
 
     private func handleLocalKeyDown(_ event: NSEvent) -> Bool {
+        if canvasViews.values.contains(where: { $0.isSignatureCreatorPresented }) {
+            return false
+        }
         // Let active editable annotation NSTextView handle typing & IME cleanly,
         // without letting read-only VisionKit selection views bypass Cmd+C / Esc handling.
         if let firstResponder = NSApp.keyWindow?.firstResponder as? NSTextView, firstResponder.isEditable {
@@ -458,6 +465,11 @@ public final class FreezeCaptureOverlayController {
         let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
         let activeCanvas = canvasViews.values.first(where: { $0.hasSelection }) ?? canvasViews.values.first
 
+        if event.keyCode == 51 || event.keyCode == 117 { // Delete / Forward Delete
+            if activeCanvas?.deleteSelectedSignature() == true {
+                return true
+            }
+        }
         if event.keyCode == 53 { // Escape
             activeCanvas?.handleEscapeKey()
             return true
@@ -591,6 +603,7 @@ internal final class FreezeOverlayCanvasView: NSView {
     private var isAwaitingExport = false
 
     private let annotationCanvas = AnnotationCanvasView(showsBaseImage: false)
+    private let signatureCreator = TrackpadSignaturePanelController()
     private let textSelectionOverlay: LiveTextSelectionOverlayView
     private var ocrTask: Task<Void, Never>?
     private var ocrGeneration: UInt64 = 0
@@ -794,6 +807,11 @@ internal final class FreezeOverlayCanvasView: NSView {
         annotationCanvas.onDrawingStateChanged = { [weak self] isDrawing in
             self?.setDrawingOverlayObscurationHidden(isDrawing)
         }
+        annotationCanvas.onSignatureSelectionChanged = { [weak self] placed in
+            guard let self, let placed, self.toolbarModel.activeTool == .signature else { return }
+            self.toolbarModel.syncStyleFromSelectedSignature(color: placed.color, strokeWidth: placed.strokeWidth)
+            self.annotationCanvas.setCurrentStyleSilently(self.toolbarModel.style)
+        }
         addSubview(annotationCanvas)
 
         toolbarModel.onSelectTool = { [weak self] tool in
@@ -807,6 +825,34 @@ internal final class FreezeOverlayCanvasView: NSView {
         }
         toolbarModel.onStyleChanged = { [weak self] style in
             self?.annotationCanvas.currentStyle = style
+        }
+        toolbarModel.onInsertSignature = { [weak self] signature in
+            guard let self else { return }
+            self.toolbarModel.signatureStore.select(id: signature.id)
+            _ = self.annotationCanvas.insertSignature(signature)
+        }
+        toolbarModel.onCreateSignature = { [weak self] in
+            guard let self else { return }
+            let overlayTopLevel = NSWindow.Level(rawValue: NSWindow.Level.screenSaver.rawValue + 1)
+            self.signatureCreator.present(
+                relativeTo: self.window,
+                level: overlayTopLevel,
+                onComplete: { [weak self] saved in
+                    guard let self else { return }
+                    self.toolbarModel.signatureStore.add(saved)
+                    if self.toolbarModel.activeTool != .signature {
+                        self.toolbarModel.selectTool(.signature)
+                    }
+                    _ = self.annotationCanvas.insertSignature(saved)
+                    self.window?.makeKey()
+                },
+                onCancel: { [weak self] in
+                    self?.window?.makeKey()
+                }
+            )
+        }
+        toolbarModel.onDeleteSignature = { [weak self] id in
+            self?.toolbarModel.signatureStore.delete(id: id)
         }
         toolbarModel.onUndo = { [weak self] in
             self?.annotationCanvas.undo()
@@ -984,6 +1030,19 @@ internal final class FreezeOverlayCanvasView: NSView {
         textSelectionOverlay.cleanup()
     }
 
+    var isSignatureCreatorPresented: Bool {
+        signatureCreator.isPresented
+    }
+
+    func cleanupSignatureCreator() {
+        signatureCreator.dismiss(notifyCancel: false)
+    }
+
+    @discardableResult
+    func deleteSelectedSignature() -> Bool {
+        annotationCanvas.deleteSelectedSignature()
+    }
+
     internal func applyOCRResultForTesting(_ result: PinnedImageOCRResult) {
         ocrTask?.cancel()
         ocrTask = nil
@@ -1026,6 +1085,8 @@ internal final class FreezeOverlayCanvasView: NSView {
     func resetSelection() {
         clearLockedWindowImage()
         cancelAndClearOCR()
+        cleanupSignatureCreator()
+        annotationCanvas.deselectSignature()
         annotationCanvas.cancelActiveDrawingIfNeeded()
         setDrawingOverlayObscurationHidden(false, animated: false)
         hasManualToolbarPosition = false
@@ -1054,12 +1115,17 @@ internal final class FreezeOverlayCanvasView: NSView {
             annotationCanvas.cancelActiveTextIfNeeded()
             return
         }
+        if annotationCanvas.hasSelectedSignature {
+            annotationCanvas.deselectSignature()
+            return
+        }
         if textSelectionOverlay.hasActiveSelection {
             textSelectionOverlay.clearSelection()
             return
         }
         clearLockedWindowImage()
         cancelAndClearOCR()
+        cleanupSignatureCreator()
         onCancel?()
     }
 
@@ -1497,8 +1563,9 @@ internal final class FreezeOverlayCanvasView: NSView {
             annotationCanvas.setBaseImage(rawCropped)
         }
         updateAnnotationCanvasFrame()
+        annotationCanvas.deselectSignature()
         toolbarModel.applyRecommendedSizing(forLogicalSize: selectionRect.size)
-        annotationCanvas.currentStyle = toolbarModel.style
+        annotationCanvas.setCurrentStyleSilently(toolbarModel.style)
         annotationCanvas.isHidden = false
         textSelectionOverlay.isHidden = false
         textSelectionOverlay.isSelectionEnabled = (toolbarModel.activeTool == nil)
@@ -1566,7 +1633,7 @@ internal final class FreezeOverlayCanvasView: NSView {
         let compactHeight: CGFloat = 38
         let expandedHeight = max(80, ceil(fitted.height))
         let currentSize = CGSize(
-            width: max(ceil(fitted.width), 458),
+            width: max(ceil(fitted.width), 488),
             height: max(ceil(fitted.height), compactHeight)
         )
 

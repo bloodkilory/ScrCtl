@@ -10,6 +10,7 @@ public enum AnnotationTool: String, CaseIterable, Identifiable, Sendable {
     case freehand
     case mosaic
     case text
+    case signature
 
     public var id: String { rawValue }
 
@@ -22,6 +23,7 @@ public enum AnnotationTool: String, CaseIterable, Identifiable, Sendable {
         case .freehand: return "画笔"
         case .mosaic: return "马赛克"
         case .text: return "文字"
+        case .signature: return "签名"
         }
     }
 
@@ -34,6 +36,7 @@ public enum AnnotationTool: String, CaseIterable, Identifiable, Sendable {
         case .freehand: return "pencil.tip"
         case .mosaic: return "checkerboard.rectangle"
         case .text: return "textformat"
+        case .signature: return "signature"
         }
     }
 
@@ -87,6 +90,45 @@ public struct AnnotationStyle: Equatable, Sendable {
     }
 }
 
+public struct PlacedSignature: Equatable, Sendable, Identifiable {
+    public let id: UUID
+    public let signatureID: UUID
+    public let strokes: [SignatureStroke]
+    public let aspectRatio: CGFloat
+    public var rect: CGRect
+    public var color: AnnotationColor
+    public var strokeWidth: CGFloat
+
+    public init(
+        id: UUID = UUID(),
+        signatureID: UUID,
+        strokes: [SignatureStroke],
+        aspectRatio: CGFloat,
+        rect: CGRect,
+        color: AnnotationColor,
+        strokeWidth: CGFloat
+    ) {
+        self.id = id
+        self.signatureID = signatureID
+        self.strokes = strokes
+        self.aspectRatio = min(max(aspectRatio, 0.35), 10.0)
+        self.rect = rect
+        self.color = color
+        self.strokeWidth = strokeWidth
+    }
+
+    public init(signature: SavedSignature, rect: CGRect, color: AnnotationColor, strokeWidth: CGFloat) {
+        self.init(
+            signatureID: signature.id,
+            strokes: signature.strokes,
+            aspectRatio: signature.aspectRatio,
+            rect: rect,
+            color: color,
+            strokeWidth: strokeWidth
+        )
+    }
+}
+
 public enum AnnotationItem: Equatable, Sendable {
     case rect(CGRect, AnnotationStyle)
     case ellipse(CGRect, AnnotationStyle)
@@ -95,12 +137,15 @@ public enum AnnotationItem: Equatable, Sendable {
     case freehand([CGPoint], AnnotationStyle)
     case mosaic([CGPoint], brushSize: CGFloat)
     case text(origin: CGPoint, content: String, style: AnnotationStyle)
+    case signature(PlacedSignature)
 }
 
 public struct AnnotationDocument: Equatable, Sendable {
     private enum HistoryStep: Equatable, Sendable {
         case append(AnnotationItem)
         case replaceLast(previous: AnnotationItem, replacement: AnnotationItem)
+        case replaceAt(index: Int, previous: AnnotationItem, replacement: AnnotationItem)
+        case removeAt(index: Int, item: AnnotationItem)
     }
 
     public private(set) var items: [AnnotationItem] = []
@@ -132,6 +177,67 @@ public struct AnnotationDocument: Equatable, Sendable {
         redoSteps.removeAll()
     }
 
+    /// Updates an existing item live during interactive move/resize without pushing intermediate undo steps.
+    public mutating func replaceInPlaceWithoutHistory(at index: Int, with replacement: AnnotationItem) {
+        guard items.indices.contains(index) else { return }
+        items[index] = replacement
+    }
+
+    /// Records a single undoable edit after an in-place interactive move/resize/restyle completes.
+    public mutating func commitInPlaceChange(at index: Int, from previous: AnnotationItem, to replacement: AnnotationItem) {
+        guard items.indices.contains(index), previous != replacement else { return }
+        items[index] = replacement
+        undoSteps.append(.replaceAt(index: index, previous: previous, replacement: replacement))
+        redoSteps.removeAll()
+    }
+
+    /// Replaces an existing item with an immediate single undo step (e.g. changing ink color).
+    public mutating func update(at index: Int, to replacement: AnnotationItem) {
+        guard items.indices.contains(index) else { return }
+        let previous = items[index]
+        guard previous != replacement else { return }
+        items[index] = replacement
+        undoSteps.append(.replaceAt(index: index, previous: previous, replacement: replacement))
+        redoSteps.removeAll()
+    }
+
+    /// Updates a placed signature's style (color/strokeWidth) while coalescing continuous slider adjustments
+    /// on the same signature into a single clean undo step.
+    public mutating func updateSignatureStyleCoalescing(at index: Int, to replacement: PlacedSignature) {
+        guard items.indices.contains(index),
+              case let .signature(current) = items[index],
+              current != replacement else {
+            return
+        }
+        let nextItem = AnnotationItem.signature(replacement)
+        items[index] = nextItem
+        redoSteps.removeAll()
+
+        if let last = undoSteps.last,
+           case let .replaceAt(lastIdx, origPrev, lastRep) = last,
+           lastIdx == index,
+           case let .signature(origSig) = origPrev,
+           case let .signature(prevSig) = lastRep,
+           origSig.id == replacement.id,
+           prevSig.id == replacement.id,
+           origSig.rect == prevSig.rect,
+           prevSig.rect == replacement.rect {
+            undoSteps[undoSteps.count - 1] = .replaceAt(index: index, previous: origPrev, replacement: nextItem)
+        } else {
+            undoSteps.append(.replaceAt(index: index, previous: .signature(current), replacement: nextItem))
+        }
+    }
+
+    /// Removes an existing item with full undo/redo support.
+    @discardableResult
+    public mutating func remove(at index: Int) -> AnnotationItem? {
+        guard items.indices.contains(index) else { return nil }
+        let removed = items.remove(at: index)
+        undoSteps.append(.removeAt(index: index, item: removed))
+        redoSteps.removeAll()
+        return removed
+    }
+
     @discardableResult
     public mutating func undo() -> AnnotationItem? {
         guard let step = undoSteps.popLast() else { return nil }
@@ -147,6 +253,15 @@ public struct AnnotationDocument: Equatable, Sendable {
                 items[items.count - 1] = previous
             }
             return replacement
+        case let .replaceAt(index, previous, replacement):
+            if items.indices.contains(index) {
+                items[index] = previous
+            }
+            return replacement
+        case let .removeAt(index, item):
+            let clamped = min(max(0, index), items.count)
+            items.insert(item, at: clamped)
+            return item
         }
     }
 
@@ -163,6 +278,16 @@ public struct AnnotationDocument: Equatable, Sendable {
                 items[items.count - 1] = replacement
             }
             return replacement
+        case let .replaceAt(index, _, replacement):
+            if items.indices.contains(index) {
+                items[index] = replacement
+            }
+            return replacement
+        case let .removeAt(index, item):
+            if items.indices.contains(index) {
+                items.remove(at: index)
+            }
+            return item
         }
     }
 

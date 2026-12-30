@@ -86,7 +86,94 @@ public enum AnnotationRenderer {
 
         case let .text(origin, content, style):
             drawText(content, at: origin, style: style, maxWidth: max(80, canvasSize.width - origin.x - 8))
+
+        case let .signature(placed):
+            drawSignature(placed, in: ctx)
         }
+    }
+
+    /// Renders a placed vector signature inside its logical `rect` with calligraphic velocity weighting.
+    public static func drawSignature(_ placed: PlacedSignature, in ctx: CGContext) {
+        let normalizedRect = placed.rect.standardized
+        guard normalizedRect.width >= 2, normalizedRect.height >= 2, !placed.strokes.isEmpty else { return }
+        // Scale base ink width proportionally with signature box size while respecting user thickness control
+        let sizeFactor = max(0.45, min(normalizedRect.height / 54.0, 4.0))
+        let baseWidth = max(1.0, placed.strokeWidth * 0.82 * sizeFactor)
+        drawSignatureStrokes(
+            placed.strokes,
+            in: normalizedRect,
+            color: placed.color.cgColor,
+            baseStrokeWidth: baseWidth,
+            ctx: ctx
+        )
+    }
+
+    /// Reusable high-resolution vector signature renderer shared by the canvas, export pipeline, and UI previews.
+    public static func drawSignatureStrokes(
+        _ strokes: [SignatureStroke],
+        in rect: CGRect,
+        color: CGColor,
+        baseStrokeWidth: CGFloat,
+        ctx: CGContext
+    ) {
+        guard rect.width >= 1, rect.height >= 1, !strokes.isEmpty else { return }
+        let inset = min(baseStrokeWidth * 0.75, min(rect.width, rect.height) * 0.12)
+        let drawRect = rect.insetBy(dx: inset, dy: inset)
+        guard drawRect.width >= 1, drawRect.height >= 1 else { return }
+
+        ctx.saveGState()
+        ctx.setStrokeColor(color)
+        ctx.setFillColor(color)
+        ctx.setLineCap(.round)
+        ctx.setLineJoin(.round)
+
+        func mapped(_ p: SignaturePoint) -> CGPoint {
+            CGPoint(
+                x: drawRect.minX + p.x * drawRect.width,
+                y: drawRect.minY + p.y * drawRect.height
+            )
+        }
+
+        for stroke in strokes where !stroke.points.isEmpty {
+            let pts = stroke.points
+            if pts.count == 1 {
+                let c = mapped(pts[0])
+                let r = max(0.8, baseStrokeWidth * pts[0].widthFactor * 0.55)
+                ctx.fillEllipse(in: CGRect(x: c.x - r, y: c.y - r, width: r * 2, height: r * 2))
+                continue
+            }
+
+            if pts.count == 2 {
+                let p0 = mapped(pts[0])
+                let p1 = mapped(pts[1])
+                let w = max(0.8, baseStrokeWidth * (pts[0].widthFactor + pts[1].widthFactor) * 0.5)
+                ctx.setLineWidth(w)
+                ctx.beginPath()
+                ctx.move(to: p0)
+                ctx.addLine(to: p1)
+                ctx.strokePath()
+                continue
+            }
+
+            // Draw smooth quadratic midpoint segments with per-segment calligraphic width modulation
+            var prevMid = mapped(pts[0])
+            for i in 1..<pts.count {
+                let prev = mapped(pts[i - 1])
+                let curr = mapped(pts[i])
+                let nextMid = (i == pts.count - 1)
+                    ? curr
+                    : CGPoint(x: (prev.x + curr.x) * 0.5, y: (prev.y + curr.y) * 0.5)
+                let segWeight = (pts[i - 1].widthFactor + pts[i].widthFactor) * 0.5
+                ctx.setLineWidth(max(0.75, baseStrokeWidth * segWeight))
+                ctx.beginPath()
+                ctx.move(to: prevMid)
+                ctx.addQuadCurve(to: nextMid, control: prev)
+                ctx.strokePath()
+                prevMid = nextMid
+            }
+        }
+
+        ctx.restoreGState()
     }
 
     private static func drawArrow(from start: CGPoint, to end: CGPoint, style: AnnotationStyle, in ctx: CGContext) {

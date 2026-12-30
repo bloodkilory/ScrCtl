@@ -121,6 +121,10 @@ public final class ScreenshotEditorWindowController: NSObject {
         sessions.values.first?.windowForTesting
     }
 
+    internal var activeSessionCanvasForTesting: AnnotationCanvasView? {
+        sessions.values.first?.annotationCanvasForTesting
+    }
+
     private func nextCascadeOffset() -> CGPoint {
         let activeCount = sessions.count
         if activeCount == 0 {
@@ -185,6 +189,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
     private var scrollView: NSScrollView?
     private var toolbarModel: ToolbarViewModel?
     private var footerModel: EditorFooterViewModel?
+    private let signatureCreator = TrackpadSignaturePanelController()
     private var keyMonitor: Any?
     private var ocrTask: Task<Void, Never>?
     private var ocrGeneration: UInt64 = 0
@@ -203,6 +208,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
     internal var textSelectionOverlayForTesting: LiveTextSelectionOverlayView? { textSelectionOverlay }
     internal var toolbarModelForTesting: ToolbarViewModel? { toolbarModel }
     internal var windowForTesting: NSWindow? { window }
+    internal var annotationCanvasForTesting: AnnotationCanvasView? { annotationCanvas }
 
     init(
         initialImage: CGImage,
@@ -360,6 +366,12 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
             self.syncUIStateFromHistory()
         }
 
+        canvas.onSignatureSelectionChanged = { [weak self] placed in
+            guard let self, let placed, let model = self.toolbarModel, model.activeTool == .signature else { return }
+            model.syncStyleFromSelectedSignature(color: placed.color, strokeWidth: placed.strokeWidth)
+            self.annotationCanvas?.setCurrentStyleSilently(model.style)
+        }
+
         model.onSelectTool = { [weak self] tool in
             guard let self else { return }
             if tool != nil && self.toolbarModel?.isCropping == true {
@@ -373,6 +385,29 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
         }
         model.onStyleChanged = { [weak canvas] style in
             canvas?.currentStyle = style
+        }
+        model.onInsertSignature = { [weak self] signature in
+            guard let self, let canvas = self.annotationCanvas else { return }
+            self.toolbarModel?.signatureStore.select(id: signature.id)
+            _ = canvas.insertSignature(signature)
+        }
+        model.onCreateSignature = { [weak self] in
+            guard let self else { return }
+            self.signatureCreator.present(
+                relativeTo: self.window,
+                level: .floating,
+                onComplete: { [weak self] saved in
+                    guard let self else { return }
+                    self.toolbarModel?.signatureStore.add(saved)
+                    if self.toolbarModel?.activeTool != .signature {
+                        self.toolbarModel?.selectTool(.signature)
+                    }
+                    _ = self.annotationCanvas?.insertSignature(saved)
+                }
+            )
+        }
+        model.onDeleteSignature = { [weak self] id in
+            self?.toolbarModel?.signatureStore.delete(id: id)
         }
         model.onToggleCrop = { [weak self] in
             self?.toggleCropMode()
@@ -483,6 +518,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
     }
 
     private func cleanupAndClose() {
+        signatureCreator.dismiss(notifyCancel: false)
         if let keyMonitor {
             NSEvent.removeMonitor(keyMonitor)
             self.keyMonitor = nil
@@ -541,6 +577,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
     }
 
     func windowWillClose(_ notification: Notification) {
+        signatureCreator.dismiss(notifyCancel: false)
         if let keyMonitor {
             NSEvent.removeMonitor(keyMonitor)
             self.keyMonitor = nil
@@ -571,13 +608,19 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
             let flags = event.modifierFlags.intersection(.deviceIndependentFlagsMask)
             let keyChar = event.charactersIgnoringModifiers?.lowercased()
 
+            if event.keyCode == 51 || event.keyCode == 117 { // Delete / Forward Delete
+                if self.toolbarModel?.isCropping != true,
+                   self.annotationCanvas?.deleteSelectedSignature() == true {
+                    return nil
+                }
+            }
             if event.keyCode == 53 { // Esc
                 if self.toolbarModel?.isCropping == true {
                     self.exitCropMode()
+                } else if self.annotationCanvas?.hasSelectedSignature == true {
+                    self.annotationCanvas?.deselectSignature()
                 } else if self.toolbarModel?.activeTool != nil {
-                    self.toolbarModel?.activeTool = nil
-                    self.annotationCanvas?.activeTool = nil
-                    self.syncTextSelectionEnabled()
+                    self.toolbarModel?.selectTool(nil)
                 } else if self.textSelectionOverlay?.hasActiveSelection == true {
                     self.textSelectionOverlay?.clearSelection()
                 } else {
@@ -733,7 +776,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
     private func enterCropMode() {
         guard let canvas = annotationCanvas, let crop = cropOverlay else { return }
         canvas.commitActiveTextIfNeeded()
-        toolbarModel?.activeTool = nil
+        toolbarModel?.selectTool(nil)
         canvas.activeTool = nil
 
         let img = history.currentBaseImage
@@ -861,6 +904,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
         cropOverlay?.imagePixelSize = CGSize(width: img.width, height: img.height)
 
         if refitZoom {
+            canvas.deselectSignature()
             let fit = computeFitScale(referenceSize: ref, viewportSize: scroll.contentSize)
             zoomScale = fit
             footerModel?.zoomPercent = Double((fit * 100).rounded())

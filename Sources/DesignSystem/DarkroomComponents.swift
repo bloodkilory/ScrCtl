@@ -81,17 +81,20 @@ public struct DarkroomPrimaryButton: View {
     private let title: String
     private let systemImage: String?
     private let accent: Color
+    private let isEnabled: Bool
     private let action: () -> Void
 
     public init(
         _ title: String,
         systemImage: String? = nil,
         accent: Color = DarkroomTheme.accentAmber,
+        isEnabled: Bool = true,
         action: @escaping () -> Void
     ) {
         self.title = title
         self.systemImage = systemImage
         self.accent = accent
+        self.isEnabled = isEnabled
         self.action = action
     }
 
@@ -105,15 +108,20 @@ public struct DarkroomPrimaryButton: View {
                 Text(title)
                     .font(.system(size: 12.5, weight: .semibold))
             }
-            .foregroundStyle(Color(hex: 0x141312))
+            .foregroundStyle(isEnabled ? Color(hex: 0x141312) : DarkroomTheme.textSecondary)
             .padding(.horizontal, 12)
             .padding(.vertical, 7)
             .background(
                 RoundedRectangle(cornerRadius: DarkroomTheme.buttonRadius, style: .continuous)
-                    .fill(accent)
+                    .fill(isEnabled ? accent : DarkroomTheme.surfaceRaised)
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: DarkroomTheme.buttonRadius, style: .continuous)
+                    .strokeBorder(isEnabled ? .clear : DarkroomTheme.borderHairline, lineWidth: 1)
             )
         }
         .buttonStyle(.plain)
+        .disabled(!isEnabled)
     }
 }
 

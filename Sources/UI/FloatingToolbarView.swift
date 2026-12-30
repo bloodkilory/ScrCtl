@@ -26,8 +26,15 @@ public final class ToolbarViewModel {
     public var isUsingAutoStrokeWidth: Bool = true
     public var isUsingAutoFontSize: Bool = true
 
+    public var signatureStore: SignatureLibraryStore = .shared
+    private var savedDrawingColor: AnnotationColor?
+    private var preferredSignatureColor: AnnotationColor = AnnotationColor.palette.first(where: { $0.id == "ink" }) ?? AnnotationColor.palette[0]
+
     public var onSelectTool: ((AnnotationTool?) -> Void)?
     public var onStyleChanged: ((AnnotationStyle) -> Void)?
+    public var onInsertSignature: ((SavedSignature) -> Void)?
+    public var onCreateSignature: (() -> Void)?
+    public var onDeleteSignature: ((UUID) -> Void)?
     public var onToggleCrop: (() -> Void)?
     public var onSelectCropAspectRatio: ((CropAspectRatio) -> Void)?
     public var onResetCrop: (() -> Void)?
@@ -130,6 +137,56 @@ public final class ToolbarViewModel {
             setManualStrokeWidth(style.strokeWidth + (increase ? 0.5 : -0.5))
         }
     }
+
+    /// Switches tool while remembering distinct default ink colors for signatures (default carbon black)
+    /// vs regular highlight annotations (default crimson), so signing white documents looks natural immediately.
+    ///
+    /// Tool switch notifications fire BEFORE swapping colors so the canvas commits active text or
+    /// deselects any placed signature under the previous tool's style rather than recoloring it.
+    public func selectTool(_ next: AnnotationTool?) {
+        let previous = activeTool
+        guard previous != next else { return }
+
+        activeTool = next
+        onSelectTool?(next)
+
+        if previous == .signature && next != .signature {
+            preferredSignatureColor = style.color
+            if let restored = savedDrawingColor, restored != style.color {
+                style.color = restored
+                onStyleChanged?(style)
+            }
+        } else if previous != .signature && next == .signature {
+            savedDrawingColor = style.color
+            if style.color != preferredSignatureColor {
+                style.color = preferredSignatureColor
+                onStyleChanged?(style)
+            }
+        }
+    }
+
+    /// Mirrors an already-placed signature's color and stroke width into the toolbar UI without
+    /// firing `onStyleChanged` (used when selecting an existing signature on the canvas).
+    public func syncStyleFromSelectedSignature(color: AnnotationColor, strokeWidth: CGFloat) {
+        guard activeTool == .signature else { return }
+        preferredSignatureColor = color
+        if style.color != color {
+            style.color = color
+        }
+        if abs(style.strokeWidth - strokeWidth) > 0.05 {
+            style.strokeWidth = strokeWidth
+        }
+    }
+
+    public func setColor(_ color: AnnotationColor) {
+        style.color = color
+        if activeTool == .signature {
+            preferredSignatureColor = color
+        } else {
+            savedDrawingColor = color
+        }
+        onStyleChanged?(style)
+    }
 }
 
 public struct FloatingToolbarView: View {
@@ -160,7 +217,11 @@ public struct FloatingToolbarView: View {
         if model.isCropping {
             cropControlBar
         } else if let tool = model.activeTool {
-            styleBar(for: tool)
+            if tool == .signature {
+                signatureBar(expanded: model.showImageTransformTools)
+            } else {
+                styleBar(for: tool)
+            }
         }
     }
 
@@ -226,8 +287,7 @@ public struct FloatingToolbarView: View {
                         model.onCancelCrop?()
                     }
                     let next: AnnotationTool? = (model.activeTool == tool) ? nil : tool
-                    model.activeTool = next
-                    model.onSelectTool?(next)
+                    model.selectTool(next)
                 }
             }
 
@@ -437,6 +497,113 @@ public struct FloatingToolbarView: View {
         .shadow(color: .black.opacity(0.35), radius: 8, x: 0, y: 3)
     }
 
+    private func signatureBar(expanded: Bool) -> some View {
+        let signatures = model.signatureStore.signatures
+        let preferredTooltipEdge: DarkroomTooltipEdge = model.expandsSubbarUpward ? .top : .bottom
+
+        return HStack(spacing: 8) {
+            if signatures.isEmpty {
+                Text("暂无签名")
+                    .font(.system(size: 11, weight: .medium))
+                    .foregroundStyle(DarkroomTheme.textMuted)
+                    .padding(.leading, 2)
+            } else {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 6) {
+                        ForEach(signatures) { signature in
+                            SignatureLibraryCard(
+                                signature: signature,
+                                inkHex: model.style.color.hex,
+                                isSelected: model.signatureStore.selectedSignatureID == signature.id,
+                                tooltipEdge: preferredTooltipEdge,
+                                onInsert: {
+                                    model.onInsertSignature?(signature)
+                                },
+                                onDelete: {
+                                    model.onDeleteSignature?(signature.id)
+                                }
+                            )
+                        }
+                    }
+                    .padding(.vertical, 1)
+                }
+                .frame(maxWidth: expanded ? 256 : 196, maxHeight: 28)
+            }
+
+            Button {
+                DarkroomTooltipController.shared.hideImmediately()
+                model.onCreateSignature?()
+            } label: {
+                HStack(spacing: 4) {
+                    Image(systemName: "plus")
+                        .font(.system(size: 10, weight: .bold))
+                    Text("新建签名")
+                        .font(.system(size: 11, weight: .semibold))
+                }
+                .foregroundStyle(DarkroomTheme.accentAmber)
+                .padding(.horizontal, 8)
+                .padding(.vertical, 5)
+                .background(
+                    RoundedRectangle(cornerRadius: DarkroomTheme.buttonRadius, style: .continuous)
+                        .fill(DarkroomTheme.accentAmberSoft)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: DarkroomTheme.buttonRadius, style: .continuous)
+                        .strokeBorder(DarkroomTheme.accentAmber.opacity(0.6), lineWidth: 1)
+                )
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .darkroomTooltip("使用触控板创建新签名", preferredEdge: preferredTooltipEdge)
+
+            HairlineDivider(.vertical, length: 14)
+
+            HStack(spacing: 5) {
+                ForEach(AnnotationColor.palette) { swatch in
+                    let selected = model.style.color == swatch
+                    Button {
+                        model.setColor(swatch)
+                    } label: {
+                        ZStack {
+                            Circle()
+                                .fill(Color(hex: swatch.hex))
+                                .frame(width: 14, height: 14)
+                                .overlay(
+                                    Circle()
+                                        .strokeBorder(Color.white.opacity(0.25), lineWidth: 0.75)
+                                )
+                            if selected {
+                                Circle()
+                                    .strokeBorder(DarkroomTheme.accentAmber, lineWidth: 1.5)
+                                    .frame(width: 20, height: 20)
+                            }
+                        }
+                        .frame(width: 21, height: 21)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .darkroomTooltip(swatch.name, preferredEdge: preferredTooltipEdge)
+                }
+            }
+
+            if expanded {
+                HairlineDivider(.vertical, length: 14)
+                strokeWidthControl(expanded: false)
+            }
+        }
+        .padding(.horizontal, 9)
+        .padding(.vertical, 5)
+        .background(
+            RoundedRectangle(cornerRadius: DarkroomTheme.panelRadius, style: .continuous)
+                .fill(DarkroomTheme.surfacePanel.opacity(0.97))
+        )
+        .overlay(
+            RoundedRectangle(cornerRadius: DarkroomTheme.panelRadius, style: .continuous)
+                .strokeBorder(DarkroomTheme.borderHairline, lineWidth: 1)
+        )
+        .shadow(color: .black.opacity(0.35), radius: 8, x: 0, y: 3)
+    }
+
     private func styleBar(for tool: AnnotationTool) -> some View {
         let isExpanded = model.showImageTransformTools
 
@@ -454,8 +621,7 @@ public struct FloatingToolbarView: View {
                     ForEach(AnnotationColor.palette) { swatch in
                         let selected = model.style.color == swatch
                         Button {
-                            model.style.color = swatch
-                            model.onStyleChanged?(model.style)
+                            model.setColor(swatch)
                         } label: {
                             ZStack {
                                 Circle()
@@ -899,6 +1065,130 @@ private struct ToolbarDragHandleResponder: NSViewRepresentable {
                 return win.convertPoint(toScreen: event.locationInWindow)
             }
             return NSEvent.mouseLocation
+        }
+    }
+}
+
+// MARK: - Signature Library Mini Card
+
+private struct SignatureLibraryCard: View {
+    let signature: SavedSignature
+    let inkHex: Int
+    let isSelected: Bool
+    let tooltipEdge: DarkroomTooltipEdge
+    let onInsert: () -> Void
+    let onDelete: () -> Void
+
+    @State private var isHovered = false
+
+    private var previewInkColor: Color {
+        // Keep ivory white ink legible on light card preview by falling back to dark ink in thumbnail
+        inkHex == 0xF5F2EB ? Color(hex: 0x141312) : Color(hex: inkHex)
+    }
+
+    var body: some View {
+        ZStack(alignment: .topTrailing) {
+            Button {
+                DarkroomTooltipController.shared.hideImmediately()
+                onInsert()
+            } label: {
+                SignatureThumbnailCanvas(strokes: signature.strokes, aspectRatio: signature.aspectRatio, inkColor: previewInkColor)
+                    .frame(width: 62, height: 26)
+                    .padding(.horizontal, 4)
+                    .background(
+                        RoundedRectangle(cornerRadius: DarkroomTheme.buttonRadius, style: .continuous)
+                            .fill(Color(hex: 0xF7F5F0))
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: DarkroomTheme.buttonRadius, style: .continuous)
+                            .strokeBorder(
+                                isSelected || isHovered ? DarkroomTheme.accentAmber : DarkroomTheme.borderHairline,
+                                lineWidth: isSelected ? 1.5 : 1.0
+                            )
+                    )
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .darkroomTooltip("点击放入画布（可拖拽缩放）", preferredEdge: tooltipEdge)
+
+            if isHovered {
+                Button {
+                    DarkroomTooltipController.shared.hideImmediately()
+                    onDelete()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 7.5, weight: .bold))
+                        .foregroundStyle(DarkroomTheme.textPrimary)
+                        .frame(width: 14, height: 14)
+                        .background(
+                            Circle()
+                                .fill(DarkroomTheme.semanticDanger.opacity(0.92))
+                        )
+                }
+                .buttonStyle(.plain)
+                .offset(x: 3, y: -3)
+                .darkroomTooltip("删除此签名", preferredEdge: tooltipEdge)
+            }
+        }
+        .padding(.top, 2)
+        .padding(.trailing, 2)
+        .onHover { isHovered = $0 }
+    }
+}
+
+private struct SignatureThumbnailCanvas: View {
+    let strokes: [SignatureStroke]
+    let aspectRatio: CGFloat
+    let inkColor: Color
+
+    var body: some View {
+        Canvas { ctx, size in
+            guard size.width > 4, size.height > 4, !strokes.isEmpty else { return }
+            let pad: CGFloat = 3
+            let availW = size.width - pad * 2
+            let availH = size.height - pad * 2
+            let boxAspect = availW / availH
+            let drawW: CGFloat
+            let drawH: CGFloat
+            if aspectRatio > boxAspect {
+                drawW = availW
+                drawH = availW / aspectRatio
+            } else {
+                drawH = availH
+                drawW = availH * aspectRatio
+            }
+            let drawRect = CGRect(
+                x: pad + (availW - drawW) * 0.5,
+                y: pad + (availH - drawH) * 0.5,
+                width: drawW,
+                height: drawH
+            )
+
+            func mapPt(_ p: SignaturePoint) -> CGPoint {
+                CGPoint(x: drawRect.minX + p.x * drawRect.width, y: drawRect.minY + p.y * drawRect.height)
+            }
+
+            for stroke in strokes where !stroke.points.isEmpty {
+                let pts = stroke.points
+                if pts.count == 1 {
+                    let c = mapPt(pts[0])
+                    ctx.fill(Path(ellipseIn: CGRect(x: c.x - 1, y: c.y - 1, width: 2, height: 2)), with: .color(inkColor))
+                    continue
+                }
+                var path = Path()
+                path.move(to: mapPt(pts[0]))
+                for i in 1..<pts.count {
+                    let prev = mapPt(pts[i - 1])
+                    let curr = mapPt(pts[i])
+                    let mid = (i == pts.count - 1) ? curr : CGPoint(x: (prev.x + curr.x) * 0.5, y: (prev.y + curr.y) * 0.5)
+                    path.addQuadCurve(to: mid, control: prev)
+                }
+                ctx.stroke(
+                    path,
+                    with: .color(inkColor),
+                    style: StrokeStyle(lineWidth: 1.5, lineCap: .round, lineJoin: .round)
+                )
+            }
         }
     }
 }
