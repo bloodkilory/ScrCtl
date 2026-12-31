@@ -8,8 +8,9 @@
 <a href="https://github.com/bloodkilory/ScrCtl/releases/latest"><img src="https://img.shields.io/badge/Release-v1.2.0-F59E0B" alt="Latest Release v1.2.0"></a>
 <a href="https://github.com/jaywcjlove/awesome-mac/blob/master/README-zh.md#%E6%88%AA%E5%9B%BE%E5%B7%A5%E5%85%B7"><img src="https://img.shields.io/badge/Awesome%20Mac-Featured-fc60a8?logo=awesomelists&logoColor=white" alt="Featured in Awesome Mac"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8b5cf6" alt="MIT License"></a>
+<a href="https://bloodkilo.gumroad.com/l/scrctl-coffee"><img src="https://img.shields.io/badge/Sponsor-Buy%20Me%20a%20Coffee-f59e0b?logo=gumroad&logoColor=white" alt="Buy Me a Coffee on Gumroad"></a>
 </p>
-<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="https://bloodkilory.github.io/ScrCtl/">项目主页</a> · <a href="#真机界面预览">真机截图</a> · <a href="#安装">安装下载</a> · <a href="#功能亮点">功能亮点</a> · <a href="#常见问题">常见问题</a></p>
+<p align="center"><a href="README.md">中文</a> · <a href="README.en.md">English</a> · <a href="https://bloodkilory.github.io/ScrCtl/">项目主页</a> · <a href="#真机界面预览">真机截图</a> · <a href="#安装">安装下载</a> · <a href="#功能亮点">功能亮点</a> · <a href="#常见问题">常见问题</a> · <a href="#支持项目">请喝咖啡</a></p>
 
 <p align="center">
 <a href="docs/assets/screenshot-capture.png"><img src="docs/assets/screenshot-capture.png" width="840" alt="ScrCtl 真机界面 — 冻结截图、温和曲线平滑标注、外置悬浮操作栏与离线实况选字"></a>
@@ -182,6 +183,12 @@ xcodebuild test -project ScrCtl.xcodeproj -scheme ScrCtl -derivedDataPath build.
 ## 更新动态
 
 新版本发布、演示短片与其他小工具动态：[Bluesky](https://bsky.app/profile/miravalebuilds.bsky.social) · [YouTube](https://www.youtube.com/@miravalebuilds)
+
+## 支持项目
+
+ScrCtl 坚持**免费开源（MIT）**、无订阅、无遥测追踪，且所有官方安装包均自费通过 **Apple Developer ID 签名与公证**，确保下载后开箱即用。
+
+如果 ScrCtl 帮你在日常截图、识字或录屏中省下了时间，欢迎在 [Gumroad 请我喝杯咖啡](https://bloodkilo.gumroad.com/l/scrctl-coffee)（提供 3 / 5 / 10 美元档位并支持自定义金额，支持信用卡与 Apple Pay）。你的自愿赞赏将用于分摊每年 99 美元的 Apple 开发者年费与持续维护更新；点一颗 Star 或推荐给朋友同样是最好的鼓励！
 
 ## 开源许可
 
