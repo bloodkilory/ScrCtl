@@ -77,6 +77,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "如何用 Mac 触控板给截图或合同文档手写签名？",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "在截图操作栏或图片编辑器中点击签名图标并点击新建签名。画板虚线框与物理触控板 1:1 对应，支持多笔画抬指续写，按住 Shift 悬停瞄准，按 Enter 或 Esc 保存到本地多签名库并可无损缩放复用。"
+            }
+          },
+          {
+            "@type": "Question",
             "name": "如何在 Mac 上截取滚动长图？",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -194,15 +202,26 @@
       <div class="container">
         <div class="section-kicker">Real-Machine Screenshots</div>
         <h2>macOS 真机界面预览</h2>
-        <p class="section-lead">覆盖截图框选与标注、MP4 / GIF 实时录屏、桌面贴图实况划选文字与本地图片多窗口编辑，点击任意真机图可查看 1600×1000 高清原图。</p>
+        <p class="section-lead">覆盖触控板 1:1 手写签名、MP4 / GIF 实时录屏、桌面贴图实况划选文字与本地图片多窗口编辑，点击任意真机图可查看 1600×1000 高清原图。</p>
 
         <div class="showcase-grid">
+          <article class="showcase-card showcase-card-featured squircle-card">
+            <a class="showcase-shot" href="../assets/screenshot-signature.png" target="_blank" rel="noopener">
+              <img src="../assets/screenshot-signature.png" width="1600" height="1000" loading="lazy" alt="ScrCtl 原生触控板 1:1 手写签名面板、多签名库操作栏与高清矢量落签真机截图">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">01 / TRACKPAD SIGNATURES · V1.2.0 新增</div>
+              <h3>原生触控板 1:1 手写签名与多签名库</h3>
+              <p>画板虚线框与 Mac 物理触控板 1:1 绝对坐标对应，支持多笔画抬指续笔、按住 <code>Shift</code> 悬停精准瞄准与 <code>Enter / Esc</code> 键盘保存；多签名本地复用，落签后四角手柄无损等比矢量缩放。</p>
+            </div>
+          </article>
+
           <article class="showcase-card squircle-card">
             <a class="showcase-shot" href="../assets/screenshot-recording.png" target="_blank" rel="noopener">
               <img src="../assets/screenshot-recording.png" width="1600" height="1000" loading="lazy" alt="ScrCtl 实时区域录屏选区与 MP4/GIF 预备条真机截图">
             </a>
             <div class="showcase-meta">
-              <div class="showcase-tag">01 / LIVE RECORDING · MP4 &amp; GIF</div>
+              <div class="showcase-tag">02 / LIVE RECORDING · MP4 &amp; GIF</div>
               <h3>实时录屏选区与 MP4 / GIF 预备条</h3>
               <p>不冻结实时桌面即可精细框选录屏区域，预备条一键切换 MP4 或 GIF 动图、1080p 社交标准 / 1440p 高清画质及系统声音，按钮附克制悬浮提示。</p>
             </div>
@@ -213,7 +232,7 @@
               <img src="../assets/screenshot-recording-active.png" width="1600" height="1000" loading="lazy" alt="ScrCtl 录屏进行中红色录制框与底部悬浮控制条真机截图">
             </a>
             <div class="showcase-meta">
-              <div class="showcase-tag">02 / ACTIVE RECORDING HUD</div>
+              <div class="showcase-tag">03 / ACTIVE RECORDING HUD</div>
               <h3>录屏进行中边界提示与悬浮停止条</h3>
               <p>录制过程中以清晰红框标示画面范围，底部轻量悬浮条实时计时；按 <code>Enter</code> 立即结束保存，自动压缩并把文件复制到剪贴板随时粘贴发送。</p>
             </div>
@@ -224,7 +243,7 @@
               <img src="../assets/screenshot-pin-ocr.png" width="1600" height="1000" loading="lazy" alt="ScrCtl 桌面贴图自由拖动与 Apple VisionKit 离线实况选字真机截图">
             </a>
             <div class="showcase-meta">
-              <div class="showcase-tag">03 / PIN &amp; OFFLINE LIVE TEXT OCR</div>
+              <div class="showcase-tag">04 / PIN &amp; OFFLINE LIVE TEXT OCR</div>
               <h3>桌面贴图自由拖动 + 离线实况选字</h3>
               <p>截图一键 Pin 到桌面置顶，支持跨多显示器任意位置拖动摆放与 25%–300% 滚轮缩放；直接用鼠标拖选图片文字按 <code>⌘C</code> 复制，或 <code>⇧⌘C</code> 提取全文。</p>
             </div>
@@ -235,7 +254,7 @@
               <img src="../assets/screenshot-editor.png" width="1600" height="1000" loading="lazy" alt="ScrCtl 本地图片与长截图多窗口编辑界面真机截图">
             </a>
             <div class="showcase-meta">
-              <div class="showcase-tag">04 / LOCAL IMAGE EDITOR</div>
+              <div class="showcase-tag">05 / LOCAL IMAGE EDITOR</div>
               <h3>本地图片 &amp; 长截图多窗口无损编辑</h3>
               <p>原生暗房独立编辑窗口支持交互式裁剪、90° 旋转、矢量标注、打码与同步实况识字；<code>⌘S</code> 安全覆写原图，<code>⇧⌘S</code> 另存副本，也可一键重新 Pin 回桌面。</p>
             </div>
@@ -318,6 +337,12 @@
                 <td class="col-scrctl">支持（外置操作栏 + 绘制自动隐身）</td>
                 <td>基础标注，无冻结标注流</td>
                 <td>多数支持</td>
+              </tr>
+              <tr>
+                <td>原生触控板手写签名与多签名库</td>
+                <td class="col-scrctl"><strong>支持（1:1 绝对坐标续笔 + <code>Shift</code> 悬停瞄准 + 多签名无损缩放）</strong></td>
+                <td>仅「预览」内支持</td>
+                <td>极少内置</td>
               </tr>
               <tr>
                 <td>离线实况选字 / OCR 识字</td>
@@ -416,6 +441,10 @@
                   <td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd> / <kbd>⌘L</kbd> <kbd>⌘R</kbd></td>
                   <td>撤销与重做 / 左旋或右旋 90°</td>
                 </tr>
+                <tr>
+                  <td><kbd>Shift</kbd> / <kbd>Enter</kbd></td>
+                  <td>触控板签名悬停瞄准 / 键盘保存签名</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -437,6 +466,10 @@
           <details class="faq-item squircle-card" open>
             <summary>首次打开会提示“无法验证开发者”吗？</summary>
             <p>不会。从 <code>v1.1.0</code> 起，官方正式 Release 安装包已使用 Apple Developer ID 证书签名并完成 Apple 公证（Notarized），下载后直接拖入「应用程序」即可运行；仅自行从源码无证书编译时需要通过「系统设置 → 隐私与安全性 → 仍要打开」放行。</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>如何用 Mac 触控板给截图或合同文档手写签名？</summary>
+            <p>在截图操作栏或本地图片编辑器中点击<strong>签名</strong>图标并点击<strong>新建签名</strong>。画板虚线框与 Mac 物理触控板 1:1 绝对坐标对应，支持多笔画抬指续写，按住 <code>Shift</code> 可悬停瞄准落点后松手落墨，写完直接按 <code>Enter</code> 或 <code>Esc</code> 键盘保存进本地多签名库，落签后支持无损等比矢量缩放。</p>
           </details>
           <details class="faq-item squircle-card">
             <summary>如何在截图后或桌面贴图上直接选取复制文字？</summary>

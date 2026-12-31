@@ -401,6 +401,33 @@ h2 {
   transform: translateY(-2px);
 }
 
+.showcase-card-featured {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.38fr 1fr;
+  align-items: center;
+  gap: 24px;
+  padding: 14px;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(245, 158, 11, 0.1), transparent 48%),
+    var(--surface-panel);
+  border-color: var(--accent-amber-border);
+}
+
+.showcase-card-featured .showcase-meta {
+  padding: 6px 10px;
+}
+
+.showcase-card-featured .showcase-meta h3 {
+  font-size: 20px;
+  margin-bottom: 10px;
+}
+
+.showcase-card-featured .showcase-meta p {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
 .showcase-shot {
   display: block;
   overflow: hidden;
@@ -660,7 +687,8 @@ details.faq-item p {
 @media (max-width: 900px) {
   .hero-grid,
   .shortcuts-grid,
-  .showcase-grid {
+  .showcase-grid,
+  .showcase-card-featured {
     grid-template-columns: 1fr;
   }
 

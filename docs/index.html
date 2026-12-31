@@ -77,6 +77,14 @@
         "mainEntity": [
           {
             "@type": "Question",
+            "name": "How do I sign a document or screenshot with my Mac trackpad?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click the Signature icon in the floating toolbar or image editor and click + New. The dashed pad maps 1:1 to your physical Mac trackpad so you can lift your finger between strokes, hold Shift to hover-aim, and press Enter or Esc to save to your reusable multi-signature library."
+            }
+          },
+          {
+            "@type": "Question",
             "name": "How do I take a scrolling screenshot on macOS with ScrCtl?",
             "acceptedAnswer": {
               "@type": "Answer",
@@ -194,15 +202,26 @@
       <div class="container">
         <div class="section-kicker">Real-Machine Screenshots</div>
         <h2>Captured straight from macOS</h2>
-        <p class="section-lead">Real interface captures covering screenshot markup, live MP4/GIF screen recording, freely draggable desktop pins with Live Text selection, and local image editing. Click any image for full 1600×1000 resolution.</p>
+        <p class="section-lead">Real interface captures covering 1:1 trackpad handwriting signatures, live MP4/GIF screen recording, freely draggable desktop pins with Live Text selection, and local image editing. Click any image for full 1600×1000 resolution.</p>
 
         <div class="showcase-grid">
+          <article class="showcase-card showcase-card-featured squircle-card">
+            <a class="showcase-shot" href="assets/screenshot-signature.png" target="_blank" rel="noopener">
+              <img src="assets/screenshot-signature.png" width="1600" height="1000" loading="lazy" alt="ScrCtl native 1:1 macOS trackpad handwriting signature panel, multi-signature library bar, and placed vector signature">
+            </a>
+            <div class="showcase-meta">
+              <div class="showcase-tag">01 / TRACKPAD SIGNATURES · NEW IN V1.2.0</div>
+              <h3>Native 1:1 Trackpad Signatures &amp; Multi-Signature Library</h3>
+              <p>Sign directly on your Mac trackpad with 1:1 physical coordinate mapping, multi-stroke lift-and-continue, optional <code>Shift</code> hover-aim precision, and <code>Enter / Esc</code> keyboard-only save. Reuse multiple saved signatures from the toolbar and scale them losslessly on any screenshot, PDF, or long capture.</p>
+            </div>
+          </article>
+
           <article class="showcase-card squircle-card">
             <a class="showcase-shot" href="assets/screenshot-recording.png" target="_blank" rel="noopener">
               <img src="assets/screenshot-recording.png" width="1600" height="1000" loading="lazy" alt="ScrCtl live region screen recording selection and MP4/GIF pre-record bar">
             </a>
             <div class="showcase-meta">
-              <div class="showcase-tag">01 / LIVE RECORDING · MP4 &amp; GIF</div>
+              <div class="showcase-tag">02 / LIVE RECORDING · MP4 &amp; GIF</div>
               <h3>Live Region Selection &amp; MP4 / GIF Bar</h3>
               <p>Frame any region without freezing the live desktop. Switch between MP4 and GIF, 1080p social or 1440p HD presets, and system audio in one compact bar with restrained hover tooltips.</p>
             </div>
@@ -213,7 +232,7 @@
               <img src="assets/screenshot-recording-active.png" width="1600" height="1000" loading="lazy" alt="ScrCtl active screen recording perimeter frame and live HUD stop bar">
             </a>
             <div class="showcase-meta">
-              <div class="showcase-tag">02 / ACTIVE RECORDING HUD</div>
+              <div class="showcase-tag">03 / ACTIVE RECORDING HUD</div>
               <h3>Live Recording Perimeter &amp; Floating HUD</h3>
               <p>A crisp red border tracks the active recording area while the compact floating HUD displays live elapsed time. Press <code>Enter</code> to stop, save, and copy the file straight to your clipboard.</p>
             </div>
@@ -224,7 +243,7 @@
               <img src="assets/screenshot-pin-ocr.png" width="1600" height="1000" loading="lazy" alt="ScrCtl freely draggable desktop pin with Apple VisionKit Live Text selection">
             </a>
             <div class="showcase-meta">
-              <div class="showcase-tag">03 / PIN &amp; OFFLINE LIVE TEXT OCR</div>
+              <div class="showcase-tag">04 / PIN &amp; OFFLINE LIVE TEXT OCR</div>
               <h3>Freely Draggable Pin + Live Text Selection</h3>
               <p>Pin any screenshot above all windows and drag it freely anywhere across displays with 25%–300% scroll zoom. Drag right across text to copy with <code>⌘C</code>, or extract all text via <code>⇧⌘C</code>.</p>
             </div>
@@ -235,7 +254,7 @@
               <img src="assets/screenshot-editor.png" width="1600" height="1000" loading="lazy" alt="ScrCtl multi-window local image and long screenshot editor">
             </a>
             <div class="showcase-meta">
-              <div class="showcase-tag">04 / LOCAL IMAGE EDITOR</div>
+              <div class="showcase-tag">05 / LOCAL IMAGE EDITOR</div>
               <h3>Multi-Window Local Image &amp; Long Capture Editor</h3>
               <p>Native darkroom editor with interactive crop, 90° rotate, vector markup, mosaic, and automatic Live Text OCR. Save in place with <code>⌘S</code>, save a copy with <code>⇧⌘S</code>, or pin back to your desktop.</p>
             </div>
@@ -318,6 +337,12 @@
                 <td class="col-scrctl">Yes (outside toolbar + auto-hide)</td>
                 <td>Basic markup, no freeze flow</td>
                 <td>Supported by most</td>
+              </tr>
+              <tr>
+                <td>Native Trackpad Handwriting Signatures</td>
+                <td class="col-scrctl"><strong>Yes (1:1 trackpad mapping + <code>Shift</code> hover-aim + multi-signature library)</strong></td>
+                <td>Preview app only</td>
+                <td>Rarely built in</td>
               </tr>
               <tr>
                 <td>Offline Live Text OCR Selection</td>
@@ -416,6 +441,10 @@
                   <td><kbd>⌘Z</kbd> / <kbd>⇧⌘Z</kbd> / <kbd>⌘L</kbd> <kbd>⌘R</kbd></td>
                   <td>Undo &amp; Redo / Rotate 90° left or right</td>
                 </tr>
+                <tr>
+                  <td><kbd>Shift</kbd> / <kbd>Enter</kbd></td>
+                  <td>Trackpad signature hover-aim / Save signature cleanly</td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -437,6 +466,10 @@
           <details class="faq-item squircle-card" open>
             <summary>Is ScrCtl signed and notarized for macOS Gatekeeper?</summary>
             <p>Yes. Starting with <code>v1.1.0</code>, official GitHub Releases are signed with an Apple Developer ID certificate and notarized by Apple, so ScrCtl opens right away after dragging into Applications. Only unsigned local source builds require <strong>System Settings → Privacy &amp; Security → Open Anyway</strong>.</p>
+          </details>
+          <details class="faq-item squircle-card">
+            <summary>How do I sign a document or screenshot with my Mac trackpad?</summary>
+            <p>Click the <strong>Signature</strong> icon in the screenshot toolbar or image editor and choose <strong>+ New</strong>. The dashed pad maps 1:1 to your physical Mac trackpad — lift your finger anytime for multi-stroke signatures, hold <code>Shift</code> to hover-aim before inking, and press <code>Enter</code> or <code>Esc</code> to save into your reusable signature library.</p>
           </details>
           <details class="faq-item squircle-card">
             <summary>How do I select and copy text from a screenshot or desktop pin?</summary>

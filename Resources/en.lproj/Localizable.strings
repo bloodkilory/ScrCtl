@@ -328,7 +328,7 @@
 "sig.empty.trackpad" = "Click here to sign with your trackpad";
 "sig.empty.mouse" = "Drag with left mouse button to sign here";
 "sig.empty.trackpadSub" = "Dashed frame maps 1:1 to your physical trackpad surface";
-"sig.action.undo" = "Undo Stroke";
+"sig.action.undo" = "Undo";
 "sig.action.clear" = "Clear";
 "sig.action.cancel" = "Cancel";
 "sig.action.save" = "Save Signature";

@@ -92,7 +92,7 @@ public final class TrackpadSignaturePanelController: NSObject, NSWindowDelegate 
         state.strokeCount = 0
         state.hasContent = false
 
-        let panelSize = NSSize(width: 480, height: 416)
+        let panelSize = NSSize(width: 516, height: 416)
         let origin = computeOrigin(size: panelSize, relativeTo: anchorWindow)
         let frame = NSRect(origin: origin, size: panelSize)
 
@@ -498,6 +498,7 @@ private struct TrackpadSignatureCreatorView: View {
                         Text("Enter / Esc")
                             .font(DarkroomTheme.monoFont(size: 11, weight: .semibold))
                             .foregroundStyle(state.canSave ? Color(hex: 0x141312) : DarkroomTheme.textSecondary)
+                            .fixedSize(horizontal: true, vertical: false)
                             .padding(.horizontal, 5)
                             .padding(.vertical, 2)
                             .background(
@@ -507,6 +508,7 @@ private struct TrackpadSignatureCreatorView: View {
                         Text(L10n.tr("sig.action.save"))
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(state.canSave ? Color(hex: 0x141312) : DarkroomTheme.textSecondary)
+                            .fixedSize(horizontal: true, vertical: false)
                     }
                     .padding(.horizontal, 10)
                     .padding(.vertical, 6)

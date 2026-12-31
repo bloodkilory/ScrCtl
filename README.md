@@ -27,9 +27,16 @@ Designed as an all-in-one, lightweight open-source alternative to tools like **S
 
 ## Real-Machine Screenshots
 
-All screenshots below are captured directly from ScrCtl's real macOS UI across screenshot capture, MP4/GIF screen recording, desktop pin Live Text OCR, and local image editing:
+All screenshots below are captured directly from ScrCtl's real macOS UI across 1:1 trackpad handwriting signatures, screenshot capture, MP4/GIF screen recording, desktop pin Live Text OCR, and local image editing:
 
 <table>
+  <tr>
+    <td colspan="2" valign="top">
+      <a href="docs/assets/screenshot-signature.png"><img src="docs/assets/screenshot-signature.png" alt="ScrCtl native 1:1 macOS trackpad handwriting signature pad, multi-signature library bar, and placed vector signature"></a>
+      <br><b>Native 1:1 Trackpad Handwriting Signatures &amp; Multi-Signature Library (New in v1.2.0)</b><br>
+      <sub>Sign directly on your Mac trackpad with 1:1 coordinate mapping, multi-stroke lift-and-continue, optional <code>Shift</code> hover-aim precision, and <code>Enter / Esc</code> keyboard save; reuse saved signatures from the toolbar and scale losslessly on any screenshot or document.</sub>
+    </td>
+  </tr>
   <tr>
     <td width="50%" valign="top">
       <a href="docs/assets/screenshot-recording.png"><img src="docs/assets/screenshot-recording.png" alt="ScrCtl live region screen recording selection and MP4/GIF pre-record bar"></a>
@@ -83,7 +90,8 @@ All screenshots below are captured directly from ScrCtl's real macOS UI across s
 | --- | --- | --- | --- |
 | License & Cost | **Free & Open-Source (MIT)** | Built-in, closed-source | Closed-source; paid or subscription for full features |
 | Architecture & Size | Native Swift 6 + AppKit / ScreenCaptureKit / VisionKit (~3.0 MB DMG) | System built-in | Varies by vendor |
-| Freeze Capture + Markup + Mosaic + Trackpad Signatures | **Yes (outside-first toolbar + auto-hide + multi-signature library)** | Basic markup; signatures in Preview only | Basic markup; rarely trackpad signatures |
+| Freeze Capture + Markup + Mosaic | **Yes (outside-first toolbar + auto-hide + gentle curve smoothing)** | Basic markup only | Basic markup supported by most |
+| Native Trackpad Handwriting Signatures | **Yes (1:1 trackpad mapping + `Shift` hover-aim + multi-signature vector library)** | Preview app only | Rarely built in |
 | Offline Live Text OCR Selection | **Yes (Capture overlay, desktop pins & image editor)** | Preview app only | Paid tier or separate tool |
 | Scrolling Screenshot Stitching | Yes | No | Available in select paid tools |
 | Always-on-Top Freely Draggable Pin | **Yes (multi-display drag + zoom + text selection)** | No | Separate tool or paid suite |
@@ -131,6 +139,7 @@ All global hotkeys can be customized in **Preferences & Shortcuts…** from the 
 | `⌘L` / `⌘R` | Rotate 90° left / right (Image Editor) |
 | `[` / `]` | Decrease / increase active stroke width or font size (Image Editor) |
 | `⌘+` / `⌘-` / `⌘0` | Zoom in / out / reset zoom (Desktop Pin & Image Editor) |
+| `Shift` (Trackpad Sign) | Hover-aim crosshair without inking to align multi-stroke signatures |
 | `Esc` | Clear text selection, exit overlay, or cancel recording |
 
 ## macOS Permissions
@@ -148,6 +157,10 @@ Opening and editing local image files works without Screen Recording permission.
 ### Is ScrCtl signed and notarized for macOS Gatekeeper?
 
 Yes. Starting with `v1.1.0`, official GitHub Releases are signed with an **Apple Developer ID certificate and notarized by Apple**, so ScrCtl opens directly after dragging into Applications. If you build locally from source without a signing certificate, you can allow it once via **System Settings → Privacy & Security → Open Anyway**.
+
+### How do I sign a document or screenshot with my Mac trackpad?
+
+Click the **Signature** icon in the screenshot toolbar or image editor and click **+ New**. The dashed pad maps 1:1 to your physical Mac trackpad — lift your finger anytime to continue multi-stroke signatures, hold `Shift` to hover-aim before inking, and press `Enter` or `Esc` to save into your reusable signature library. Once placed, drag to position and use corner handles for lossless vector scaling.
 
 ### How do I take a scrolling screenshot on macOS with ScrCtl?
 
