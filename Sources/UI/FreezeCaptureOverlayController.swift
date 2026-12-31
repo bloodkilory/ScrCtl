@@ -784,14 +784,14 @@ internal final class FreezeOverlayCanvasView: NSView {
                 menu.addItem(.separator())
             }
             if let all = self.allRecognizedText(), !all.isEmpty {
-                let item = NSMenuItem(title: "复制全部文字", action: #selector(self.handleMenuCopyAllText), keyEquivalent: "")
+                let item = NSMenuItem(title: L10n.tr("freeze.menu.copyAllText"), action: #selector(self.handleMenuCopyAllText), keyEquivalent: "")
                 item.target = self
                 menu.addItem(item)
             }
-            let copyImg = NSMenuItem(title: "复制截图并关闭", action: #selector(self.handleMenuConfirmCopy), keyEquivalent: "")
+            let copyImg = NSMenuItem(title: L10n.tr("freeze.menu.copyAndClose"), action: #selector(self.handleMenuConfirmCopy), keyEquivalent: "")
             copyImg.target = self
             menu.addItem(copyImg)
-            let pinItem = NSMenuItem(title: "贴图置顶到桌面", action: #selector(self.handleMenuPin), keyEquivalent: "")
+            let pinItem = NSMenuItem(title: L10n.tr("freeze.menu.pin"), action: #selector(self.handleMenuPin), keyEquivalent: "")
             pinItem.target = self
             menu.addItem(pinItem)
         }
@@ -1239,7 +1239,7 @@ internal final class FreezeOverlayCanvasView: NSView {
 
         // 2. Mode prompt banner in window selection mode while idle
         if case .idle = phase, mode == .window {
-            let promptSize = topPromptBadge.update(text: "窗口截图 · 移动鼠标高亮切换窗口，单击选定（支持拖拽框选 · Esc 退出）")
+            let promptSize = topPromptBadge.update(text: L10n.tr("freeze.windowPrompt"))
             topPromptBadge.frame = CGRect(
                 x: bounds.midX - promptSize.width / 2,
                 y: bounds.height - 54,
@@ -1310,7 +1310,7 @@ internal final class FreezeOverlayCanvasView: NSView {
             let pxH = Int((cutout.height * capture.scaleFactor).rounded())
             let label: String
             if !isLockedSelection, let win = hoveredWindow, !win.ownerName.isEmpty {
-                label = "窗口 · \(win.ownerName)  (\(Int(cutout.width)) × \(Int(cutout.height)))"
+                label = L10n.tr("freeze.windowBadge", win.ownerName, Int(cutout.width), Int(cutout.height))
             } else {
                 label = "\(Int(cutout.width)) × \(Int(cutout.height))  (\(pxW)×\(pxH)px)"
             }

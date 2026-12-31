@@ -24,9 +24,9 @@ public enum ScreenFreezeError: LocalizedError {
     public var errorDescription: String? {
         switch self {
         case .permissionDenied:
-            return "尚未获得屏幕录制权限，请先在权限引导中开启。"
+            return L10n.tr("error.freeze.permissionDenied")
         case let .captureFailed(reason):
-            return "屏幕冻结抓帧失败：\(reason)"
+            return L10n.tr("error.freeze.captureFailed", reason)
         }
     }
 }
@@ -66,7 +66,7 @@ public final class ScreenFreezeEngine {
 
         let screens = NSScreen.screens
         guard !screens.isEmpty else {
-            throw ScreenFreezeError.captureFailed("未检测到可用显示器")
+            throw ScreenFreezeError.captureFailed(L10n.tr("error.freeze.noDisplay"))
         }
 
         struct ScreenTarget: Sendable {
@@ -141,7 +141,7 @@ public final class ScreenFreezeEngine {
         }
 
         guard !displayMap.isEmpty else {
-            throw ScreenFreezeError.captureFailed("未能获取显示器画面")
+            throw ScreenFreezeError.captureFailed(L10n.tr("error.freeze.noFrame"))
         }
 
         return FrozenSession(
@@ -203,7 +203,7 @@ public final class ScreenFreezeEngine {
                 } else if let image {
                     continuation.resume(returning: image)
                 } else {
-                    continuation.resume(throwing: ScreenFreezeError.captureFailed("空画面"))
+                    continuation.resume(throwing: ScreenFreezeError.captureFailed(L10n.tr("error.freeze.emptyFrame")))
                 }
             }
         }

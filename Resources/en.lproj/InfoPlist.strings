@@ -1,0 +1,4 @@
+/* InfoPlist.strings (English) */
+"NSScreenCaptureUsageDescription" = "ScrCtl requires Screen Recording permission for instant freeze screenshots, scrolling capture stitching, and region/window recording.";
+"NSMicrophoneUsageDescription" = "ScrCtl accesses the microphone only when you enable voiceover audio during recording.";
+"NSAppleEventsUsageDescription" = "ScrCtl uses Accessibility features to enhance global shortcuts and window detection.";

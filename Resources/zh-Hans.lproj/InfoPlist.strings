@@ -1,0 +1,4 @@
+/* InfoPlist.strings (Simplified Chinese) */
+"NSScreenCaptureUsageDescription" = "ScrCtl 需要屏幕录制权限以实现瞬时冻结截图、滚动长图拼接及区域/窗口录屏。";
+"NSMicrophoneUsageDescription" = "ScrCtl 可在您开启麦克风录制时收集解说音频。";
+"NSAppleEventsUsageDescription" = "ScrCtl 需要辅助能力以配合全局快捷键与窗口边界识别。";

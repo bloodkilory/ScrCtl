@@ -16,14 +16,14 @@ public enum AnnotationTool: String, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .rectangle: return "矩形"
-        case .ellipse: return "椭圆"
-        case .line: return "直线"
-        case .arrow: return "箭头"
-        case .freehand: return "画笔"
-        case .mosaic: return "马赛克"
-        case .text: return "文字"
-        case .signature: return "签名"
+        case .rectangle: return L10n.tr("tool.rectangle")
+        case .ellipse: return L10n.tr("tool.ellipse")
+        case .line: return L10n.tr("tool.line")
+        case .arrow: return L10n.tr("tool.arrow")
+        case .freehand: return L10n.tr("tool.freehand")
+        case .mosaic: return L10n.tr("tool.mosaic")
+        case .text: return L10n.tr("tool.text")
+        case .signature: return L10n.tr("tool.signature")
         }
     }
 
@@ -52,18 +52,30 @@ public enum AnnotationTool: String, CaseIterable, Identifiable, Sendable {
 public struct AnnotationColor: Equatable, Hashable, Sendable, Identifiable {
     public let id: String
     public let hex: Int
-    public let name: String
+    private let fallbackName: String
+
+    public init(id: String, hex: Int, name: String) {
+        self.id = id
+        self.hex = hex
+        self.fallbackName = name
+    }
+
+    public var name: String {
+        let key = "color.\(id)"
+        let localized = L10n.tr(key)
+        return localized == key ? fallbackName : localized
+    }
 
     public var nsColor: NSColor { NSColor(hex: hex) }
     public var cgColor: CGColor { nsColor.cgColor }
 
     public static let palette: [AnnotationColor] = [
-        AnnotationColor(id: "crimson", hex: 0xEF4444, name: "朱红"),
-        AnnotationColor(id: "amber", hex: 0xF59E0B, name: "琥珀"),
-        AnnotationColor(id: "emerald", hex: 0x22C55E, name: "翠绿"),
-        AnnotationColor(id: "cobalt", hex: 0x3B82F6, name: "钴蓝"),
-        AnnotationColor(id: "ivory", hex: 0xF5F2EB, name: "象牙白"),
-        AnnotationColor(id: "ink", hex: 0x141312, name: "暗炭黑"),
+        AnnotationColor(id: "crimson", hex: 0xEF4444, name: "Crimson"),
+        AnnotationColor(id: "amber", hex: 0xF59E0B, name: "Amber"),
+        AnnotationColor(id: "emerald", hex: 0x22C55E, name: "Emerald"),
+        AnnotationColor(id: "cobalt", hex: 0x3B82F6, name: "Cobalt"),
+        AnnotationColor(id: "ivory", hex: 0xF5F2EB, name: "Ivory"),
+        AnnotationColor(id: "ink", hex: 0x141312, name: "Charcoal"),
     ]
 }
 

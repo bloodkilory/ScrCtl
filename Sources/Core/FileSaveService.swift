@@ -113,7 +113,7 @@ public enum FileSaveService {
             throw NSError(
                 domain: "ScrCtl.FileSave",
                 code: 1,
-                userInfo: [NSLocalizedDescriptionKey: "无法创建 \(format.displayName) 写入目标"]
+                userInfo: [NSLocalizedDescriptionKey: L10n.tr("error.save.createDest", format.displayName)]
             )
         }
         CGImageDestinationAddImage(dest, image, properties.isEmpty ? nil : (properties as CFDictionary))
@@ -121,7 +121,7 @@ public enum FileSaveService {
             throw NSError(
                 domain: "ScrCtl.FileSave",
                 code: 2,
-                userInfo: [NSLocalizedDescriptionKey: "无法保存 \(format.displayName) 图片"]
+                userInfo: [NSLocalizedDescriptionKey: L10n.tr("error.save.finalize", format.displayName)]
             )
         }
     }
@@ -238,7 +238,7 @@ private final class SaveFormatAccessoryController: NSObject {
         self.selectedFormat = initialFormat
 
         let container = NSView(frame: NSRect(x: 0, y: 0, width: 260, height: 34))
-        let label = NSTextField(labelWithString: "导出格式：")
+        let label = NSTextField(labelWithString: L10n.tr("save.formatLabel"))
         label.font = NSFont.systemFont(ofSize: 12, weight: .medium)
         label.translatesAutoresizingMaskIntoConstraints = false
 

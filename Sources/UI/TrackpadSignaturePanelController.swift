@@ -11,8 +11,8 @@ public enum SignatureInputMode: String, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .trackpad: return "触控板"
-        case .mouse: return "鼠标手写"
+        case .trackpad: return L10n.tr("sig.mode.trackpad")
+        case .mouse: return L10n.tr("sig.mode.mouse")
         }
     }
 }
@@ -348,7 +348,7 @@ private struct TrackpadSignatureCreatorView: View {
                 Image(systemName: "signature")
                     .font(.system(size: 14, weight: .semibold))
                     .foregroundStyle(DarkroomTheme.accentAmber)
-                Text("创建手写签名")
+                Text(L10n.tr("sig.panel.title"))
                     .font(.system(size: 13.5, weight: .semibold))
                     .foregroundStyle(DarkroomTheme.textPrimary)
 
@@ -402,8 +402,8 @@ private struct TrackpadSignatureCreatorView: View {
                                     .fill(Color(hex: 0x141312))
                                     .frame(width: 6, height: 6)
                                 Text(state.isHoverAiming
-                                    ? "定位中 · 移动十字到目标笔画后松开 Shift 落笔"
-                                    : "触控板 1:1 采集中 · 抬指可在任意位置续笔 · 按住 Shift 悬停瞄准")
+                                    ? L10n.tr("sig.status.aiming")
+                                    : L10n.tr("sig.status.capturing"))
                                     .font(.system(size: 10.5, weight: .semibold))
                                     .foregroundStyle(Color(hex: 0x141312))
                                     .lineLimit(1)
@@ -419,7 +419,7 @@ private struct TrackpadSignatureCreatorView: View {
                         }
                         Spacer()
                         if state.strokeCount > 0 {
-                            Text("\(state.strokeCount) 笔")
+                            Text(L10n.tr("sig.strokeCount", state.strokeCount))
                                 .font(DarkroomTheme.monoFont(size: 10.5, weight: .medium))
                                 .foregroundStyle(Color(hex: 0x57524C))
                                 .padding(.horizontal, 6)
@@ -439,11 +439,11 @@ private struct TrackpadSignatureCreatorView: View {
                             Image(systemName: state.inputMode == .trackpad ? "hand.draw" : "pencil.and.outline")
                                 .font(.system(size: 22, weight: .regular))
                                 .foregroundStyle(Color(hex: 0x8A8379))
-                            Text(state.inputMode == .trackpad ? "点击此处开始在触控板上滑动签名" : "按住鼠标左键在此手写签名")
+                            Text(state.inputMode == .trackpad ? L10n.tr("sig.empty.trackpad") : L10n.tr("sig.empty.mouse"))
                                 .font(.system(size: 12.5, weight: .medium))
                                 .foregroundStyle(Color(hex: 0x57524C))
                             if state.inputMode == .trackpad {
-                                Text("虚线框与物理触控板 1:1 对应，落指即在对应坐标起笔")
+                                Text(L10n.tr("sig.empty.trackpadSub"))
                                     .font(.system(size: 11))
                                     .foregroundStyle(Color(hex: 0x8A8379))
                             }
@@ -472,7 +472,7 @@ private struct TrackpadSignatureCreatorView: View {
             // Action row
             HStack(spacing: 8) {
                 DarkroomSecondaryButton(
-                    "撤销一笔",
+                    L10n.tr("sig.action.undo"),
                     systemImage: "arrow.uturn.backward",
                     tint: state.hasContent ? DarkroomTheme.textPrimary : DarkroomTheme.textMuted,
                     action: onUndoStroke
@@ -480,7 +480,7 @@ private struct TrackpadSignatureCreatorView: View {
                 .disabled(!state.hasContent)
 
                 DarkroomSecondaryButton(
-                    "清除",
+                    L10n.tr("sig.action.clear"),
                     systemImage: "trash",
                     tint: state.hasContent ? DarkroomTheme.textPrimary : DarkroomTheme.textMuted,
                     action: onClear
@@ -489,7 +489,7 @@ private struct TrackpadSignatureCreatorView: View {
 
                 Spacer()
 
-                DarkroomSecondaryButton("取消", action: onCancel)
+                DarkroomSecondaryButton(L10n.tr("sig.action.cancel"), action: onCancel)
 
                 if state.inputMode == .trackpad {
                     // Trackpad mode intentionally uses keyboard-only confirmation (Enter / Esc)
@@ -504,7 +504,7 @@ private struct TrackpadSignatureCreatorView: View {
                                 RoundedRectangle(cornerRadius: 3, style: .continuous)
                                     .fill(state.canSave ? Color.black.opacity(0.14) : DarkroomTheme.bgCanvas)
                             )
-                        Text("保存签名")
+                        Text(L10n.tr("sig.action.save"))
                             .font(.system(size: 12, weight: .semibold))
                             .foregroundStyle(state.canSave ? Color(hex: 0x141312) : DarkroomTheme.textSecondary)
                     }
@@ -520,7 +520,7 @@ private struct TrackpadSignatureCreatorView: View {
                     )
                 } else {
                     DarkroomPrimaryButton(
-                        "保存签名",
+                        L10n.tr("sig.action.save"),
                         systemImage: "checkmark",
                         accent: DarkroomTheme.accentAmber,
                         isEnabled: state.canSave,
@@ -543,13 +543,13 @@ private struct TrackpadSignatureCreatorView: View {
     private var footerHint: String {
         if state.inputMode == .trackpad {
             if state.isCapturingTrackpad {
-                return "按 回车 / Esc 保存 · 按住 Shift 悬停定位续笔 · Space 暂停 · Delete 清空 · ⌘Z 撤销"
+                return L10n.tr("sig.footer.capturing")
             }
             return state.hasContent
-                ? "直接按 回车 或 Esc 保存签名 · 点击画板可继续补写 · Delete 清空重写"
-                : "点击画板开始 · 整块触控板与虚线框 1:1 对应 · 写完直接按 回车 / Esc 保存"
+                ? L10n.tr("sig.footer.hasContent")
+                : L10n.tr("sig.footer.idle")
         }
-        return "按住鼠标左键自由书写多笔画 · 完成后点击「保存签名」或按回车保存"
+        return L10n.tr("sig.footer.mouse")
     }
 }
 

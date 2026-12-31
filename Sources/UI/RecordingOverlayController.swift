@@ -62,7 +62,7 @@ public final class ActiveRecordingHUDModel {
     public var requestedFormat: RecordingOutputFormat = .mp4
     public var gifMaxDurationSeconds: Int = 30
     public var didFallBackToMP4: Bool = false
-    public var labelText: String = "录制中"
+    public var labelText: String = L10n.tr("recording.defaultLabel")
     public var onStop: (() -> Void)?
     public var onCancel: (() -> Void)?
 
@@ -74,7 +74,7 @@ public final class ActiveRecordingHUDModel {
 
     public var statusClockText: String {
         if isPreparing {
-            return "启动中"
+            return L10n.tr("recording.starting")
         }
         if requestedFormat == .gif && !didFallBackToMP4 {
             return String(format: "%@/%02ds", formattedDuration, gifMaxDurationSeconds)
@@ -682,8 +682,8 @@ internal final class RecordingSelectionCanvasView: NSView {
 
         if showTopPrompt {
             let hint = mode == .window
-                ? "窗口录屏 · 移动鼠标高亮切换窗口，单击选定（Esc 退出）"
-                : "拖拽选择要录制的屏幕区域（实时桌面不会冻结）"
+                ? L10n.tr("recording.prompt.window")
+                : L10n.tr("recording.prompt.region")
             let promptSize = topPromptBadge.update(text: hint)
             let topSystemInset = max(screen.safeAreaInsets.top, max(0, screen.frame.maxY - screen.visibleFrame.maxY))
             let topMargin = max(20, topSystemInset + 14)
@@ -717,11 +717,11 @@ internal final class RecordingSelectionCanvasView: NSView {
 
             let label: String
             if let win = lockedWindow, !win.ownerName.isEmpty {
-                label = "录屏窗口 · \(win.ownerName) (\(Int(cutout.width)) × \(Int(cutout.height)))"
+                label = L10n.tr("recording.badge.window", win.ownerName, Int(cutout.width), Int(cutout.height))
             } else if isWindowHover, let win = hoveredWindow, !win.ownerName.isEmpty {
-                label = "录屏窗口 · \(win.ownerName) (\(Int(cutout.width)) × \(Int(cutout.height)))"
+                label = L10n.tr("recording.badge.window", win.ownerName, Int(cutout.width), Int(cutout.height))
             } else {
-                label = "录屏区域 · \(Int(cutout.width)) × \(Int(cutout.height))"
+                label = L10n.tr("recording.badge.region", Int(cutout.width), Int(cutout.height))
             }
             let badgeSize = selectionLabelBadge.update(text: label)
             var y = cutout.maxY + 7
@@ -1035,7 +1035,7 @@ private struct PreRecordControlBarView: View {
                     Circle()
                         .fill(Color.white)
                         .frame(width: 7, height: 7)
-                    Text("开始录制")
+                    Text(L10n.tr("recording.prebar.start"))
                         .font(.system(size: 12.5, weight: .semibold))
                 }
                 .foregroundStyle(Color.white)
@@ -1111,7 +1111,7 @@ private struct PreRecordControlBarView: View {
                             Image(systemName: model.capturesSystemAudio ? "speaker.wave.2.fill" : "speaker.slash")
                                 .font(.system(size: 11))
                                 .frame(width: 14)
-                            Text("系统声音")
+                            Text(L10n.tr("recording.prebar.systemAudio"))
                                 .font(.system(size: 11.5))
                                 .fixedSize(horizontal: true, vertical: false)
                         }
@@ -1126,7 +1126,7 @@ private struct PreRecordControlBarView: View {
                             .fill(model.capturesSystemAudio ? DarkroomTheme.surfaceRaised : .clear)
                     )
                 } else {
-                    Text("≤\(model.gifMaxDurationSeconds)s · 无声")
+                    Text(L10n.tr("recording.prebar.gifLimit", model.gifMaxDurationSeconds))
                         .font(DarkroomTheme.monoFont(size: 11, weight: .medium))
                         .foregroundStyle(DarkroomTheme.textMuted)
                         .fixedSize(horizontal: true, vertical: false)
@@ -1136,16 +1136,16 @@ private struct PreRecordControlBarView: View {
                             RoundedRectangle(cornerRadius: 3, style: .continuous)
                                 .fill(DarkroomTheme.surfaceRaised.opacity(0.7))
                         )
-                        .darkroomTooltip("无声 · 超 \(model.gifMaxDurationSeconds)s 自动转 MP4")
+                        .darkroomTooltip(L10n.tr("recording.prebar.gifLimitTooltip", model.gifMaxDurationSeconds))
                 }
             }
-            .frame(width: 96, alignment: .center)
+            .frame(minWidth: 114, alignment: .center)
 
             HairlineDivider(.vertical, length: 18)
 
             DarkroomToolbarIconButton(
                 systemName: "xmark",
-                tooltip: "取消 (Esc)",
+                tooltip: L10n.tr("recording.prebar.cancelTooltip"),
                 tint: DarkroomTheme.semanticDanger,
                 size: 26,
                 action: onCancel
@@ -1277,7 +1277,7 @@ private struct ActiveRecordingBarView: View {
                 .truncationMode(.tail)
                 .frame(maxWidth: 180, alignment: .leading)
 
-            Text("Enter 保存 · Esc 取消")
+            Text(L10n.tr("recording.hud.keysHint"))
                 .font(DarkroomTheme.monoFont(size: 10.5, weight: .medium))
                 .foregroundStyle(DarkroomTheme.textMuted)
                 .fixedSize(horizontal: true, vertical: false)
@@ -1290,7 +1290,7 @@ private struct ActiveRecordingBarView: View {
 
             DarkroomToolbarIconButton(
                 systemName: "xmark",
-                tooltip: "取消录屏 (Esc)",
+                tooltip: L10n.tr("recording.hud.cancelTooltip"),
                 tint: DarkroomTheme.semanticDanger,
                 size: 26
             ) {
@@ -1304,7 +1304,7 @@ private struct ActiveRecordingBarView: View {
                     RoundedRectangle(cornerRadius: 1.5)
                         .fill(Color.white)
                         .frame(width: 8, height: 8)
-                    Text("停止录屏")
+                    Text(L10n.tr("recording.hud.stop"))
                         .font(.system(size: 12, weight: .semibold))
                         .fixedSize(horizontal: true, vertical: false)
                 }

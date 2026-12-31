@@ -13,7 +13,7 @@ public final class ScreenshotEditorWindowController: NSObject {
     /// Opens an in-memory image (e.g., scrolling screenshot or pinned image) in a new editor window.
     public func present(
         image: CGImage,
-        title: String = "图片编辑",
+        title: String = L10n.tr("editor.defaultTitle"),
         onCompleteCopy: @escaping (CGImage) -> Void,
         onCompleteSave: @escaping (CGImage) -> URL?,
         onCompletePin: @escaping (CGImage, CGRect) -> Void,
@@ -39,7 +39,7 @@ public final class ScreenshotEditorWindowController: NSObject {
     /// Backwards-compatible overload preserving the original void-returning save callback signature.
     public func present(
         image: CGImage,
-        title: String = "滚动长图编辑",
+        title: String = L10n.tr("editor.scrollTitle"),
         onCompleteCopy: @escaping (CGImage) -> Void,
         onCompleteSave: @escaping (CGImage) -> Void,
         onCompletePin: @escaping (CGImage, CGRect) -> Void
@@ -87,8 +87,8 @@ public final class ScreenshotEditorWindowController: NSObject {
 
         if file.isAnimated {
             onShowToast?(
-                "已载入动图首帧",
-                "保存时将另存为静态副本，不破坏原动图",
+                L10n.tr("editor.animatedLoaded.title"),
+                L10n.tr("editor.animatedLoaded.subtitle"),
                 .warning,
                 nil,
                 nil
@@ -314,11 +314,11 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
                 menu.addItem(.separator())
             }
             if let all = self.textSelectionOverlay?.allText, !all.isEmpty {
-                let copyAll = NSMenuItem(title: "复制全部文字", action: #selector(self.handleMenuCopyAllText), keyEquivalent: "")
+                let copyAll = NSMenuItem(title: L10n.tr("editor.menu.copyAllText"), action: #selector(self.handleMenuCopyAllText), keyEquivalent: "")
                 copyAll.target = self
                 menu.addItem(copyAll)
             }
-            let copyImg = NSMenuItem(title: "复制图片并关闭", action: #selector(self.handleMenuConfirmCopy), keyEquivalent: "")
+            let copyImg = NSMenuItem(title: L10n.tr("editor.menu.copyAndClose"), action: #selector(self.handleMenuConfirmCopy), keyEquivalent: "")
             copyImg.target = self
             menu.addItem(copyImg)
         }
@@ -346,7 +346,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
             showPinButton: true,
             showImageTransformTools: true,
             showSaveAsButton: isFileMode,
-            saveButtonTooltip: isFileMode ? "保存原图 (⌘S)" : "保存图片 (⌘S)"
+            saveButtonTooltip: isFileMode ? L10n.tr("toolbar.saveOriginal") : L10n.tr("toolbar.saveImage")
         )
         model.applyRecommendedSizing(forLogicalSize: refSize)
         canvas.currentStyle = model.style
@@ -558,12 +558,12 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
         }
 
         let alert = NSAlert()
-        alert.messageText = "是否保存对「\(displayTitle)」的更改？"
-        alert.informativeText = "若不保存，当前标注或裁剪旋转修改将会丢失。"
+        alert.messageText = L10n.tr("editor.closeAlert.title", displayTitle)
+        alert.informativeText = L10n.tr("editor.closeAlert.body")
         alert.alertStyle = .warning
-        alert.addButton(withTitle: "保存")
-        alert.addButton(withTitle: "不保存")
-        alert.addButton(withTitle: "取消")
+        alert.addButton(withTitle: L10n.tr("editor.closeAlert.save"))
+        alert.addButton(withTitle: L10n.tr("editor.closeAlert.dontSave"))
+        alert.addButton(withTitle: L10n.tr("editor.closeAlert.cancel"))
 
         let response = alert.runModal()
         switch response {
@@ -828,8 +828,8 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
         let trimmed = text.replacingOccurrences(of: "\n", with: " ")
         let preview = trimmed.count > 26 ? String(trimmed.prefix(26)) + "…" : trimmed
         onShowToast?(
-            isAll ? "已复制全部识别文字" : "已复制选中文字",
-            "\(text.count) 字 · \(preview)",
+            isAll ? L10n.tr("toast.copiedAllText") : L10n.tr("toast.copiedSelectedText"),
+            L10n.tr("toast.charCountPreview", text.count, preview),
             .success,
             nil,
             nil
@@ -852,7 +852,7 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
             return
         }
         guard let cropped = ImageTransformService.crop(composited, toTopLeftPixelRect: pixelRect) else {
-            onShowToast?("裁剪区域过小", "请框选至少 8 × 8 像素的区域", .warning, nil, nil)
+            onShowToast?(L10n.tr("editor.cropTooSmall.title"), L10n.tr("editor.cropTooSmall.subtitle"), .warning, nil, nil)
             return
         }
         exitCropMode()
@@ -970,20 +970,20 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
                 history.markSaved()
                 syncUIStateFromHistory()
                 onShowToast?(
-                    "已保存原图",
+                    L10n.tr("editor.savedOriginal"),
                     "\(sourceFile.url.lastPathComponent) · \(format.displayName)",
                     .success,
-                    "访达显示",
+                    L10n.tr("toast.revealInFinder"),
                     { NSWorkspace.shared.activateFileViewerSelecting([sourceFile.url]) }
                 )
                 return true
             } catch {
-                onShowToast?("保存原图失败", error.localizedDescription, .error, nil, nil)
+                onShowToast?(L10n.tr("editor.saveOriginalFailed"), error.localizedDescription, .error, nil, nil)
                 return false
             }
 
         case let .requiresSaveAs(reason, suggestedFormat):
-            onShowToast?("已转为另存为副本", reason, .warning, nil, nil)
+            onShowToast?(L10n.tr("editor.switchedToSaveAs"), reason, .warning, nil, nil)
             return performSaveAs(output: output, preferredFormat: suggestedFormat)
         }
     }
@@ -1021,10 +1021,10 @@ private final class ImageEditorSessionController: NSObject, NSWindowDelegate {
             syncUIStateFromHistory()
         }
         onShowToast?(
-            "副本已保存",
+            L10n.tr("editor.savedCopy"),
             savedURL.lastPathComponent,
             .success,
-            "访达显示",
+            L10n.tr("toast.revealInFinder"),
             { NSWorkspace.shared.activateFileViewerSelecting([savedURL]) }
         )
         return true
@@ -1226,7 +1226,7 @@ private struct EditorFooterMetadataSwiftUI: View {
                         .foregroundStyle(DarkroomTheme.textSecondary)
 
                     if model.isFileMode {
-                        Text(model.isDirty ? "未保存" : "已同步")
+                        Text(model.isDirty ? L10n.tr("editor.status.unsaved") : L10n.tr("editor.status.synced"))
                             .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(model.isDirty ? DarkroomTheme.accentAmber : DarkroomTheme.textMuted)
                     }
@@ -1242,7 +1242,7 @@ private struct EditorFooterMetadataSwiftUI: View {
                 Spacer()
 
                 HStack(spacing: 6) {
-                    Button("适应") {
+                    Button(L10n.tr("editor.zoom.fit")) {
                         onZoomToFit()
                     }
                     .buttonStyle(.plain)
@@ -1258,10 +1258,10 @@ private struct EditorFooterMetadataSwiftUI: View {
                         RoundedRectangle(cornerRadius: 4, style: .continuous)
                             .strokeBorder(DarkroomTheme.borderHairline, lineWidth: 1)
                     )
-                    .darkroomTooltip("适应窗口 (⌘0)")
+                    .darkroomTooltip(L10n.tr("editor.zoom.fitTooltip"))
 
                     Menu {
-                        Button("适应窗口 (⌘0)") { onZoomToFit() }
+                        Button(L10n.tr("editor.zoom.fitTooltip")) { onZoomToFit() }
                         Divider()
                         Button("25%") { onZoomChange(0.25) }
                         Button("50%") { onZoomChange(0.5) }
@@ -1296,11 +1296,11 @@ private struct EditorFooterMetadataSwiftUI: View {
 
     private var hintText: String {
         if model.isAnimatedSource {
-            return "动图首帧编辑 · ⌘S 另存为副本 · Enter 复制并关闭"
+            return L10n.tr("editor.hint.animated")
         }
         if model.isFileMode {
-            return "⌘S 保存原图 · ⇧⌘S 另存为 · Enter 复制并关闭"
+            return L10n.tr("editor.hint.fileMode")
         }
-        return "⌘S 保存图片 · Enter / ✓ 复制到剪贴板并关闭"
+        return L10n.tr("editor.hint.captureMode")
     }
 }

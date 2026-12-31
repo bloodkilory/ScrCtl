@@ -141,7 +141,7 @@ public struct LoadedImageFile: Sendable {
         if sourceUTType.conforms(to: .heif) { return "HEIF" }
         if sourceUTType.conforms(to: .tiff) { return "TIFF" }
         if sourceUTType.conforms(to: .bmp) { return "BMP" }
-        if sourceUTType.conforms(to: .gif) { return isAnimated ? "GIF 动图" : "GIF" }
+        if sourceUTType.conforms(to: .gif) { return isAnimated ? L10n.tr("image.badge.animatedGif") : "GIF" }
         if sourceUTType.conforms(to: .ico) { return "ICO" }
         if sourceUTType.identifier == "public.avif" { return "AVIF" }
         let ext = url.pathExtension.uppercased()
@@ -151,25 +151,25 @@ public struct LoadedImageFile: Sendable {
     public func overwriteEligibility(forPixelSize pixelSize: CGSize) -> OverwriteEligibility {
         if isAnimated {
             return .requiresSaveAs(
-                reason: "原文件为多帧动图，为避免丢失动画将另存为静态副本",
+                reason: L10n.tr("image.overwrite.animated"),
                 suggestedFormat: .png
             )
         }
         if sourceUTType.conforms(to: .webP) {
             return .requiresSaveAs(
-                reason: "macOS 系统暂不支持直接回写 WebP，请另存为副本",
+                reason: L10n.tr("image.overwrite.webp"),
                 suggestedFormat: .png
             )
         }
         if sourceUTType == .heif && !sourceUTType.conforms(to: .heic) {
             return .requiresSaveAs(
-                reason: "macOS 系统不支持直接回写 HEIF，请另存为 HEIC 或 PNG",
+                reason: L10n.tr("image.overwrite.heif"),
                 suggestedFormat: .heic
             )
         }
         guard let outputFormat = ImageOutputFormat.from(utType: sourceUTType) else {
             return .requiresSaveAs(
-                reason: "当前图片格式暂不支持直接覆盖保存，请另存为副本",
+                reason: L10n.tr("image.overwrite.unsupportedFormat"),
                 suggestedFormat: .png
             )
         }
@@ -179,13 +179,13 @@ public struct LoadedImageFile: Sendable {
             Int(pixelSize.width.rounded()) != Int(pixelSize.height.rounded())
         ) {
             return .requiresSaveAs(
-                reason: "ICO 仅支持 256 × 256 px 以内的正方形图标回写，请另存为 PNG 副本",
+                reason: L10n.tr("image.overwrite.icoLimit"),
                 suggestedFormat: .png
             )
         }
         guard outputFormat.isSystemWritable else {
             return .requiresSaveAs(
-                reason: "当前系统不支持直接写入 \(outputFormat.displayName)，请另存为副本",
+                reason: L10n.tr("image.overwrite.systemUnsupported", outputFormat.displayName),
                 suggestedFormat: .png
             )
         }
@@ -210,11 +210,11 @@ public enum ImageFileLoadError: LocalizedError, Sendable {
     public var errorDescription: String? {
         switch self {
         case let .fileNotFound(url):
-            return "找不到图片文件：\(url.lastPathComponent)"
+            return L10n.tr("error.imageLoad.notFound", url.lastPathComponent)
         case let .unsupportedFormat(url):
-            return "暂不支持打开此文件：\(url.lastPathComponent)"
+            return L10n.tr("error.imageLoad.unsupported", url.lastPathComponent)
         case let .decodeFailed(url):
-            return "图片解码失败：\(url.lastPathComponent)"
+            return L10n.tr("error.imageLoad.decodeFailed", url.lastPathComponent)
         }
     }
 }

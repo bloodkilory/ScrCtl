@@ -10,7 +10,7 @@ public final class ScrollPreviewState {
     public var stitchedHeightPx: Int = 0
     public var stitchedWidthPx: Int = 0
     public var frameCount: Int = 1
-    public var statusText: String = "正在连接画面…"
+    public var statusText: String = L10n.tr("scroll.preview.connecting")
 }
 
 @MainActor
@@ -36,7 +36,7 @@ public final class ScrollPreviewPanelController {
         state.stitchedWidthPx = initialImage.width
         state.stitchedHeightPx = initialImage.height
         state.frameCount = 1
-        state.statusText = "正在连接画面…"
+        state.statusText = L10n.tr("scroll.preview.connecting")
 
         // 1. Hollow border panel expanded slightly outward so it frames the region cleanly
         let borderFrame = rect.insetBy(dx: -3, dy: -3)
@@ -123,11 +123,11 @@ private struct ScrollPreviewSidebarView: View {
                 Circle()
                     .fill(DarkroomTheme.accentAmber)
                     .frame(width: 7, height: 7)
-                Text("滚动截图拼接中")
+                Text(L10n.tr("scroll.preview.title"))
                     .font(.system(size: 12.5, weight: .semibold))
                     .foregroundStyle(DarkroomTheme.textPrimary)
                 Spacer()
-                Text("\(state.frameCount) 帧")
+                Text(L10n.tr("scroll.preview.frames", state.frameCount))
                     .font(DarkroomTheme.monoFont(size: 11, weight: .semibold))
                     .foregroundStyle(DarkroomTheme.accentAmber)
             }
@@ -170,9 +170,9 @@ private struct ScrollPreviewSidebarView: View {
             }
 
             HStack(spacing: 8) {
-                DarkroomSecondaryButton("取消", tint: DarkroomTheme.semanticDanger, action: onCancel)
+                DarkroomSecondaryButton(L10n.tr("scroll.preview.cancel"), tint: DarkroomTheme.semanticDanger, action: onCancel)
                 Spacer()
-                DarkroomPrimaryButton("完成 (Esc)", systemImage: "checkmark", accent: DarkroomTheme.semanticConfirm, action: onFinish)
+                DarkroomPrimaryButton(L10n.tr("scroll.preview.finish"), systemImage: "checkmark", accent: DarkroomTheme.semanticConfirm, action: onFinish)
             }
         }
         .padding(12)

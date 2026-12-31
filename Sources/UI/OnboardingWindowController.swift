@@ -45,7 +45,7 @@ public final class OnboardingWindowController: NSObject, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        win.title = "ScrCtl 权限初始化"
+        win.title = L10n.tr("onboarding.windowTitle")
         win.titlebarAppearsTransparent = true
         win.backgroundColor = DarkroomTheme.nsBgCanvas
         win.appearance = NSAppearance(named: .darkAqua)
@@ -88,10 +88,10 @@ private struct OnboardingView: View {
             HStack(spacing: 12) {
                 ViewfinderLogoMark(size: 40)
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("欢迎使用 ScrCtl")
+                    Text(L10n.tr("onboarding.welcomeTitle"))
                         .font(.system(size: 18, weight: .semibold))
                         .foregroundStyle(DarkroomTheme.textPrimary)
-                    Text("一次性完成系统隐私授权，即可无干扰冻结截图、滚动长图与轻量录屏")
+                    Text(L10n.tr("onboarding.welcomeSubtitle"))
                         .font(.system(size: 12.5))
                         .foregroundStyle(DarkroomTheme.textSecondary)
                 }
@@ -107,15 +107,15 @@ private struct OnboardingView: View {
                             .controlSize(.small)
                             .tint(DarkroomTheme.accentAmber)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("正在引导授权：\(current.title)")
+                            Text(L10n.tr("onboarding.guidedTitle", current.title))
                                 .font(.system(size: 12.5, weight: .semibold))
                                 .foregroundStyle(DarkroomTheme.accentAmber)
-                            Text("请在刚刚打开的系统设置中开启「ScrCtl」开关，完成后将自动跳往下一项。")
+                            Text(L10n.tr("onboarding.guidedDesc"))
                                 .font(.system(size: 11.5))
                                 .foregroundStyle(DarkroomTheme.textSecondary)
                         }
                         Spacer()
-                        DarkroomSecondaryButton("跳过此项") {
+                        DarkroomSecondaryButton(L10n.tr("onboarding.skipStep")) {
                             permissionManager.skipCurrentGuidedStep()
                         }
                     }
@@ -137,7 +137,7 @@ private struct OnboardingView: View {
             }
 
             if permissionManager.anyPermissionPending {
-                Text("如系统设置中已开启「ScrCtl」但此处仍显示未授权，点击下方「重启刷新权限」即可生效；若列表未出现应用，可点击系统设置左下角 + 添加 /Applications/ScrCtl.app。")
+                Text(L10n.tr("onboarding.relaunchHint"))
                     .font(.system(size: 11))
                     .foregroundStyle(DarkroomTheme.textMuted)
                     .fixedSize(horizontal: false, vertical: true)
@@ -147,7 +147,7 @@ private struct OnboardingView: View {
             DarkroomCard(padding: 11) {
                 HStack {
                     VStack(alignment: .leading, spacing: 2) {
-                        Text("开机自动启动并常驻顶部状态栏")
+                        Text(L10n.tr("onboarding.launchAtLogin"))
                             .font(.system(size: 13, weight: .medium))
                             .foregroundStyle(DarkroomTheme.textPrimary)
                         Text(launchManager.statusDescription)
@@ -171,7 +171,7 @@ private struct OnboardingView: View {
             HStack(spacing: 10) {
                 if !permissionManager.allCorePermissionsGranted {
                     DarkroomPrimaryButton(
-                        permissionManager.isGuidedFlowRunning ? "重新定位当前权限" : "一键依次申请权限",
+                        permissionManager.isGuidedFlowRunning ? L10n.tr("onboarding.refocusPermission") : L10n.tr("onboarding.startGuided"),
                         systemImage: "arrow.up.right.square"
                     ) {
                         permissionManager.startSequentialGuidedFlow(includeOptional: true)
@@ -179,11 +179,11 @@ private struct OnboardingView: View {
                 }
 
                 if permissionManager.anyPermissionPending {
-                    DarkroomSecondaryButton("重启刷新权限", systemImage: "arrow.clockwise") {
+                    DarkroomSecondaryButton(L10n.tr("onboarding.relaunchRefresh"), systemImage: "arrow.clockwise") {
                         permissionManager.relaunchApp()
                     }
                 } else {
-                    Button("刷新状态") {
+                    Button(L10n.tr("onboarding.refreshStatus")) {
                         permissionManager.refresh()
                     }
                     .buttonStyle(.plain)
@@ -195,9 +195,9 @@ private struct OnboardingView: View {
                 Spacer()
 
                 if permissionManager.hasEssentialPermissions {
-                    DarkroomPrimaryButton("开始使用", systemImage: "checkmark", accent: DarkroomTheme.semanticConfirm, action: onDone)
+                    DarkroomPrimaryButton(L10n.tr("onboarding.getStarted"), systemImage: "checkmark", accent: DarkroomTheme.semanticConfirm, action: onDone)
                 } else {
-                    DarkroomSecondaryButton("稍后设置", action: onDone)
+                    DarkroomSecondaryButton(L10n.tr("onboarding.later"), action: onDone)
                 }
             }
         }
@@ -252,12 +252,12 @@ private struct PermissionRowView: View {
             Spacer()
 
             if isGranted {
-                Text("已授权")
+                Text(L10n.tr("onboarding.granted"))
                     .font(.system(size: 12, weight: .semibold))
                     .foregroundStyle(DarkroomTheme.semanticConfirm)
                     .padding(.horizontal, 8)
             } else {
-                DarkroomSecondaryButton("去授权", systemImage: "arrow.up.forward.app", tint: DarkroomTheme.accentAmber, action: onAuthorize)
+                DarkroomSecondaryButton(L10n.tr("onboarding.authorize"), systemImage: "arrow.up.forward.app", tint: DarkroomTheme.accentAmber, action: onAuthorize)
             }
         }
         .padding(11)

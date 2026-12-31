@@ -4,6 +4,10 @@ options:
   deploymentTarget:
     macOS: "15.0"
   xcodeVersion: "16.0"
+  developmentLanguage: en
+  knownRegions:
+    - en
+    - zh-Hans
 
 settings:
   base:
@@ -22,7 +26,10 @@ targets:
     platform: macOS
     sources:
       - path: Sources
-      - path: Resources/Assets.xcassets
+      - path: Resources
+        excludes:
+          - Info.plist
+          - ScrCtl.entitlements
     info:
       path: Resources/Info.plist
       properties:
@@ -34,9 +41,9 @@ targets:
         LSUIElement: true
         NSHighResolutionCapable: true
         NSPrincipalClass: NSApplication
-        NSScreenCaptureUsageDescription: "ScrCtl 需要屏幕录制权限以实现瞬时冻结截图、滚动长图拼接及区域/窗口录屏。"
-        NSMicrophoneUsageDescription: "ScrCtl 可在您开启麦克风录制时收集解说音频。"
-        NSAppleEventsUsageDescription: "ScrCtl 需要辅助能力以配合全局快捷键与窗口边界识别。"
+        NSScreenCaptureUsageDescription: "ScrCtl requires Screen Recording permission for instant freeze screenshots, scrolling capture stitching, and region/window recording."
+        NSMicrophoneUsageDescription: "ScrCtl accesses the microphone only when you enable voiceover audio during recording."
+        NSAppleEventsUsageDescription: "ScrCtl uses Accessibility features to enhance global shortcuts and window detection."
         CFBundleDocumentTypes:
           - CFBundleTypeName: "Common Image Formats"
             CFBundleTypeRole: Editor

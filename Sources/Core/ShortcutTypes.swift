@@ -12,19 +12,19 @@ public enum CaptureAction: String, CaseIterable, Codable, Identifiable, Sendable
 
     public var title: String {
         switch self {
-        case .regionScreenshot: return "范围截图"
-        case .windowScreenshot: return "窗口选择截图"
-        case .regionRecording: return "范围录屏"
-        case .windowRecording: return "窗口选择录屏"
+        case .regionScreenshot: return L10n.tr("action.regionScreenshot.title")
+        case .windowScreenshot: return L10n.tr("action.windowScreenshot.title")
+        case .regionRecording: return L10n.tr("action.regionRecording.title")
+        case .windowRecording: return L10n.tr("action.windowRecording.title")
         }
     }
 
     public var subtitle: String {
         switch self {
-        case .regionScreenshot: return "冻结屏幕后拖选任意范围，支持标注与滚动长图"
-        case .windowScreenshot: return "冻结屏幕后悬停识别窗口，单击选定并标注"
-        case .regionRecording: return "不冻结屏幕，选定区域后录制并复制压缩视频到剪贴板"
-        case .windowRecording: return "不冻结屏幕，选择实时窗口录制并复制视频到剪贴板"
+        case .regionScreenshot: return L10n.tr("action.regionScreenshot.subtitle")
+        case .windowScreenshot: return L10n.tr("action.windowScreenshot.subtitle")
+        case .regionRecording: return L10n.tr("action.regionRecording.subtitle")
+        case .windowRecording: return L10n.tr("action.windowRecording.subtitle")
         }
     }
 

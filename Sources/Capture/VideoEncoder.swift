@@ -11,9 +11,9 @@ public enum VideoEncoderError: LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case let .writerInitializationFailed(msg): return "视频编码器初始化失败：\(msg)"
-        case .noFramesCaptured: return "录制时长过短，未采集到有效视频帧"
-        case let .writingFailed(msg): return "视频写入失败：\(msg)"
+        case let .writerInitializationFailed(msg): return L10n.tr("error.encoder.initFailed", msg)
+        case .noFramesCaptured: return L10n.tr("error.encoder.noFrames")
+        case let .writingFailed(msg): return L10n.tr("error.encoder.writingFailed", msg)
         }
     }
 }
@@ -69,7 +69,7 @@ public final class VideoEncoder: @unchecked Sendable {
         vInput.expectsMediaDataInRealTime = true
 
         guard writer.canAdd(vInput) else {
-            throw VideoEncoderError.writerInitializationFailed("无法添加视频轨道")
+            throw VideoEncoderError.writerInitializationFailed(L10n.tr("error.encoder.cannotAddTrack"))
         }
         writer.add(vInput)
 
@@ -90,7 +90,7 @@ public final class VideoEncoder: @unchecked Sendable {
         }
 
         guard writer.startWriting() else {
-            throw VideoEncoderError.writerInitializationFailed(writer.error?.localizedDescription ?? "startWriting 失败")
+            throw VideoEncoderError.writerInitializationFailed(writer.error?.localizedDescription ?? L10n.tr("error.encoder.startFailed"))
         }
 
         self.assetWriter = writer
@@ -158,7 +158,7 @@ public final class VideoEncoder: @unchecked Sendable {
                     if self.assetWriter.status == .completed {
                         continuation.resume(returning: self.outputURL)
                     } else {
-                        let msg = self.assetWriter.error?.localizedDescription ?? "未知写入错误"
+                        let msg = self.assetWriter.error?.localizedDescription ?? L10n.tr("error.encoder.unknownWrite")
                         continuation.resume(throwing: VideoEncoderError.writingFailed(msg))
                     }
                 }

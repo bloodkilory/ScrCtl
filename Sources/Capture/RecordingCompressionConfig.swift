@@ -23,8 +23,8 @@ public enum RecordingOutputFormat: String, CaseIterable, Codable, Identifiable, 
 
     public var detailLabel: String {
         switch self {
-        case .mp4: return "H.264 压缩视频 · 支持系统声音与任意时长"
-        case .gif: return "直发动态图 · 自动合并静止帧，超时无缝改存 MP4"
+        case .mp4: return L10n.tr("recording.format.mp4.detail")
+        case .gif: return L10n.tr("recording.format.gif.detail")
         }
     }
 }
@@ -37,15 +37,15 @@ public enum RecordingQualityPreset: String, CaseIterable, Codable, Identifiable,
 
     public var title: String {
         switch self {
-        case .socialBalanced: return "社交标准"
-        case .highDefinition: return "高清画质"
+        case .socialBalanced: return L10n.tr("recording.quality.social.title")
+        case .highDefinition: return L10n.tr("recording.quality.hd.title")
         }
     }
 
     public var detailLabel: String {
         switch self {
-        case .socialBalanced: return "1080p 上限 · 30fps · 体积小巧（适合微信/飞书直发）"
-        case .highDefinition: return "1440p 上限 · 30fps · 更高码率（适合细节演示）"
+        case .socialBalanced: return L10n.tr("recording.quality.social.detail")
+        case .highDefinition: return L10n.tr("recording.quality.hd.detail")
         }
     }
 

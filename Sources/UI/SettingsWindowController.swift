@@ -53,7 +53,7 @@ public final class SettingsWindowController: NSObject, NSWindowDelegate {
             backing: .buffered,
             defer: false
         )
-        win.title = "ScrCtl 偏好设置"
+        win.title = L10n.tr("settings.windowTitle")
         win.titlebarAppearsTransparent = true
         win.backgroundColor = DarkroomTheme.nsBgCanvas
         win.appearance = NSAppearance(named: .darkAqua)
@@ -83,9 +83,9 @@ private enum SettingsTab: String, CaseIterable, Identifiable {
 
     var title: String {
         switch self {
-        case .shortcuts: return "全局快捷键"
-        case .recordingAndFiles: return "录屏与保存"
-        case .permissionsAndStartup: return "权限与自启"
+        case .shortcuts: return L10n.tr("settings.tab.shortcuts")
+        case .recordingAndFiles: return L10n.tr("settings.tab.recording")
+        case .permissionsAndStartup: return L10n.tr("settings.tab.permissions")
         }
     }
 
@@ -194,15 +194,15 @@ private struct SettingsRootView: View {
         VStack(alignment: .leading, spacing: 14) {
             HStack {
                 VStack(alignment: .leading, spacing: 3) {
-                    Text("全局快捷键")
+                    Text(L10n.tr("settings.shortcuts.heading"))
                         .font(.system(size: 16, weight: .semibold))
                         .foregroundStyle(DarkroomTheme.textPrimary)
-                    Text("点击右侧热键框后直接按下新的组合键（需包含 ⌘ / ⌥ / ⌃ / ⇧ 修饰键）")
+                    Text(L10n.tr("settings.shortcuts.subheading"))
                         .font(.system(size: 12))
                         .foregroundStyle(DarkroomTheme.textSecondary)
                 }
                 Spacer()
-                DarkroomSecondaryButton("恢复默认") {
+                DarkroomSecondaryButton(L10n.tr("settings.shortcuts.reset")) {
                     settings.resetShortcutsToDefaults()
                     conflictWarning = nil
                     onShortcutsUpdated()
@@ -253,7 +253,7 @@ private struct SettingsRootView: View {
                                     recordingAction = nil
                                     if let newCombo {
                                         if let conflict = KeyCombo.findConflict(for: newCombo, in: settings.shortcuts, excluding: action) {
-                                            conflictWarning = "快捷键 \(newCombo.displayString) 与「\(conflict.title)」冲突，未应用。"
+                                            conflictWarning = L10n.tr("settings.shortcuts.conflict", newCombo.displayString, conflict.title)
                                         } else {
                                             settings.shortcuts[action] = newCombo
                                             conflictWarning = nil
@@ -267,7 +267,7 @@ private struct SettingsRootView: View {
                 }
             }
 
-            Text("提示：滚动截图过程中按 Esc 完成拼接；录屏过程中按 Enter 结束并复制视频到剪贴板，按 Esc 取消录屏且不保存。")
+            Text(L10n.tr("settings.shortcuts.tip"))
                 .font(.system(size: 11.5))
                 .foregroundStyle(DarkroomTheme.textMuted)
         }
@@ -277,7 +277,7 @@ private struct SettingsRootView: View {
 
     private var recordingAndFilesTab: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("录屏画质与压缩")
+            Text(L10n.tr("settings.recording.heading"))
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(DarkroomTheme.textPrimary)
 
@@ -310,7 +310,7 @@ private struct SettingsRootView: View {
 
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("默认输出格式")
+                            Text(L10n.tr("settings.recording.defaultFormat"))
                                 .font(.system(size: 13, weight: .medium))
                                 .foregroundStyle(DarkroomTheme.textPrimary)
                             Text(settings.recordingOutputFormat.detailLabel)
@@ -345,7 +345,7 @@ private struct SettingsRootView: View {
 
                     VStack(alignment: .leading, spacing: 6) {
                         HStack {
-                            Text("GIF 最大时长上限")
+                            Text(L10n.tr("settings.recording.gifLimit"))
                                 .font(.system(size: 13, weight: .medium))
                                 .foregroundStyle(DarkroomTheme.textPrimary)
                             Spacer()
@@ -355,7 +355,7 @@ private struct SettingsRootView: View {
                                     Button {
                                         settings.gifMaxDurationSeconds = seconds
                                     } label: {
-                                        Text("\(seconds) 秒")
+                                        Text(L10n.tr("settings.recording.seconds", seconds))
                                             .font(DarkroomTheme.monoFont(size: 11.5, weight: selected ? .semibold : .medium))
                                             .foregroundStyle(selected ? DarkroomTheme.accentAmber : DarkroomTheme.textSecondary)
                                             .padding(.horizontal, 9)
@@ -373,7 +373,7 @@ private struct SettingsRootView: View {
                                 }
                             }
                         }
-                        Text("超过上限自动无缝改存为 MP4，不中断录屏、不丢失画面；GIF 自动关闭系统声音并合并静止帧。")
+                        Text(L10n.tr("settings.recording.gifNote"))
                             .font(.system(size: 11))
                             .foregroundStyle(DarkroomTheme.textMuted)
                     }
@@ -382,10 +382,10 @@ private struct SettingsRootView: View {
 
                     HStack {
                         VStack(alignment: .leading, spacing: 2) {
-                            Text("默认录制系统声音")
+                            Text(L10n.tr("settings.recording.systemAudio"))
                                 .font(.system(size: 13, weight: .medium))
                                 .foregroundStyle(DarkroomTheme.textPrimary)
-                            Text("自动排除 ScrCtl 自身提示音，不影响麦声与播放")
+                            Text(L10n.tr("settings.recording.systemAudioDesc"))
                                 .font(.system(size: 11.5))
                                 .foregroundStyle(DarkroomTheme.textSecondary)
                         }
@@ -398,20 +398,20 @@ private struct SettingsRootView: View {
                 }
             }
 
-            Text("输出目录")
+            Text(L10n.tr("settings.files.heading"))
                 .font(.system(size: 15, weight: .semibold))
                 .foregroundStyle(DarkroomTheme.textPrimary)
                 .padding(.top, 4)
 
             DirectoryRowCard(
-                title: "截图保存目录",
+                title: L10n.tr("settings.files.screenshots"),
                 url: settings.screenshotDirectoryURL,
                 onChoose: { chooseDirectory(current: settings.screenshotDirectoryURL) { settings.screenshotDirectoryURL = $0 } },
                 onReveal: { revealDirectory(settings.screenshotDirectoryURL) }
             )
 
             DirectoryRowCard(
-                title: "录屏保存目录（结束自动复制文件到剪贴板）",
+                title: L10n.tr("settings.files.recordings"),
                 url: settings.recordingDirectoryURL,
                 onChoose: { chooseDirectory(current: settings.recordingDirectoryURL) { settings.recordingDirectoryURL = $0 } },
                 onReveal: { revealDirectory(settings.recordingDirectoryURL) }
@@ -423,14 +423,14 @@ private struct SettingsRootView: View {
 
     private var permissionsAndStartupTab: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("权限与开机启动")
+            Text(L10n.tr("settings.permissions.heading"))
                 .font(.system(size: 16, weight: .semibold))
                 .foregroundStyle(DarkroomTheme.textPrimary)
 
             DarkroomCard(padding: 14) {
                 HStack {
                     VStack(alignment: .leading, spacing: 3) {
-                        Text("开机自动启动")
+                        Text(L10n.tr("settings.permissions.launchAtLogin"))
                             .font(.system(size: 13, weight: .semibold))
                             .foregroundStyle(DarkroomTheme.textPrimary)
                         Text(launchManager.statusDescription)
@@ -451,11 +451,11 @@ private struct SettingsRootView: View {
             DarkroomCard(padding: 14) {
                 VStack(alignment: .leading, spacing: 10) {
                     HStack {
-                        Text("系统授权状态")
+                        Text(L10n.tr("settings.permissions.statusHeading"))
                             .font(.system(size: 13.5, weight: .semibold))
                             .foregroundStyle(DarkroomTheme.textPrimary)
                         Spacer()
-                        DarkroomSecondaryButton("打开权限引导向导", systemImage: "shield.checkered", tint: DarkroomTheme.accentAmber, action: onOpenOnboarding)
+                        DarkroomSecondaryButton(L10n.tr("settings.permissions.openGuide"), systemImage: "shield.checkered", tint: DarkroomTheme.accentAmber, action: onOpenOnboarding)
                     }
 
                     HairlineDivider(.horizontal)
@@ -470,11 +470,11 @@ private struct SettingsRootView: View {
                                 .foregroundStyle(DarkroomTheme.textMuted)
                             Spacer()
                             if permissionManager.isGranted(kind) {
-                                Text("已允许")
+                                Text(L10n.tr("settings.permissions.allowed"))
                                     .font(.system(size: 12, weight: .semibold))
                                     .foregroundStyle(DarkroomTheme.semanticConfirm)
                             } else {
-                                Button("定位授权") {
+                                Button(L10n.tr("settings.permissions.locate")) {
                                     permissionManager.requestAndFocus(kind)
                                 }
                                 .buttonStyle(.plain)
@@ -525,8 +525,8 @@ private struct DirectoryRowCard: View {
                         .truncationMode(.middle)
                 }
                 Spacer()
-                DarkroomSecondaryButton("打开", action: onReveal)
-                DarkroomSecondaryButton("更改", action: onChoose)
+                DarkroomSecondaryButton(L10n.tr("settings.dir.open"), action: onReveal)
+                DarkroomSecondaryButton(L10n.tr("settings.dir.change"), action: onChoose)
             }
         }
     }
@@ -546,7 +546,7 @@ private struct ShortcutRecorderControl: View {
                 onFinishCombo(nil)
             }
         } label: {
-            Text(isRecording ? "请按下组合键…" : combo.displayString)
+            Text(isRecording ? L10n.tr("settings.hotkey.prompt") : combo.displayString)
                 .font(DarkroomTheme.monoFont(size: 12, weight: .semibold))
                 .foregroundStyle(isRecording ? DarkroomTheme.accentAmber : DarkroomTheme.textPrimary)
                 .padding(.horizontal, 10)

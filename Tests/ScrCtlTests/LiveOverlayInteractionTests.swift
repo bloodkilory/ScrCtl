@@ -1015,7 +1015,7 @@ struct LiveOverlayInteractionTests {
         sendMouse(winPanel, on: winCanvas, type: .leftMouseUp, at: winCenter)
         #expect(winCanvas.hasSelection)
         #expect(winCanvas.selectionRectForTesting == winLocal)
-        #expect(winCanvas.selectionLabelTextForTesting.hasPrefix("录屏窗口 · "))
+        #expect(winCanvas.selectionLabelTextForTesting == L10n.tr("recording.badge.window", "NoDragWindowApp", Int(winLocal.width), Int(winLocal.height)))
 
         // Click outside the window in empty space clears selection
         let emptyPt = CGPoint(x: 40, y: 60)
@@ -1056,7 +1056,9 @@ struct LiveOverlayInteractionTests {
         sendMouse(regionPanel, on: regionCanvas, type: .leftMouseUp, at: dragEnd)
         #expect(regionCanvas.hasSelection)
         #expect(abs(regionCanvas.selectionRectForTesting.maxY - (frame.height - 8)) < 1.0)
-        #expect(regionCanvas.selectionLabelTextForTesting.hasPrefix("录屏区域 · "))
+        let rW = Int(regionCanvas.selectionRectForTesting.width)
+        let rH = Int(regionCanvas.selectionRectForTesting.height)
+        #expect(regionCanvas.selectionLabelTextForTesting == L10n.tr("recording.badge.region", rW, rH))
 
         regionCanvas.triggerStartIfReady()
         guard let regionCGRect = capturedRegionCGRect else {
@@ -1402,7 +1404,7 @@ struct LiveOverlayInteractionTests {
             onStop: {},
             onCancel: {}
         )
-        #expect(overlay.activeHUDModel.statusClockText == "启动中")
+        #expect(overlay.activeHUDModel.statusClockText == L10n.tr("recording.starting"))
         guard let hudPanel = overlay.activeHUDPanelForTesting else {
             Issue.record("Active HUD panel should exist")
             return

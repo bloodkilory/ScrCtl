@@ -14,10 +14,10 @@ public enum GifExportError: LocalizedError {
 
     public var errorDescription: String? {
         switch self {
-        case .noVideoTrack: return "源视频不包含视频轨道，无法生成 GIF"
-        case .noFramesDecoded: return "未读取到有效视频帧，无法生成 GIF"
-        case .destinationCreationFailed: return "无法创建 GIF 文件写入目标"
-        case .finalizationFailed: return "GIF 封装写入失败"
+        case .noVideoTrack: return L10n.tr("error.gif.noVideoTrack")
+        case .noFramesDecoded: return L10n.tr("error.gif.noFramesDecoded")
+        case .destinationCreationFailed: return L10n.tr("error.gif.destinationCreationFailed")
+        case .finalizationFailed: return L10n.tr("error.gif.finalizationFailed")
         }
     }
 }

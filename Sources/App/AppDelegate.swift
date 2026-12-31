@@ -108,17 +108,21 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             return
         }
         if let rec = recordingCoordinator, rec.isRecording || rec.isSelecting {
-            toastHUD.show(title: "正在录屏中", subtitle: "按 Enter 保存停止，按 Esc 取消录屏", tone: .warning)
+            toastHUD.show(
+                title: L10n.tr("toast.recordingInProgress.title"),
+                subtitle: L10n.tr("toast.recordingInProgress.subtitle"),
+                tone: .warning
+            )
             return
         }
 
         permissionManager.refreshScreenRecordingOnly()
         if !permissionManager.hasEssentialPermissions {
             toastHUD.show(
-                title: "缺少屏幕录制权限",
-                subtitle: "请在权限向导中开启 ScrCtl",
+                title: L10n.tr("toast.missingScreenPermission.title"),
+                subtitle: L10n.tr("toast.missingScreenPermission.subtitle"),
                 tone: .warning,
-                actionTitle: "去授权"
+                actionTitle: L10n.tr("toast.missingScreenPermission.action")
             ) { [weak self] in
                 self?.openOnboarding()
             }
@@ -169,8 +173,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
                         let preview = trimmed.count > 26 ? String(trimmed.prefix(26)) + "…" : trimmed
                         let overlayTopLevel = NSWindow.Level(rawValue: NSWindow.Level.screenSaver.rawValue + 1)
                         self?.toastHUD.show(
-                            title: isAll ? "已复制全部识别文字" : "已复制选中文字",
-                            subtitle: "\(text.count) 字 · \(preview)",
+                            title: isAll ? L10n.tr("toast.copiedAllText") : L10n.tr("toast.copiedSelectedText"),
+                            subtitle: L10n.tr("toast.charCountPreview", text.count, preview),
                             tone: .success,
                             duration: 2.0,
                             level: overlayTopLevel
@@ -182,7 +186,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
                 )
             } catch {
                 freezeEngine.clearPrefetchedContent()
-                toastHUD.show(title: "截屏启动失败", subtitle: error.localizedDescription, tone: .error)
+                toastHUD.show(title: L10n.tr("toast.captureFailed"), subtitle: error.localizedDescription, tone: .error)
             }
         }
     }
@@ -191,11 +195,11 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         scrollCoordinator?.start(
             request: request,
             onComplete: { [weak self] stitchedImage in
-                self?.openEditor(with: stitchedImage, title: "滚动长图编辑")
+                self?.openEditor(with: stitchedImage, title: L10n.tr("editor.scrollTitle"))
             },
             onCancel: {},
             onError: { [weak self] message in
-                self?.toastHUD.show(title: "滚动截图提示", subtitle: message, tone: .error)
+                self?.toastHUD.show(title: L10n.tr("toast.scrollFailed"), subtitle: message, tone: .error)
             }
         )
     }
@@ -209,8 +213,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             },
             onProcessingGIF: { [weak self] in
                 self?.toastHUD.show(
-                    title: "正在生成 GIF 动图…",
-                    subtitle: "合并静止帧并压缩体积",
+                    title: L10n.tr("toast.generatingGif.title"),
+                    subtitle: L10n.tr("toast.generatingGif.subtitle"),
                     tone: .warning,
                     duration: 8.0
                 )
@@ -226,21 +230,21 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
                 let title: String
                 let tone: ToastHUDController.Tone
                 if result.actualFormat == .gif {
-                    title = "GIF 已复制到剪贴板"
+                    title = L10n.tr("toast.gifCopied")
                     tone = .success
                 } else if result.fellBackToMP4 {
-                    title = "已超 \(result.gifMaxDurationSeconds)s，自动改存 MP4 并复制"
+                    title = L10n.tr("toast.gifFallbackMp4", result.gifMaxDurationSeconds)
                     tone = .warning
                 } else {
-                    title = "录屏已复制到剪贴板"
+                    title = L10n.tr("toast.recordingCopied")
                     tone = .success
                 }
 
                 self.toastHUD.show(
                     title: title,
-                    subtitle: "\(durStr) · \(sizeLabel) · 可直接粘贴发送",
+                    subtitle: L10n.tr("toast.recordingReadySubtitle", durStr, sizeLabel),
                     tone: tone,
-                    actionTitle: "显示文件",
+                    actionTitle: L10n.tr("toast.revealFile"),
                     duration: 3.4
                 ) {
                     NSWorkspace.shared.activateFileViewerSelecting([result.url])
@@ -248,15 +252,15 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             },
             onDiscarded: { [weak self] in
                 self?.toastHUD.show(
-                    title: "已取消录屏",
-                    subtitle: "未保存视频",
+                    title: L10n.tr("toast.recordingCancelled.title"),
+                    subtitle: L10n.tr("toast.recordingCancelled.subtitle"),
                     tone: .warning,
                     duration: 1.8
                 )
             },
             onCancel: {},
             onError: { [weak self] message in
-                self?.toastHUD.show(title: "录屏失败", subtitle: message, tone: .error)
+                self?.toastHUD.show(title: L10n.tr("toast.recordingFailed"), subtitle: message, tone: .error)
             }
         )
     }
@@ -298,8 +302,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         panel.canChooseDirectories = false
         panel.allowsMultipleSelection = true
         panel.allowedContentTypes = ImageFileService.supportedContentTypes
-        panel.title = "打开图片进行编辑"
-        panel.prompt = "打开"
+        panel.title = L10n.tr("panel.openImages.title")
+        panel.prompt = L10n.tr("panel.openImages.prompt")
         NSApp.activate(ignoringOtherApps: true)
         guard panel.runModal() == .OK else { return }
         openImageURLs(panel.urls)
@@ -341,9 +345,9 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
         if let firstError = failedMessages.first {
             let subtitle = failedMessages.count > 1
-                ? "\(firstError)（共 \(failedMessages.count) 个文件无法打开）"
+                ? L10n.tr("toast.openImageFailedMultiple", firstError, failedMessages.count)
                 : firstError
-            toastHUD.show(title: "无法打开图片", subtitle: subtitle, tone: .error, duration: 3.4)
+            toastHUD.show(title: L10n.tr("toast.openImageFailed"), subtitle: subtitle, tone: .error, duration: 3.4)
         }
     }
 
@@ -352,7 +356,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
             image: image,
             atAppKitRect: rect,
             onEdit: { [weak self] img in
-                self?.openEditor(with: img, title: "贴图编辑")
+                self?.openEditor(with: img, title: L10n.tr("editor.pinTitle"))
             },
             onSave: { [weak self] img in
                 self?.saveImageWithPanel(img)
@@ -364,8 +368,8 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
                 let trimmed = text.replacingOccurrences(of: "\n", with: " ")
                 let preview = trimmed.count > 26 ? String(trimmed.prefix(26)) + "…" : trimmed
                 self?.toastHUD.show(
-                    title: isAll ? "已复制全部识别文字" : "已复制选中文字",
-                    subtitle: "\(text.count) 字 · \(preview)",
+                    title: isAll ? L10n.tr("toast.copiedAllText") : L10n.tr("toast.copiedSelectedText"),
+                    subtitle: L10n.tr("toast.charCountPreview", text.count, preview),
                     tone: .success,
                     duration: 2.0
                 )
@@ -376,7 +380,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private func copyImageSilently(_ image: CGImage) {
         ClipboardService.copyImage(image)
         toastHUD.show(
-            title: "截图已复制到剪贴板",
+            title: L10n.tr("toast.screenshotCopied"),
             subtitle: "\(image.width) × \(image.height) px",
             tone: .success,
             duration: 2.0
@@ -391,10 +395,10 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private func saveImageWithPanelReturningURL(_ image: CGImage) -> URL? {
         if let url = FileSaveService.saveImageWithPanel(image, defaultDirectory: settings.screenshotDirectoryURL) {
             toastHUD.show(
-                title: "图片已保存",
+                title: L10n.tr("toast.imageSaved"),
                 subtitle: url.lastPathComponent,
                 tone: .success,
-                actionTitle: "访达显示"
+                actionTitle: L10n.tr("toast.revealInFinder")
             ) {
                 NSWorkspace.shared.activateFileViewerSelecting([url])
             }

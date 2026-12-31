@@ -15,7 +15,7 @@ public final class ToolbarViewModel {
     public var showSaveAsButton: Bool = false
     public var showsDragHandle: Bool = false
     public var expandsSubbarUpward: Bool = false
-    public var saveButtonTooltip: String = "保存图片 (⌘S)"
+    public var saveButtonTooltip: String = L10n.tr("toolbar.saveImage")
 
     public var isCropping: Bool = false
     public var cropAspectRatio: CropAspectRatio = .free
@@ -62,7 +62,7 @@ public final class ToolbarViewModel {
         showImageTransformTools: Bool = false,
         showSaveAsButton: Bool = false,
         showsDragHandle: Bool = false,
-        saveButtonTooltip: String = "保存图片 (⌘S)"
+        saveButtonTooltip: String = L10n.tr("toolbar.saveImage")
     ) {
         self.showScrollButton = showScrollButton
         self.showPinButton = showPinButton
@@ -209,6 +209,7 @@ public struct FloatingToolbarView: View {
                 subbarView
             }
         }
+        .environment(\.locale, L10n.activeLocale)
         .fixedSize()
     }
 
@@ -250,7 +251,7 @@ public struct FloatingToolbarView: View {
             if model.showImageTransformTools {
                 DarkroomToolbarIconButton(
                     systemName: "crop",
-                    tooltip: "裁剪",
+                    tooltip: L10n.tr("toolbar.crop"),
                     isSelected: model.isCropping
                 ) {
                     model.onToggleCrop?()
@@ -258,7 +259,7 @@ public struct FloatingToolbarView: View {
 
                 DarkroomToolbarIconButton(
                     systemName: "rotate.left",
-                    tooltip: "向左旋转 (⌘L)",
+                    tooltip: L10n.tr("toolbar.rotateLeft"),
                     isEnabled: !model.isCropping
                 ) {
                     model.onRotateLeft?()
@@ -266,7 +267,7 @@ public struct FloatingToolbarView: View {
 
                 DarkroomToolbarIconButton(
                     systemName: "rotate.right",
-                    tooltip: "向右旋转 (⌘R)",
+                    tooltip: L10n.tr("toolbar.rotateRight"),
                     isEnabled: !model.isCropping
                 ) {
                     model.onRotateRight?()
@@ -297,7 +298,7 @@ public struct FloatingToolbarView: View {
 
                 DarkroomToolbarIconButton(
                     systemName: "arrow.up.and.down.square",
-                    tooltip: "滚动长图",
+                    tooltip: L10n.tr("toolbar.scrollCapture"),
                     tint: DarkroomTheme.accentAmber
                 ) {
                     model.onScrollCapture?()
@@ -312,7 +313,7 @@ public struct FloatingToolbarView: View {
 
                 DarkroomToolbarIconButton(
                     systemName: "text.viewfinder",
-                    tooltip: "复制全部文字 (⇧⌘C)",
+                    tooltip: L10n.tr("toolbar.copyAllText"),
                     isEnabled: !model.isCropping,
                     tint: DarkroomTheme.accentAmber
                 ) {
@@ -326,7 +327,7 @@ public struct FloatingToolbarView: View {
             // Action Controls
             DarkroomToolbarIconButton(
                 systemName: "arrow.uturn.backward",
-                tooltip: "撤销 (⌘Z)",
+                tooltip: L10n.tr("toolbar.undo"),
                 isEnabled: model.canUndo && !model.isCropping
             ) {
                 model.onUndo?()
@@ -335,7 +336,7 @@ public struct FloatingToolbarView: View {
             if model.showImageTransformTools {
                 DarkroomToolbarIconButton(
                     systemName: "arrow.uturn.forward",
-                    tooltip: "重做 (⇧⌘Z)",
+                    tooltip: L10n.tr("toolbar.redo"),
                     isEnabled: model.canRedo && !model.isCropping
                 ) {
                     model.onRedo?()
@@ -353,7 +354,7 @@ public struct FloatingToolbarView: View {
             if model.showSaveAsButton {
                 DarkroomToolbarIconButton(
                     systemName: "square.and.arrow.down.on.square",
-                    tooltip: "另存为 (⇧⌘S)",
+                    tooltip: L10n.tr("toolbar.saveAs"),
                     isEnabled: !model.isCropping
                 ) {
                     model.onSaveAs?()
@@ -363,7 +364,7 @@ public struct FloatingToolbarView: View {
             if model.showPinButton {
                 DarkroomToolbarIconButton(
                     systemName: "pin",
-                    tooltip: "贴图置顶",
+                    tooltip: L10n.tr("toolbar.pin"),
                     isEnabled: !model.isCropping
                 ) {
                     model.onPin?()
@@ -372,7 +373,7 @@ public struct FloatingToolbarView: View {
 
             DarkroomToolbarIconButton(
                 systemName: "xmark",
-                tooltip: "关闭 (Esc)",
+                tooltip: L10n.tr("toolbar.close"),
                 tint: DarkroomTheme.semanticDanger
             ) {
                 model.onCancel?()
@@ -380,7 +381,7 @@ public struct FloatingToolbarView: View {
 
             DarkroomToolbarIconButton(
                 systemName: "checkmark",
-                tooltip: "复制并完成 (Enter)",
+                tooltip: L10n.tr("toolbar.confirmCopy"),
                 isEnabled: !model.isCropping,
                 tint: DarkroomTheme.semanticConfirm
             ) {
@@ -434,7 +435,7 @@ public struct FloatingToolbarView: View {
             Button {
                 model.onResetCrop?()
             } label: {
-                Text("重置")
+                Text(L10n.tr("toolbar.crop.reset"))
                     .font(.system(size: 11.5, weight: .medium))
                     .foregroundStyle(DarkroomTheme.textSecondary)
                     .padding(.horizontal, 8)
@@ -449,7 +450,7 @@ public struct FloatingToolbarView: View {
             Button {
                 model.onCancelCrop?()
             } label: {
-                Text("取消")
+                Text(L10n.tr("toolbar.crop.cancel"))
                     .font(.system(size: 11.5, weight: .medium))
                     .foregroundStyle(DarkroomTheme.textPrimary)
                     .padding(.horizontal, 9)
@@ -471,7 +472,7 @@ public struct FloatingToolbarView: View {
                 HStack(spacing: 4) {
                     Image(systemName: "checkmark")
                         .font(.system(size: 10.5, weight: .bold))
-                    Text("应用裁剪")
+                    Text(L10n.tr("toolbar.crop.apply"))
                         .font(.system(size: 11.5, weight: .semibold))
                 }
                 .foregroundStyle(Color(hex: 0x141312))
@@ -503,7 +504,7 @@ public struct FloatingToolbarView: View {
 
         return HStack(spacing: 8) {
             if signatures.isEmpty {
-                Text("暂无签名")
+                Text(L10n.tr("toolbar.sig.empty"))
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(DarkroomTheme.textMuted)
                     .padding(.leading, 2)
@@ -537,7 +538,7 @@ public struct FloatingToolbarView: View {
                 HStack(spacing: 4) {
                     Image(systemName: "plus")
                         .font(.system(size: 10, weight: .bold))
-                    Text("新建签名")
+                    Text(L10n.tr("toolbar.sig.new"))
                         .font(.system(size: 11, weight: .semibold))
                 }
                 .foregroundStyle(DarkroomTheme.accentAmber)
@@ -554,7 +555,7 @@ public struct FloatingToolbarView: View {
                 .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .darkroomTooltip("使用触控板创建新签名", preferredEdge: preferredTooltipEdge)
+            .darkroomTooltip(L10n.tr("toolbar.sig.newTooltip"), preferredEdge: preferredTooltipEdge)
 
             HairlineDivider(.vertical, length: 14)
 
@@ -646,7 +647,7 @@ public struct FloatingToolbarView: View {
                 }
             } else {
                 HairlineDivider(.vertical, length: 14)
-                Text("马赛克粗细")
+                Text(L10n.tr("toolbar.mosaicSize"))
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(DarkroomTheme.textSecondary)
             }
@@ -691,8 +692,8 @@ public struct FloatingToolbarView: View {
             .buttonStyle(.plain)
             .darkroomTooltip(
                 model.isUsingAutoStrokeWidth
-                    ? "智能笔触 \(formattedValue)"
-                    : "恢复推荐笔触 \(formattedRec)",
+                    ? L10n.tr("toolbar.stroke.autoTooltip", formattedValue)
+                    : L10n.tr("toolbar.stroke.resetTooltip", formattedRec),
                 preferredEdge: model.expandsSubbarUpward ? .top : .bottom
             )
 
@@ -717,7 +718,7 @@ public struct FloatingToolbarView: View {
                     Button {
                         model.resetStrokeWidthToAuto()
                     } label: {
-                        Text("自动")
+                        Text(L10n.tr("toolbar.auto"))
                             .font(.system(size: 10, weight: .semibold))
                             .foregroundStyle(DarkroomTheme.accentAmber)
                             .padding(.horizontal, 5)
@@ -728,7 +729,7 @@ public struct FloatingToolbarView: View {
                             )
                     }
                     .buttonStyle(.plain)
-                    .darkroomTooltip("恢复推荐笔触 \(formattedRec)", preferredEdge: model.expandsSubbarUpward ? .top : .bottom)
+                    .darkroomTooltip(L10n.tr("toolbar.stroke.resetTooltip", formattedRec), preferredEdge: model.expandsSubbarUpward ? .top : .bottom)
                 }
             }
         }
@@ -755,8 +756,8 @@ public struct FloatingToolbarView: View {
             .buttonStyle(.plain)
             .darkroomTooltip(
                 model.isUsingAutoFontSize
-                    ? "智能字号 \(currentInt)pt"
-                    : "恢复推荐字号 \(recInt)pt",
+                    ? L10n.tr("toolbar.font.autoTooltip", currentInt)
+                    : L10n.tr("toolbar.font.resetTooltip", recInt),
                 preferredEdge: model.expandsSubbarUpward ? .top : .bottom
             )
 
@@ -775,7 +776,7 @@ public struct FloatingToolbarView: View {
                 Button {
                     model.resetFontSizeToAuto()
                 } label: {
-                    Text("自动")
+                    Text(L10n.tr("toolbar.auto"))
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(DarkroomTheme.accentAmber)
                         .padding(.horizontal, 5)
@@ -786,7 +787,7 @@ public struct FloatingToolbarView: View {
                         )
                 }
                 .buttonStyle(.plain)
-                .darkroomTooltip("恢复推荐字号 \(recInt)pt", preferredEdge: model.expandsSubbarUpward ? .top : .bottom)
+                .darkroomTooltip(L10n.tr("toolbar.font.resetTooltip", recInt), preferredEdge: model.expandsSubbarUpward ? .top : .bottom)
             }
         }
     }
@@ -870,7 +871,7 @@ private struct DarkroomContinuousSlider: View {
             }
         )
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("笔触调节滑块")
+        .accessibilityLabel(L10n.tr("toolbar.slider.accessibility"))
         .accessibilityValue(String(format: "%.1f", value))
     }
 }
@@ -942,9 +943,9 @@ private struct ToolbarDragHandleView: View {
                 onDraggingStateChanged: { isDragging = $0 }
             )
         )
-        .darkroomTooltip("拖动工具栏 · 双击复位")
+        .darkroomTooltip(L10n.tr("toolbar.dragHandle.tooltip"))
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("拖动工具栏位置")
+        .accessibilityLabel(L10n.tr("toolbar.dragHandle.accessibility"))
     }
 
     private var dotColor: Color {
@@ -1109,7 +1110,7 @@ private struct SignatureLibraryCard: View {
                     .contentShape(Rectangle())
             }
             .buttonStyle(.plain)
-            .darkroomTooltip("点击放入画布（可拖拽缩放）", preferredEdge: tooltipEdge)
+            .darkroomTooltip(L10n.tr("toolbar.sig.insertTooltip"), preferredEdge: tooltipEdge)
 
             if isHovered {
                 Button {
@@ -1127,7 +1128,7 @@ private struct SignatureLibraryCard: View {
                 }
                 .buttonStyle(.plain)
                 .offset(x: 3, y: -3)
-                .darkroomTooltip("删除此签名", preferredEdge: tooltipEdge)
+                .darkroomTooltip(L10n.tr("toolbar.sig.deleteTooltip"), preferredEdge: tooltipEdge)
             }
         }
         .padding(.top, 2)

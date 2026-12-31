@@ -58,7 +58,7 @@ public final class ScreenRecordingCoordinator: NSObject {
         guard !isRecording, !isSelecting else { return }
 
         guard CGPreflightScreenCaptureAccess() else {
-            onError("尚未获得屏幕录制权限，请先在权限中心开启。")
+            onError(L10n.tr("error.recording.permissionDenied"))
             return
         }
 
@@ -227,7 +227,7 @@ public final class ScreenRecordingCoordinator: NSObject {
             outputURL = try FileSaveService.uniqueRecordingURL(in: saveDirectory, ext: "mp4")
         } catch {
             cancelAll()
-            onError?("启动录屏失败：\(error.localizedDescription)")
+            onError?(L10n.tr("error.recording.startFailed", error.localizedDescription))
             return
         }
 
@@ -247,8 +247,8 @@ public final class ScreenRecordingCoordinator: NSObject {
             localRect = CoordinateConverter.cgGlobalToDisplayLocal(cgRect, displayCGFrame: displayCGFrame)
             sourcePixelSize = CGSize(width: localRect.width * scale, height: localRect.height * scale)
             hudLabel = outputFormat == .gif
-                ? "区域 GIF · \(quality.title)"
-                : "区域录屏 · \(quality.title)"
+                ? L10n.tr("recording.hud.regionGif", quality.title)
+                : L10n.tr("recording.hud.regionMp4", quality.title)
             targetWindowInfo = nil
             self.trackedWindowID = nil
 
@@ -256,9 +256,9 @@ public final class ScreenRecordingCoordinator: NSObject {
             localRect = CoordinateConverter.cgGlobalToDisplayLocal(info.cgFrame, displayCGFrame: displayCGFrame)
             sourcePixelSize = CGSize(width: info.cgFrame.width * scale, height: info.cgFrame.height * scale)
             if outputFormat == .gif {
-                hudLabel = info.ownerName.isEmpty ? "窗口 GIF" : "GIF · \(info.ownerName)"
+                hudLabel = info.ownerName.isEmpty ? L10n.tr("recording.hud.windowGif") : L10n.tr("recording.hud.windowGifApp", info.ownerName)
             } else {
-                hudLabel = info.ownerName.isEmpty ? "窗口录屏" : "录制 · \(info.ownerName)"
+                hudLabel = info.ownerName.isEmpty ? L10n.tr("recording.hud.windowMp4") : L10n.tr("recording.hud.windowMp4App", info.ownerName)
             }
             targetWindowInfo = info
             self.trackedWindowID = info.windowID
@@ -346,7 +346,7 @@ public final class ScreenRecordingCoordinator: NSObject {
                         config.scalesToFit = true
                     } else {
                         guard let scDisplay = content.displays.first(where: { $0.displayID == displayID }) else {
-                            throw NSError(domain: "ScrCtl.Record", code: 2, userInfo: [NSLocalizedDescriptionKey: "目标窗口已关闭"])
+                            throw NSError(domain: "ScrCtl.Record", code: 2, userInfo: [NSLocalizedDescriptionKey: L10n.tr("error.recording.windowClosed")])
                         }
                         filter = SCContentFilter(display: scDisplay, excludingApplications: excludedApps, exceptingWindows: [])
                         config.sourceRect = localRect
@@ -354,7 +354,7 @@ public final class ScreenRecordingCoordinator: NSObject {
                     }
                 } else {
                     guard let scDisplay = content.displays.first(where: { $0.displayID == displayID }) else {
-                        throw NSError(domain: "ScrCtl.Record", code: 1, userInfo: [NSLocalizedDescriptionKey: "未找到目标显示器"])
+                        throw NSError(domain: "ScrCtl.Record", code: 1, userInfo: [NSLocalizedDescriptionKey: L10n.tr("error.recording.noDisplay")])
                     }
                     filter = SCContentFilter(display: scDisplay, excludingApplications: excludedApps, exceptingWindows: [])
                     config.sourceRect = localRect
@@ -378,7 +378,7 @@ public final class ScreenRecordingCoordinator: NSObject {
 
                 let proxy = RecordingStreamOutputProxy(encoder: videoEncoder) { [weak self] err in
                     Task { @MainActor in
-                        self?.onError?("录屏流异常：\(err.localizedDescription)")
+                        self?.onError?(L10n.tr("error.recording.streamError", err.localizedDescription))
                         self?.cancelAll()
                     }
                 }
@@ -408,7 +408,7 @@ public final class ScreenRecordingCoordinator: NSObject {
                 }
                 guard self.sessionGeneration == gen else { return }
                 self.cancelAll()
-                self.onError?("启动录屏失败：\(error.localizedDescription)")
+                self.onError?(L10n.tr("error.recording.startFailed", error.localizedDescription))
             }
         }
     }
@@ -422,7 +422,7 @@ public final class ScreenRecordingCoordinator: NSObject {
                 if self.activeRequestedFormat == .gif && !self.hasFallenBackToMP4 && elapsed > self.activeGifMaxDuration {
                     self.hasFallenBackToMP4 = true
                     self.overlayController.activeHUDModel.didFallBackToMP4 = true
-                    self.overlayController.activeHUDModel.labelText = "已超\(self.activeGifMaxDuration)s · 改存MP4"
+                    self.overlayController.activeHUDModel.labelText = L10n.tr("recording.hud.gifFallback", self.activeGifMaxDuration)
                 }
                 self.onStateChanged?(true, elapsed)
             }

@@ -1,0 +1,338 @@
+/* Localizable.strings (English) */
+
+/* Annotation tools */
+"tool.rectangle" = "Rectangle";
+"tool.ellipse" = "Ellipse";
+"tool.line" = "Line";
+"tool.arrow" = "Arrow";
+"tool.freehand" = "Pen";
+"tool.mosaic" = "Mosaic";
+"tool.text" = "Text";
+"tool.signature" = "Signature";
+
+/* Annotation colors */
+"color.crimson" = "Crimson";
+"color.amber" = "Amber";
+"color.emerald" = "Emerald";
+"color.cobalt" = "Cobalt";
+"color.ivory" = "Ivory";
+"color.ink" = "Charcoal";
+
+/* Capture actions */
+"action.regionScreenshot.title" = "Region Screenshot";
+"action.windowScreenshot.title" = "Window Screenshot";
+"action.regionRecording.title" = "Region Recording";
+"action.windowRecording.title" = "Window Recording";
+"action.regionScreenshot.subtitle" = "Freeze displays, select any region, annotate, pin, or scroll-stitch";
+"action.windowScreenshot.subtitle" = "Freeze displays, hover to pick a window, and capture cleanly";
+"action.regionRecording.subtitle" = "Record a live screen region to compressed MP4 or GIF and auto-copy";
+"action.windowRecording.subtitle" = "Record a live window and copy the output video straight to clipboard";
+
+/* AppDelegate toasts & panels */
+"toast.recordingInProgress.title" = "Recording in Progress";
+"toast.recordingInProgress.subtitle" = "Press Enter to stop & save, or Esc to cancel";
+"toast.missingScreenPermission.title" = "Screen Recording Permission Required";
+"toast.missingScreenPermission.subtitle" = "Enable ScrCtl in the Permission Guide";
+"toast.missingScreenPermission.action" = "Authorize";
+"toast.copiedAllText" = "Copied All Recognized Text";
+"toast.copiedSelectedText" = "Copied Selected Text";
+"toast.charCountPreview" = "%d chars · %@";
+"toast.captureFailed" = "Screenshot Failed";
+"toast.scrollFailed" = "Scrolling Capture";
+"toast.generatingGif.title" = "Generating GIF…";
+"toast.generatingGif.subtitle" = "Merging static frames and compressing";
+"toast.gifCopied" = "GIF Copied to Clipboard";
+"toast.gifFallbackMp4" = "Exceeded %ds — saved & copied as MP4";
+"toast.recordingCopied" = "Recording Copied to Clipboard";
+"toast.recordingReadySubtitle" = "%@ · %@ · Ready to paste";
+"toast.revealFile" = "Show File";
+"toast.recordingCancelled.title" = "Recording Cancelled";
+"toast.recordingCancelled.subtitle" = "Video discarded";
+"toast.recordingFailed" = "Recording Failed";
+"toast.openImageFailed" = "Unable to Open Image";
+"toast.openImageFailedMultiple" = "%@ (%d files could not be opened)";
+"toast.screenshotCopied" = "Screenshot Copied to Clipboard";
+"toast.imageSaved" = "Image Saved";
+"toast.revealInFinder" = "Show in Finder";
+
+"panel.openImages.title" = "Open Images to Edit";
+"panel.openImages.prompt" = "Open";
+"editor.defaultTitle" = "Image Editor";
+"editor.scrollTitle" = "Scrolling Capture Editor";
+"editor.pinTitle" = "Pinned Image Editor";
+
+/* GifExportService */
+"error.gif.noVideoTrack" = "Source recording has no video track to export as GIF";
+"error.gif.noFramesDecoded" = "No valid video frames were decoded for GIF export";
+"error.gif.destinationCreationFailed" = "Could not create GIF output destination";
+"error.gif.finalizationFailed" = "Failed to finalize GIF file";
+
+/* Recording formats & quality */
+"recording.format.mp4.detail" = "Compressed H.264 video · Supports system audio & any duration";
+"recording.format.gif.detail" = "Compact GIF · Merges static frames, auto-switches to MP4 past limit";
+"recording.quality.social.title" = "1080p Social";
+"recording.quality.hd.title" = "1440p HD";
+"recording.quality.social.detail" = "Up to 1080p · 30 fps · Compact size for chat & web sharing";
+"recording.quality.hd.detail" = "Up to 1440p · 30 fps · Higher bitrate for sharp UI demos";
+
+/* ScreenFreezeEngine */
+"error.freeze.permissionDenied" = "Screen Recording permission is not granted. Enable it in Permission Setup first.";
+"error.freeze.captureFailed" = "Screen freeze failed: %@";
+"error.freeze.noDisplay" = "No active display detected";
+"error.freeze.noFrame" = "Failed to capture display frame";
+"error.freeze.emptyFrame" = "Empty frame";
+
+/* ScreenRecordingCoordinator */
+"error.recording.permissionDenied" = "Screen Recording permission is not granted. Enable it in Permission Setup first.";
+"error.recording.startFailed" = "Failed to start recording: %@";
+"error.recording.windowClosed" = "Target window was closed";
+"error.recording.noDisplay" = "Target display not found";
+"error.recording.streamError" = "Recording stream error: %@";
+"recording.hud.regionGif" = "Region GIF · %@";
+"recording.hud.regionMp4" = "Region · %@";
+"recording.hud.windowGif" = "Window GIF";
+"recording.hud.windowGifApp" = "GIF · %@";
+"recording.hud.windowMp4" = "Window Rec";
+"recording.hud.windowMp4App" = "Rec · %@";
+"recording.hud.gifFallback" = ">%ds · Saved as MP4";
+
+/* ScrollCaptureCoordinator */
+"error.scroll.startFailed" = "Failed to start scrolling capture: %@";
+"error.scroll.noDisplay" = "Target display not found";
+"error.scroll.streamInterrupted" = "Scrolling stream interrupted: %@";
+"scroll.status.ready" = "Ready · Scroll down smoothly, press Esc to finish";
+"scroll.status.stitched" = "Stitched %d frames · Press Esc to finish";
+"scroll.status.noOverlap" = "Scroll smoothly (or scroll back slightly to overlap)";
+"scroll.status.heightLimit" = "Max stitch height reached, finishing…";
+
+/* VideoEncoder */
+"error.encoder.initFailed" = "Video encoder initialization failed: %@";
+"error.encoder.noFrames" = "Recording too short — no video frames captured";
+"error.encoder.writingFailed" = "Video writing failed: %@";
+"error.encoder.cannotAddTrack" = "Unable to add video track";
+"error.encoder.startFailed" = "startWriting failed";
+"error.encoder.unknownWrite" = "Unknown write error";
+
+/* FileSaveService & ImageFileService */
+"error.save.createDest" = "Unable to create %@ export destination";
+"error.save.finalize" = "Unable to save %@ image";
+"save.formatLabel" = "Format:";
+"image.badge.animatedGif" = "Animated GIF";
+"image.overwrite.animated" = "Source is an animated image; saving as a static copy preserves the original animation";
+"image.overwrite.webp" = "macOS does not support writing WebP in place; please save as a copy";
+"image.overwrite.heif" = "macOS does not support writing HEIF in place; please save as HEIC or PNG";
+"image.overwrite.unsupportedFormat" = "This image format cannot be overwritten directly; please save as a copy";
+"image.overwrite.icoLimit" = "ICO only supports square icons up to 256 × 256 px; please save as a PNG copy";
+"image.overwrite.systemUnsupported" = "This macOS version cannot write %@ directly; please save as a copy";
+"error.imageLoad.notFound" = "Image file not found: %@";
+"error.imageLoad.unsupported" = "Unsupported image file: %@";
+"error.imageLoad.decodeFailed" = "Failed to decode image: %@";
+
+/* LaunchAtLoginManager */
+"login.enabled" = "Launch at login is enabled";
+"login.requiresApproval" = "Allow ScrCtl in System Settings → Login Items";
+"login.notRegistered" = "Off";
+"login.notFound" = "Move ScrCtl.app to Applications to enable";
+"login.unknown" = "Unknown status";
+
+/* PermissionManager */
+"perm.screenRecording.title" = "Screen Recording";
+"perm.accessibility.title" = "Accessibility";
+"perm.inputMonitoring.title" = "Input Monitoring";
+"perm.microphone.title" = "Microphone";
+"perm.badge.required" = "Required";
+"perm.badge.recommended" = "Recommended";
+"perm.badge.optional" = "Optional";
+"perm.screenRecording.desc" = "Required for instant freeze screenshots, unobstructed window capture, scrolling stitch, and screen recording.";
+"perm.accessibility.desc" = "Enhances cross-app window detection and shortcut responsiveness.";
+"perm.inputMonitoring.desc" = "Assists cross-app scroll tracking and status monitoring.";
+"perm.microphone.desc" = "Only used when microphone voiceover is enabled during recording.";
+
+/* FloatingToolbarView */
+"toolbar.saveImage" = "Save Image (⌘S)";
+"toolbar.saveOriginal" = "Save Original (⌘S)";
+"toolbar.crop" = "Crop";
+"toolbar.rotateLeft" = "Rotate Left (⌘L)";
+"toolbar.rotateRight" = "Rotate Right (⌘R)";
+"toolbar.scrollCapture" = "Scrolling Capture";
+"toolbar.copyAllText" = "Copy All Text (⇧⌘C)";
+"toolbar.undo" = "Undo (⌘Z)";
+"toolbar.redo" = "Redo (⇧⌘Z)";
+"toolbar.saveAs" = "Save As (⇧⌘S)";
+"toolbar.pin" = "Pin to Desktop";
+"toolbar.close" = "Close (Esc)";
+"toolbar.confirmCopy" = "Copy & Finish (Enter)";
+"toolbar.crop.reset" = "Reset";
+"toolbar.crop.cancel" = "Cancel";
+"toolbar.crop.apply" = "Apply Crop";
+"toolbar.sig.empty" = "No signatures";
+"toolbar.sig.new" = "New";
+"toolbar.sig.newTooltip" = "Create a new signature with trackpad";
+"toolbar.sig.insertTooltip" = "Click to insert (drag & scale on canvas)";
+"toolbar.sig.deleteTooltip" = "Delete signature";
+"toolbar.mosaicSize" = "Mosaic size";
+"toolbar.stroke.autoTooltip" = "Auto stroke %@";
+"toolbar.stroke.resetTooltip" = "Reset to auto stroke %@";
+"toolbar.font.autoTooltip" = "Auto size %dpt";
+"toolbar.font.resetTooltip" = "Reset to auto size %dpt";
+"toolbar.auto" = "Auto";
+"toolbar.slider.accessibility" = "Stroke width slider";
+"toolbar.dragHandle.tooltip" = "Drag toolbar · Double-click to reset";
+"toolbar.dragHandle.accessibility" = "Drag toolbar position";
+
+/* FreezeCaptureOverlayController */
+"freeze.menu.copyAllText" = "Copy All Text";
+"freeze.menu.copyAndClose" = "Copy Screenshot & Close";
+"freeze.menu.pin" = "Pin to Desktop";
+"freeze.windowPrompt" = "Window Capture · Hover to highlight, click to select (or drag a region · Esc to exit)";
+"freeze.windowBadge" = "Window · %@  (%d × %d)";
+
+/* ImageCropOverlayView */
+"crop.aspect.free" = "Free";
+
+/* OnboardingWindowController */
+"onboarding.windowTitle" = "ScrCtl Permission Setup";
+"onboarding.welcomeTitle" = "Welcome to ScrCtl";
+"onboarding.welcomeSubtitle" = "Grant macOS privacy permissions once for instant freeze screenshots, scrolling capture, and lightweight recording";
+"onboarding.guidedTitle" = "Guiding permission: %@";
+"onboarding.guidedDesc" = "Enable \"ScrCtl\" in the System Settings window just opened; setup will advance automatically.";
+"onboarding.skipStep" = "Skip";
+"onboarding.relaunchHint" = "If ScrCtl is already enabled in System Settings but still shows ungranted, click \"Relaunch & Refresh\" below. If missing from the list, click + in System Settings and add /Applications/ScrCtl.app.";
+"onboarding.launchAtLogin" = "Launch at login and stay in the menu bar";
+"onboarding.refocusPermission" = "Reopen Current Setting";
+"onboarding.startGuided" = "Guided Permission Setup";
+"onboarding.relaunchRefresh" = "Relaunch & Refresh";
+"onboarding.refreshStatus" = "Refresh";
+"onboarding.getStarted" = "Get Started";
+"onboarding.later" = "Set Up Later";
+"onboarding.granted" = "Granted";
+"onboarding.authorize" = "Grant";
+
+/* PinnedImageWindowController */
+"pin.menu.title" = "Pin Actions";
+"pin.menu.copySelected" = "Copy Selected Text";
+"pin.menu.copyAll" = "Copy All Text";
+"pin.menu.copyImage" = "Copy Image";
+"pin.menu.disableOCR" = "Disable Text Selection (Drag Only)";
+"pin.menu.enableOCR" = "Enable Text Selection";
+"pin.menu.resetZoom" = "Reset to 100%% (Current %d%%)";
+"pin.menu.edit" = "Edit Image";
+"pin.menu.save" = "Save Image…";
+"pin.menu.close" = "Close Pin";
+"pin.tooltip.drag" = "Drag pin";
+"pin.tooltip.copyAll" = "Copy All Text (⇧⌘C)";
+"pin.tooltip.edit" = "Open in Editor";
+"pin.tooltip.save" = "Save Image";
+"pin.tooltip.copyAndClose" = "Copy & Close";
+"pin.tooltip.close" = "Close Pin (Esc)";
+"pin.ocr.analyzing" = "Recognizing text…";
+"pin.ocr.none" = "No text detected";
+"pin.ocr.disable" = "Disable Live Text";
+"pin.ocr.enable" = "Enable Live Text";
+
+/* RecordingOverlayController */
+"recording.defaultLabel" = "Recording";
+"recording.starting" = "Starting";
+"recording.prompt.window" = "Window Recording · Hover to highlight, click to select (Esc to exit)";
+"recording.prompt.region" = "Drag to select a recording area (live desktop stays interactive)";
+"recording.badge.window" = "Record Window · %@ (%d × %d)";
+"recording.badge.region" = "Record Area · %d × %d";
+"recording.prebar.start" = "Record";
+"recording.prebar.systemAudio" = "System Audio";
+"recording.prebar.gifLimit" = "≤%ds · Silent";
+"recording.prebar.gifLimitTooltip" = "Silent · Auto-switches to MP4 past %ds";
+"recording.prebar.cancelTooltip" = "Cancel (Esc)";
+"recording.hud.keysHint" = "Enter Save · Esc Cancel";
+"recording.hud.cancelTooltip" = "Cancel Recording (Esc)";
+"recording.hud.stop" = "Stop";
+
+/* ScreenshotEditorWindowController */
+"editor.animatedLoaded.title" = "Loaded First Frame of Animated Image";
+"editor.animatedLoaded.subtitle" = "Saving will export a static copy to keep the original animation intact";
+"editor.menu.copyAllText" = "Copy All Text";
+"editor.menu.copyAndClose" = "Copy Image & Close";
+"editor.closeAlert.title" = "Save changes to \"%@\"?";
+"editor.closeAlert.body" = "Unsaved annotations, crops, or rotations will be lost.";
+"editor.closeAlert.save" = "Save";
+"editor.closeAlert.dontSave" = "Don't Save";
+"editor.closeAlert.cancel" = "Cancel";
+"editor.cropTooSmall.title" = "Crop Area Too Small";
+"editor.cropTooSmall.subtitle" = "Select at least an 8 × 8 px region";
+"editor.savedOriginal" = "Original Image Saved";
+"editor.saveOriginalFailed" = "Failed to Save Original";
+"editor.switchedToSaveAs" = "Switched to Save As Copy";
+"editor.savedCopy" = "Copy Saved";
+"editor.status.unsaved" = "Unsaved";
+"editor.status.synced" = "Saved";
+"editor.zoom.fit" = "Fit";
+"editor.zoom.fitTooltip" = "Fit to Window (⌘0)";
+"editor.hint.animated" = "First Frame · ⌘S Save Copy · Enter Copy & Close";
+"editor.hint.fileMode" = "⌘S Save · ⇧⌘S Save As · Enter Copy & Close";
+"editor.hint.captureMode" = "⌘S Save · Enter / ✓ Copy to Clipboard & Close";
+
+/* ScrollPreviewPanelController */
+"scroll.preview.connecting" = "Connecting stream…";
+"scroll.preview.title" = "Scrolling Stitch";
+"scroll.preview.frames" = "%d frames";
+"scroll.preview.cancel" = "Cancel";
+"scroll.preview.finish" = "Done (Esc)";
+
+/* SettingsWindowController */
+"settings.windowTitle" = "ScrCtl Preferences";
+"settings.tab.shortcuts" = "Shortcuts";
+"settings.tab.recording" = "Recording & Files";
+"settings.tab.permissions" = "Permissions";
+"settings.shortcuts.heading" = "Global Shortcuts";
+"settings.shortcuts.subheading" = "Click a hotkey box on the right and press a new key combo (include ⌘ / ⌥ / ⌃ / ⇧)";
+"settings.shortcuts.reset" = "Reset Defaults";
+"settings.shortcuts.conflict" = "Shortcut %@ conflicts with \"%@\" and was not applied.";
+"settings.shortcuts.tip" = "Tip: Press Esc to finish scrolling capture; during recording, press Enter to stop & copy to clipboard or Esc to discard.";
+"settings.recording.heading" = "Recording Quality & Compression";
+"settings.recording.defaultFormat" = "Default Output Format";
+"settings.recording.gifLimit" = "GIF Max Duration";
+"settings.recording.seconds" = "%ds";
+"settings.recording.gifNote" = "Exceeding the limit seamlessly saves as MP4 without dropping frames; GIF automatically disables audio and merges static frames.";
+"settings.recording.systemAudio" = "Record System Audio by Default";
+"settings.recording.systemAudioDesc" = "Excludes ScrCtl's own sounds without affecting playback or mic";
+"settings.files.heading" = "Output Folders";
+"settings.files.screenshots" = "Screenshot Folder";
+"settings.files.recordings" = "Recording Folder (auto-copied to clipboard when stopped)";
+"settings.permissions.heading" = "Permissions & Startup";
+"settings.permissions.launchAtLogin" = "Launch at Login";
+"settings.permissions.statusHeading" = "System Permission Status";
+"settings.permissions.openGuide" = "Open Permission Guide";
+"settings.permissions.allowed" = "Allowed";
+"settings.permissions.locate" = "Grant";
+"settings.dir.open" = "Open";
+"settings.dir.change" = "Change";
+"settings.hotkey.prompt" = "Press keys…";
+
+/* StatusBarController */
+"statusbar.stopRecording" = "■ Stop Recording & Copy (%@)";
+"statusbar.cancelRecording" = "× Discard Recording";
+"statusbar.openImage" = "Open Image to Edit…";
+"statusbar.launchAtLogin" = "Launch at Login";
+"statusbar.permissions" = "Permissions & Setup…";
+"statusbar.preferences" = "Preferences & Shortcuts…";
+"statusbar.quit" = "Quit ScrCtl";
+"statusbar.tooltip.recording" = "ScrCtl Recording (Enter Save · Esc Cancel)";
+"statusbar.tooltip.idle" = "ScrCtl — Screenshot · Scroll · Screen Recorder";
+
+/* TrackpadSignaturePanelController */
+"sig.mode.trackpad" = "Trackpad";
+"sig.mode.mouse" = "Mouse";
+"sig.panel.title" = "New Handwritten Signature";
+"sig.status.aiming" = "Aiming · Move crosshair to stroke point, release Shift to ink";
+"sig.status.capturing" = "1:1 Trackpad Active · Lift to continue · Hold Shift to hover-aim";
+"sig.strokeCount" = "%d strokes";
+"sig.empty.trackpad" = "Click here to sign with your trackpad";
+"sig.empty.mouse" = "Drag with left mouse button to sign here";
+"sig.empty.trackpadSub" = "Dashed frame maps 1:1 to your physical trackpad surface";
+"sig.action.undo" = "Undo Stroke";
+"sig.action.clear" = "Clear";
+"sig.action.cancel" = "Cancel";
+"sig.action.save" = "Save Signature";
+"sig.footer.capturing" = "Enter / Esc Save · Hold Shift Aim · Space Pause · Delete Clear · ⌘Z Undo";
+"sig.footer.hasContent" = "Press Enter or Esc to save · Click pad to add strokes · Delete to clear";
+"sig.footer.idle" = "Click pad to start · 1:1 trackpad mapping · Press Enter / Esc to save";
+"sig.footer.mouse" = "Drag to draw multiple strokes · Click Save Signature or press Enter";

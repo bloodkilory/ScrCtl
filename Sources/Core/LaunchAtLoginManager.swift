@@ -16,15 +16,15 @@ public final class LaunchAtLoginManager {
     public var statusDescription: String {
         switch status {
         case .enabled:
-            return "已启用开机自启"
+            return L10n.tr("login.enabled")
         case .requiresApproval:
-            return "需要在系统设置「登录项」中允许 ScrCtl"
+            return L10n.tr("login.requiresApproval")
         case .notRegistered:
-            return "未开启"
+            return L10n.tr("login.notRegistered")
         case .notFound:
-            return "请将应用放入「应用程序」文件夹后启用"
+            return L10n.tr("login.notFound")
         @unknown default:
-            return "未知状态"
+            return L10n.tr("login.unknown")
         }
     }
 

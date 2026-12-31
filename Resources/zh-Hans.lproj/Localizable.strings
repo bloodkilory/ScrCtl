@@ -1,0 +1,338 @@
+/* Localizable.strings (Simplified Chinese) */
+
+/* Annotation tools */
+"tool.rectangle" = "矩形";
+"tool.ellipse" = "椭圆";
+"tool.line" = "直线";
+"tool.arrow" = "箭头";
+"tool.freehand" = "画笔";
+"tool.mosaic" = "马赛克";
+"tool.text" = "文字";
+"tool.signature" = "签名";
+
+/* Annotation colors */
+"color.crimson" = "朱红";
+"color.amber" = "琥珀";
+"color.emerald" = "翠绿";
+"color.cobalt" = "钴蓝";
+"color.ivory" = "象牙白";
+"color.ink" = "暗炭黑";
+
+/* Capture actions */
+"action.regionScreenshot.title" = "范围截图";
+"action.windowScreenshot.title" = "窗口选择截图";
+"action.regionRecording.title" = "范围录屏";
+"action.windowRecording.title" = "窗口选择录屏";
+"action.regionScreenshot.subtitle" = "冻结屏幕后拖选任意范围，支持标注与滚动长图";
+"action.windowScreenshot.subtitle" = "冻结屏幕后悬停识别窗口，单击选定并标注";
+"action.regionRecording.subtitle" = "不冻结屏幕，选定区域后录制并复制压缩视频到剪贴板";
+"action.windowRecording.subtitle" = "不冻结屏幕，选择实时窗口录制并复制视频到剪贴板";
+
+/* AppDelegate toasts & panels */
+"toast.recordingInProgress.title" = "正在录屏中";
+"toast.recordingInProgress.subtitle" = "按 Enter 保存停止，按 Esc 取消录屏";
+"toast.missingScreenPermission.title" = "缺少屏幕录制权限";
+"toast.missingScreenPermission.subtitle" = "请在权限向导中开启 ScrCtl";
+"toast.missingScreenPermission.action" = "去授权";
+"toast.copiedAllText" = "已复制全部识别文字";
+"toast.copiedSelectedText" = "已复制选中文字";
+"toast.charCountPreview" = "%d 字 · %@";
+"toast.captureFailed" = "截屏启动失败";
+"toast.scrollFailed" = "滚动截图提示";
+"toast.generatingGif.title" = "正在生成 GIF 动图…";
+"toast.generatingGif.subtitle" = "合并静止帧并压缩体积";
+"toast.gifCopied" = "GIF 已复制到剪贴板";
+"toast.gifFallbackMp4" = "已超 %ds，自动改存 MP4 并复制";
+"toast.recordingCopied" = "录屏已复制到剪贴板";
+"toast.recordingReadySubtitle" = "%@ · %@ · 可直接粘贴发送";
+"toast.revealFile" = "显示文件";
+"toast.recordingCancelled.title" = "已取消录屏";
+"toast.recordingCancelled.subtitle" = "未保存视频";
+"toast.recordingFailed" = "录屏失败";
+"toast.openImageFailed" = "无法打开图片";
+"toast.openImageFailedMultiple" = "%@（共 %d 个文件无法打开）";
+"toast.screenshotCopied" = "截图已复制到剪贴板";
+"toast.imageSaved" = "图片已保存";
+"toast.revealInFinder" = "访达显示";
+
+"panel.openImages.title" = "打开图片进行编辑";
+"panel.openImages.prompt" = "打开";
+"editor.defaultTitle" = "图片编辑";
+"editor.scrollTitle" = "滚动长图编辑";
+"editor.pinTitle" = "贴图编辑";
+
+/* GifExportService */
+"error.gif.noVideoTrack" = "源视频不包含视频轨道，无法生成 GIF";
+"error.gif.noFramesDecoded" = "未读取到有效视频帧，无法生成 GIF";
+"error.gif.destinationCreationFailed" = "无法创建 GIF 文件写入目标";
+"error.gif.finalizationFailed" = "GIF 封装写入失败";
+
+/* Recording formats & quality */
+"recording.format.mp4.detail" = "H.264 压缩视频 · 支持系统声音与任意时长";
+"recording.format.gif.detail" = "直发动态图 · 自动合并静止帧，超时无缝改存 MP4";
+"recording.quality.social.title" = "社交标准";
+"recording.quality.hd.title" = "高清画质";
+"recording.quality.social.detail" = "1080p 上限 · 30fps · 体积小巧（适合微信/飞书直发）";
+"recording.quality.hd.detail" = "1440p 上限 · 30fps · 更高码率（适合细节演示）";
+
+/* ScreenFreezeEngine */
+"error.freeze.permissionDenied" = "尚未获得屏幕录制权限，请先在权限引导中开启。";
+"error.freeze.captureFailed" = "屏幕冻结抓帧失败：%@";
+"error.freeze.noDisplay" = "未检测到可用显示器";
+"error.freeze.noFrame" = "未能获取显示器画面";
+"error.freeze.emptyFrame" = "空画面";
+
+/* ScreenRecordingCoordinator */
+"error.recording.permissionDenied" = "尚未获得屏幕录制权限，请先在权限中心开启。";
+"error.recording.startFailed" = "启动录屏失败：%@";
+"error.recording.windowClosed" = "目标窗口已关闭";
+"error.recording.noDisplay" = "未找到目标显示器";
+"error.recording.streamError" = "录屏流异常：%@";
+"recording.hud.regionGif" = "区域 GIF · %@";
+"recording.hud.regionMp4" = "区域录屏 · %@";
+"recording.hud.windowGif" = "窗口 GIF";
+"recording.hud.windowGifApp" = "GIF · %@";
+"recording.hud.windowMp4" = "窗口录屏";
+"recording.hud.windowMp4App" = "录制 · %@";
+"recording.hud.gifFallback" = "已超%ds · 改存MP4";
+
+/* ScrollCaptureCoordinator */
+"error.scroll.startFailed" = "滚动截图启动失败：%@";
+"error.scroll.noDisplay" = "未找到目标显示器";
+"error.scroll.streamInterrupted" = "滚动采集流中断：%@";
+"scroll.status.ready" = "已就绪 · 请缓慢向下滚动，按 Esc 完成";
+"scroll.status.stitched" = "已拼接 %d 帧 · 按 Esc 完成";
+"scroll.status.noOverlap" = "请缓慢匀速滚动（或略微回滚使上下内容重合）";
+"scroll.status.heightLimit" = "已达最大拼接高度，正在完成...";
+
+/* VideoEncoder */
+"error.encoder.initFailed" = "视频编码器初始化失败：%@";
+"error.encoder.noFrames" = "录制时长过短，未采集到有效视频帧";
+"error.encoder.writingFailed" = "视频写入失败：%@";
+"error.encoder.cannotAddTrack" = "无法添加视频轨道";
+"error.encoder.startFailed" = "startWriting 失败";
+"error.encoder.unknownWrite" = "未知写入错误";
+
+/* FileSaveService & ImageFileService */
+"error.save.createDest" = "无法创建 %@ 写入目标";
+"error.save.finalize" = "无法保存 %@ 图片";
+"save.formatLabel" = "导出格式：";
+"image.badge.animatedGif" = "GIF 动图";
+"image.overwrite.animated" = "原文件为多帧动图，为避免丢失动画将另存为静态副本";
+"image.overwrite.webp" = "macOS 系统暂不支持直接回写 WebP，请另存为副本";
+"image.overwrite.heif" = "macOS 系统不支持直接回写 HEIF，请另存为 HEIC 或 PNG";
+"image.overwrite.unsupportedFormat" = "当前图片格式暂不支持直接覆盖保存，请另存为副本";
+"image.overwrite.icoLimit" = "ICO 仅支持 256 × 256 px 以内的正方形图标回写，请另存为 PNG 副本";
+"image.overwrite.systemUnsupported" = "当前系统不支持直接写入 %@，请另存为副本";
+"error.imageLoad.notFound" = "找不到图片文件：%@";
+"error.imageLoad.unsupported" = "暂不支持打开此文件：%@";
+"error.imageLoad.decodeFailed" = "图片解码失败：%@";
+
+/* LaunchAtLoginManager */
+"login.enabled" = "已启用开机自启";
+"login.requiresApproval" = "需要在系统设置「登录项」中允许 ScrCtl";
+"login.notRegistered" = "未开启";
+"login.notFound" = "请将应用放入「应用程序」文件夹后启用";
+"login.unknown" = "未知状态";
+
+/* PermissionManager */
+"perm.screenRecording.title" = "屏幕录制";
+"perm.accessibility.title" = "辅助功能";
+"perm.inputMonitoring.title" = "输入监控";
+"perm.microphone.title" = "麦克风";
+"perm.badge.required" = "必需";
+"perm.badge.recommended" = "推荐";
+"perm.badge.optional" = "可选";
+"perm.screenRecording.desc" = "用于瞬间冻结桌面截屏、窗口取景、滚动拼接长图以及区域/窗口录屏。";
+"perm.accessibility.desc" = "用于增强跨应用窗口识别精度与快捷操作响应。";
+"perm.inputMonitoring.desc" = "用于辅助跨应用滚动和状态监听。";
+"perm.microphone.desc" = "仅当你在录屏时开启解说麦克风才会使用。";
+
+/* FloatingToolbarView */
+"toolbar.saveImage" = "保存图片 (⌘S)";
+"toolbar.saveOriginal" = "保存原图 (⌘S)";
+"toolbar.crop" = "裁剪";
+"toolbar.rotateLeft" = "向左旋转 (⌘L)";
+"toolbar.rotateRight" = "向右旋转 (⌘R)";
+"toolbar.scrollCapture" = "滚动长图";
+"toolbar.copyAllText" = "复制全部文字 (⇧⌘C)";
+"toolbar.undo" = "撤销 (⌘Z)";
+"toolbar.redo" = "重做 (⇧⌘Z)";
+"toolbar.saveAs" = "另存为 (⇧⌘S)";
+"toolbar.pin" = "贴图置顶";
+"toolbar.close" = "关闭 (Esc)";
+"toolbar.confirmCopy" = "复制并完成 (Enter)";
+"toolbar.crop.reset" = "重置";
+"toolbar.crop.cancel" = "取消";
+"toolbar.crop.apply" = "应用裁剪";
+"toolbar.sig.empty" = "暂无签名";
+"toolbar.sig.new" = "新建签名";
+"toolbar.sig.newTooltip" = "使用触控板创建新签名";
+"toolbar.sig.insertTooltip" = "点击放入画布（可拖拽缩放）";
+"toolbar.sig.deleteTooltip" = "删除此签名";
+"toolbar.mosaicSize" = "马赛克粗细";
+"toolbar.stroke.autoTooltip" = "智能笔触 %@";
+"toolbar.stroke.resetTooltip" = "恢复推荐笔触 %@";
+"toolbar.font.autoTooltip" = "智能字号 %dpt";
+"toolbar.font.resetTooltip" = "恢复推荐字号 %dpt";
+"toolbar.auto" = "自动";
+"toolbar.slider.accessibility" = "笔触调节滑块";
+"toolbar.dragHandle.tooltip" = "拖动工具栏 · 双击复位";
+"toolbar.dragHandle.accessibility" = "拖动工具栏位置";
+
+/* FreezeCaptureOverlayController */
+"freeze.menu.copyAllText" = "复制全部文字";
+"freeze.menu.copyAndClose" = "复制截图并关闭";
+"freeze.menu.pin" = "贴图置顶到桌面";
+"freeze.windowPrompt" = "窗口截图 · 移动鼠标高亮切换窗口，单击选定（支持拖拽框选 · Esc 退出）";
+"freeze.windowBadge" = "窗口 · %@  (%d × %d)";
+
+/* ImageCropOverlayView */
+"crop.aspect.free" = "自由";
+
+/* OnboardingWindowController */
+"onboarding.windowTitle" = "ScrCtl 权限初始化";
+"onboarding.welcomeTitle" = "欢迎使用 ScrCtl";
+"onboarding.welcomeSubtitle" = "一次性完成系统隐私授权，即可无干扰冻结截图、滚动长图与轻量录屏";
+"onboarding.guidedTitle" = "正在引导授权：%@";
+"onboarding.guidedDesc" = "请在刚刚打开的系统设置中开启「ScrCtl」开关，完成后将自动跳往下一项。";
+"onboarding.skipStep" = "跳过此项";
+"onboarding.relaunchHint" = "如系统设置中已开启「ScrCtl」但此处仍显示未授权，点击下方「重启刷新权限」即可生效；若列表未出现应用，可点击系统设置左下角 + 添加 /Applications/ScrCtl.app。";
+"onboarding.launchAtLogin" = "开机自动启动并常驻顶部状态栏";
+"onboarding.refocusPermission" = "重新定位当前权限";
+"onboarding.startGuided" = "一键依次申请权限";
+"onboarding.relaunchRefresh" = "重启刷新权限";
+"onboarding.refreshStatus" = "刷新状态";
+"onboarding.getStarted" = "开始使用";
+"onboarding.later" = "稍后设置";
+"onboarding.granted" = "已授权";
+"onboarding.authorize" = "去授权";
+
+/* PinnedImageWindowController */
+"pin.menu.title" = "贴图操作";
+"pin.menu.copySelected" = "复制选中文字";
+"pin.menu.copyAll" = "复制全部文字";
+"pin.menu.copyImage" = "复制图片";
+"pin.menu.disableOCR" = "关闭划选文字（仅拖动）";
+"pin.menu.enableOCR" = "开启划选文字";
+"pin.menu.resetZoom" = "还原 100%% 大小（当前 %d%%）";
+"pin.menu.edit" = "进入编辑";
+"pin.menu.save" = "保存图片…";
+"pin.menu.close" = "关闭贴图";
+"pin.tooltip.drag" = "拖动贴图";
+"pin.tooltip.copyAll" = "复制全部文字 (⇧⌘C)";
+"pin.tooltip.edit" = "进入编辑";
+"pin.tooltip.save" = "保存图片";
+"pin.tooltip.copyAndClose" = "复制并关闭";
+"pin.tooltip.close" = "关闭贴图 (Esc)";
+"pin.ocr.analyzing" = "识别中…";
+"pin.ocr.none" = "未检测到文字";
+"pin.ocr.disable" = "关闭划选文字";
+"pin.ocr.enable" = "开启划选文字";
+
+/* RecordingOverlayController */
+"recording.defaultLabel" = "录制中";
+"recording.starting" = "启动中";
+"recording.prompt.window" = "窗口录屏 · 移动鼠标高亮切换窗口，单击选定（Esc 退出）";
+"recording.prompt.region" = "拖拽选择要录制的屏幕区域（实时桌面不会冻结）";
+"recording.badge.window" = "录屏窗口 · %@ (%d × %d)";
+"recording.badge.region" = "录屏区域 · %d × %d";
+"recording.prebar.start" = "开始录制";
+"recording.prebar.systemAudio" = "系统声音";
+"recording.prebar.gifLimit" = "≤%ds · 无声";
+"recording.prebar.gifLimitTooltip" = "无声 · 超 %ds 自动转 MP4";
+"recording.prebar.cancelTooltip" = "取消 (Esc)";
+"recording.hud.keysHint" = "Enter 保存 · Esc 取消";
+"recording.hud.cancelTooltip" = "取消录屏 (Esc)";
+"recording.hud.stop" = "停止录屏";
+
+/* ScreenshotEditorWindowController */
+"editor.animatedLoaded.title" = "已载入动图首帧";
+"editor.animatedLoaded.subtitle" = "保存时将另存为静态副本，不破坏原动图";
+"editor.menu.copyAllText" = "复制全部文字";
+"editor.menu.copyAndClose" = "复制图片并关闭";
+"editor.closeAlert.title" = "是否保存对「%@」的更改？";
+"editor.closeAlert.body" = "若不保存，当前标注或裁剪旋转修改将会丢失。";
+"editor.closeAlert.save" = "保存";
+"editor.closeAlert.dontSave" = "不保存";
+"editor.closeAlert.cancel" = "取消";
+"editor.cropTooSmall.title" = "裁剪区域过小";
+"editor.cropTooSmall.subtitle" = "请框选至少 8 × 8 像素的区域";
+"editor.savedOriginal" = "已保存原图";
+"editor.saveOriginalFailed" = "保存原图失败";
+"editor.switchedToSaveAs" = "已转为另存为副本";
+"editor.savedCopy" = "副本已保存";
+"editor.status.unsaved" = "未保存";
+"editor.status.synced" = "已同步";
+"editor.zoom.fit" = "适应";
+"editor.zoom.fitTooltip" = "适应窗口 (⌘0)";
+"editor.hint.animated" = "动图首帧编辑 · ⌘S 另存为副本 · Enter 复制并关闭";
+"editor.hint.fileMode" = "⌘S 保存原图 · ⇧⌘S 另存为 · Enter 复制并关闭";
+"editor.hint.captureMode" = "⌘S 保存图片 · Enter / ✓ 复制到剪贴板并关闭";
+
+/* ScrollPreviewPanelController */
+"scroll.preview.connecting" = "正在连接画面…";
+"scroll.preview.title" = "滚动截图拼接中";
+"scroll.preview.frames" = "%d 帧";
+"scroll.preview.cancel" = "取消";
+"scroll.preview.finish" = "完成 (Esc)";
+
+/* SettingsWindowController */
+"settings.windowTitle" = "ScrCtl 偏好设置";
+"settings.tab.shortcuts" = "全局快捷键";
+"settings.tab.recording" = "录屏与保存";
+"settings.tab.permissions" = "权限与自启";
+"settings.shortcuts.heading" = "全局快捷键";
+"settings.shortcuts.subheading" = "点击右侧热键框后直接按下新的组合键（需包含 ⌘ / ⌥ / ⌃ / ⇧ 修饰键）";
+"settings.shortcuts.reset" = "恢复默认";
+"settings.shortcuts.conflict" = "快捷键 %@ 与「%@」冲突，未应用。";
+"settings.shortcuts.tip" = "提示：滚动截图过程中按 Esc 完成拼接；录屏过程中按 Enter 结束并复制视频到剪贴板，按 Esc 取消录屏且不保存。";
+"settings.recording.heading" = "录屏画质与压缩";
+"settings.recording.defaultFormat" = "默认输出格式";
+"settings.recording.gifLimit" = "GIF 最大时长上限";
+"settings.recording.seconds" = "%d 秒";
+"settings.recording.gifNote" = "超过上限自动无缝改存为 MP4，不中断录屏、不丢失画面；GIF 自动关闭系统声音并合并静止帧。";
+"settings.recording.systemAudio" = "默认录制系统声音";
+"settings.recording.systemAudioDesc" = "自动排除 ScrCtl 自身提示音，不影响麦声与播放";
+"settings.files.heading" = "输出目录";
+"settings.files.screenshots" = "截图保存目录";
+"settings.files.recordings" = "录屏保存目录（结束自动复制文件到剪贴板）";
+"settings.permissions.heading" = "权限与开机启动";
+"settings.permissions.launchAtLogin" = "开机自动启动";
+"settings.permissions.statusHeading" = "系统授权状态";
+"settings.permissions.openGuide" = "打开权限引导向导";
+"settings.permissions.allowed" = "已允许";
+"settings.permissions.locate" = "定位授权";
+"settings.dir.open" = "打开";
+"settings.dir.change" = "更改";
+"settings.hotkey.prompt" = "请按下组合键…";
+
+/* StatusBarController */
+"statusbar.stopRecording" = "■ 停止录制并复制到剪贴板 (%@)";
+"statusbar.cancelRecording" = "× 取消录屏（不保存）";
+"statusbar.openImage" = "打开图片编辑…";
+"statusbar.launchAtLogin" = "开机自动启动";
+"statusbar.permissions" = "权限检查与引导…";
+"statusbar.preferences" = "偏好设置与快捷键…";
+"statusbar.quit" = "退出 ScrCtl";
+"statusbar.tooltip.recording" = "ScrCtl 正在录屏（Enter 保存 · Esc 取消）";
+"statusbar.tooltip.idle" = "ScrCtl — 截图 · 滚动长图 · 录屏";
+
+/* TrackpadSignaturePanelController */
+"sig.mode.trackpad" = "触控板";
+"sig.mode.mouse" = "鼠标手写";
+"sig.panel.title" = "创建手写签名";
+"sig.status.aiming" = "定位中 · 移动十字到目标笔画后松开 Shift 落笔";
+"sig.status.capturing" = "触控板 1:1 采集中 · 抬指可在任意位置续笔 · 按住 Shift 悬停瞄准";
+"sig.strokeCount" = "%d 笔";
+"sig.empty.trackpad" = "点击此处开始在触控板上滑动签名";
+"sig.empty.mouse" = "按住鼠标左键在此手写签名";
+"sig.empty.trackpadSub" = "虚线框与物理触控板 1:1 对应，落指即在对应坐标起笔";
+"sig.action.undo" = "撤销一笔";
+"sig.action.clear" = "清除";
+"sig.action.cancel" = "取消";
+"sig.action.save" = "保存签名";
+"sig.footer.capturing" = "按 回车 / Esc 保存 · 按住 Shift 悬停定位续笔 · Space 暂停 · Delete 清空 · ⌘Z 撤销";
+"sig.footer.hasContent" = "直接按 回车 或 Esc 保存签名 · 点击画板可继续补写 · Delete 清空重写";
+"sig.footer.idle" = "点击画板开始 · 整块触控板与虚线框 1:1 对应 · 写完直接按 回车 / Esc 保存";
+"sig.footer.mouse" = "按住鼠标左键自由书写多笔画 · 完成后点击「保存签名」或按回车保存";

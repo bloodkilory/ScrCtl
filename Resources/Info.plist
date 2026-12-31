@@ -51,14 +51,14 @@
 	<key>LSUIElement</key>
 	<true/>
 	<key>NSAppleEventsUsageDescription</key>
-	<string>ScrCtl 需要辅助能力以配合全局快捷键与窗口边界识别。</string>
+	<string>ScrCtl uses Accessibility features to enhance global shortcuts and window detection.</string>
 	<key>NSHighResolutionCapable</key>
 	<true/>
 	<key>NSMicrophoneUsageDescription</key>
-	<string>ScrCtl 可在您开启麦克风录制时收集解说音频。</string>
+	<string>ScrCtl accesses the microphone only when you enable voiceover audio during recording.</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 	<key>NSScreenCaptureUsageDescription</key>
-	<string>ScrCtl 需要屏幕录制权限以实现瞬时冻结截图、滚动长图拼接及区域/窗口录屏。</string>
+	<string>ScrCtl requires Screen Recording permission for instant freeze screenshots, scrolling capture stitching, and region/window recording.</string>
 </dict>
 </plist>

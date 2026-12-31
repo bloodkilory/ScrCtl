@@ -71,7 +71,7 @@ public final class ScrollCaptureCoordinator: NSObject {
                 await MainActor.run {
                     let msg = error.localizedDescription
                     self.stopInternal()
-                    self.onError?("滚动截图启动失败：\(msg)")
+                    self.onError?(L10n.tr("error.scroll.startFailed", msg))
                 }
             }
         }
@@ -140,7 +140,7 @@ public final class ScrollCaptureCoordinator: NSObject {
         let content = try await SCShareableContent.excludingDesktopWindows(false, onScreenWindowsOnly: true)
         let displayID = CoordinateConverter.displayID(for: request.screen)
         guard let scDisplay = content.displays.first(where: { $0.displayID == displayID }) else {
-            throw NSError(domain: "ScrCtl.Scroll", code: 1, userInfo: [NSLocalizedDescriptionKey: "未找到目标显示器"])
+            throw NSError(domain: "ScrCtl.Scroll", code: 1, userInfo: [NSLocalizedDescriptionKey: L10n.tr("error.scroll.noDisplay")])
         }
 
         let ownPID = ProcessInfo.processInfo.processIdentifier
@@ -179,7 +179,7 @@ public final class ScrollCaptureCoordinator: NSObject {
                 Task { @MainActor in
                     guard let self, !self.isFinishing else { return }
                     self.stopInternal()
-                    self.onError?("滚动采集流中断：\(error.localizedDescription)")
+                    self.onError?(L10n.tr("error.scroll.streamInterrupted", error.localizedDescription))
                 }
             }
         )
@@ -212,7 +212,7 @@ public final class ScrollCaptureCoordinator: NSObject {
                     width: width,
                     height: height,
                     frameCount: 1,
-                    status: "已就绪 · 请缓慢向下滚动，按 Esc 完成"
+                    status: L10n.tr("scroll.status.ready")
                 )
             case let .stitched(thumb, width, height, frameCount):
                 self.previewController.updatePreview(
@@ -220,7 +220,7 @@ public final class ScrollCaptureCoordinator: NSObject {
                     width: width,
                     height: height,
                     frameCount: frameCount,
-                    status: "已拼接 \(frameCount) 帧 · 按 Esc 完成"
+                    status: L10n.tr("scroll.status.stitched", frameCount)
                 )
             case let .noOverlapMatch(width, height, frameCount):
                 self.previewController.updatePreview(
@@ -228,7 +228,7 @@ public final class ScrollCaptureCoordinator: NSObject {
                     width: width,
                     height: height,
                     frameCount: frameCount,
-                    status: "请缓慢匀速滚动（或略微回滚使上下内容重合）"
+                    status: L10n.tr("scroll.status.noOverlap")
                 )
             case let .heightLimitReached(width, height, frameCount):
                 self.previewController.updatePreview(
@@ -236,7 +236,7 @@ public final class ScrollCaptureCoordinator: NSObject {
                     width: width,
                     height: height,
                     frameCount: frameCount,
-                    status: "已达最大拼接高度，正在完成..."
+                    status: L10n.tr("scroll.status.heightLimit")
                 )
                 self.finishCapture()
             }

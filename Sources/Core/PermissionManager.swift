@@ -15,32 +15,32 @@ public enum PermissionKind: String, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .screenRecording: return "屏幕录制"
-        case .accessibility: return "辅助功能"
-        case .inputMonitoring: return "输入监控"
-        case .microphone: return "麦克风"
+        case .screenRecording: return L10n.tr("perm.screenRecording.title")
+        case .accessibility: return L10n.tr("perm.accessibility.title")
+        case .inputMonitoring: return L10n.tr("perm.inputMonitoring.title")
+        case .microphone: return L10n.tr("perm.microphone.title")
         }
     }
 
     public var requirementBadge: String {
         switch self {
-        case .screenRecording: return "必需"
-        case .accessibility: return "推荐"
-        case .inputMonitoring: return "可选"
-        case .microphone: return "可选"
+        case .screenRecording: return L10n.tr("perm.badge.required")
+        case .accessibility: return L10n.tr("perm.badge.recommended")
+        case .inputMonitoring: return L10n.tr("perm.badge.optional")
+        case .microphone: return L10n.tr("perm.badge.optional")
         }
     }
 
     public var description: String {
         switch self {
         case .screenRecording:
-            return "用于瞬间冻结桌面截屏、窗口取景、滚动拼接长图以及区域/窗口录屏。"
+            return L10n.tr("perm.screenRecording.desc")
         case .accessibility:
-            return "用于增强跨应用窗口识别精度与快捷操作响应。"
+            return L10n.tr("perm.accessibility.desc")
         case .inputMonitoring:
-            return "用于辅助跨应用滚动和状态监听。"
+            return L10n.tr("perm.inputMonitoring.desc")
         case .microphone:
-            return "仅当你在录屏时开启解说麦克风才会使用。"
+            return L10n.tr("perm.microphone.desc")
         }
     }
 

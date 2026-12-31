@@ -754,7 +754,7 @@ struct PinnedImageAndOCRTests {
         // Copy all text via toolbar callback triggers toast without closing editor
         toolbar.onCopyAllText?()
         #expect(controller.openWindowCount == 1)
-        #expect(toastTitles.contains("已复制全部识别文字"))
+        #expect(toastTitles.contains(L10n.tr("toast.copiedAllText")))
 
         // Entering crop mode disables text selection; cancelling crop re-enables it
         toolbar.onToggleCrop?()

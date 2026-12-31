@@ -939,7 +939,7 @@ internal final class PinnedImageContentView: NSView {
     // MARK: - Context Menu
 
     override func menu(for event: NSEvent) -> NSMenu? {
-        let menu = NSMenu(title: "贴图操作")
+        let menu = NSMenu(title: L10n.tr("pin.menu.title"))
         appendPinnedActionMenuItems(to: menu, includeTextSelectionCopy: true)
         return menu
     }
@@ -947,7 +947,7 @@ internal final class PinnedImageContentView: NSView {
     private func appendPinnedActionMenuItems(to menu: NSMenu, includeTextSelectionCopy: Bool) {
         if includeTextSelectionCopy, let selected = selectedRecognizedText(), !selected.isEmpty {
             let copySelectedItem = NSMenuItem(
-                title: "复制选中文字",
+                title: L10n.tr("pin.menu.copySelected"),
                 action: #selector(handleMenuCopySelectedText),
                 keyEquivalent: ""
             )
@@ -957,7 +957,7 @@ internal final class PinnedImageContentView: NSView {
 
         if let allText = allRecognizedText(), !allText.isEmpty {
             let copyAllItem = NSMenuItem(
-                title: "复制全部文字",
+                title: L10n.tr("pin.menu.copyAll"),
                 action: #selector(handleMenuCopyAllText),
                 keyEquivalent: ""
             )
@@ -966,7 +966,7 @@ internal final class PinnedImageContentView: NSView {
         }
 
         let copyImageItem = NSMenuItem(
-            title: "复制图片",
+            title: L10n.tr("pin.menu.copyImage"),
             action: #selector(handleMenuCopyImage),
             keyEquivalent: ""
         )
@@ -975,7 +975,7 @@ internal final class PinnedImageContentView: NSView {
 
         if toolbarModel.hasRecognizedText {
             let toggleOCRItem = NSMenuItem(
-                title: toolbarModel.isOCREnabled ? "关闭划选文字（仅拖动）" : "开启划选文字",
+                title: toolbarModel.isOCREnabled ? L10n.tr("pin.menu.disableOCR") : L10n.tr("pin.menu.enableOCR"),
                 action: #selector(handleMenuToggleOCR),
                 keyEquivalent: ""
             )
@@ -987,7 +987,7 @@ internal final class PinnedImageContentView: NSView {
 
         if toolbarModel.scalePercent != 100 {
             let resetZoomItem = NSMenuItem(
-                title: "还原 100% 大小（当前 \(toolbarModel.scalePercent)%）",
+                title: L10n.tr("pin.menu.resetZoom", toolbarModel.scalePercent),
                 action: #selector(handleMenuResetZoom),
                 keyEquivalent: ""
             )
@@ -996,7 +996,7 @@ internal final class PinnedImageContentView: NSView {
         }
 
         let editItem = NSMenuItem(
-            title: "进入编辑",
+            title: L10n.tr("pin.menu.edit"),
             action: #selector(handleMenuEdit),
             keyEquivalent: ""
         )
@@ -1004,7 +1004,7 @@ internal final class PinnedImageContentView: NSView {
         menu.addItem(editItem)
 
         let saveItem = NSMenuItem(
-            title: "保存图片…",
+            title: L10n.tr("pin.menu.save"),
             action: #selector(handleMenuSave),
             keyEquivalent: ""
         )
@@ -1014,7 +1014,7 @@ internal final class PinnedImageContentView: NSView {
         menu.addItem(.separator())
 
         let closeItem = NSMenuItem(
-            title: "关闭贴图",
+            title: L10n.tr("pin.menu.close"),
             action: #selector(handleMenuClose),
             keyEquivalent: ""
         )
@@ -1174,7 +1174,7 @@ private struct PinnedHoverToolbarView: View {
         HStack(spacing: 3) {
             if !model.isCompactWidth {
                 PinnedDragGripHandle()
-                    .darkroomTooltip("拖动贴图")
+                    .darkroomTooltip(L10n.tr("pin.tooltip.drag"))
             }
 
             if !model.isCompactWidth || model.hasRecognizedText {
@@ -1191,7 +1191,7 @@ private struct PinnedHoverToolbarView: View {
             if model.hasRecognizedText {
                 DarkroomToolbarIconButton(
                     systemName: "doc.on.doc",
-                    tooltip: "复制全部文字 (⇧⌘C)",
+                    tooltip: L10n.tr("pin.tooltip.copyAll"),
                     size: 24,
                     action: { model.onCopyAllText?() }
                 )
@@ -1203,13 +1203,13 @@ private struct PinnedHoverToolbarView: View {
 
                 DarkroomToolbarIconButton(
                     systemName: "pencil",
-                    tooltip: "进入编辑",
+                    tooltip: L10n.tr("pin.tooltip.edit"),
                     size: 24,
                     action: { model.onEdit?() }
                 )
                 DarkroomToolbarIconButton(
                     systemName: "square.and.arrow.down",
-                    tooltip: "保存图片",
+                    tooltip: L10n.tr("pin.tooltip.save"),
                     size: 24,
                     action: { model.onSave?() }
                 )
@@ -1217,14 +1217,14 @@ private struct PinnedHoverToolbarView: View {
 
             DarkroomToolbarIconButton(
                 systemName: "checkmark",
-                tooltip: "复制并关闭",
+                tooltip: L10n.tr("pin.tooltip.copyAndClose"),
                 tint: DarkroomTheme.semanticConfirm,
                 size: 24,
                 action: { model.onCopyImageAndClose?() }
             )
             DarkroomToolbarIconButton(
                 systemName: "xmark",
-                tooltip: "关闭贴图 (Esc)",
+                tooltip: L10n.tr("pin.tooltip.close"),
                 tint: DarkroomTheme.semanticDanger,
                 size: 24,
                 action: { model.onClose?() }
@@ -1245,12 +1245,12 @@ private struct PinnedHoverToolbarView: View {
 
     private var ocrToggleTooltip: String {
         if model.isAnalyzingOCR {
-            return "识别中…"
+            return L10n.tr("pin.ocr.analyzing")
         }
         if !model.hasRecognizedText {
-            return "未检测到文字"
+            return L10n.tr("pin.ocr.none")
         }
-        return model.isOCREnabled ? "关闭划选文字" : "开启划选文字"
+        return model.isOCREnabled ? L10n.tr("pin.ocr.disable") : L10n.tr("pin.ocr.enable")
     }
 }
 

@@ -60,7 +60,7 @@ public final class StatusBarController: NSObject {
             let secs = recordingElapsed % 60
             let timeStr = String(format: "%02d:%02d", mins, secs)
             let stopItem = NSMenuItem(
-                title: "■ 停止录制并复制到剪贴板 (\(timeStr))",
+                title: L10n.tr("statusbar.stopRecording", timeStr),
                 action: #selector(handleStopRecording),
                 keyEquivalent: ""
             )
@@ -68,7 +68,7 @@ public final class StatusBarController: NSObject {
             menu.addItem(stopItem)
 
             let discardItem = NSMenuItem(
-                title: "× 取消录屏（不保存）",
+                title: L10n.tr("statusbar.cancelRecording"),
                 action: #selector(handleDiscardRecording),
                 keyEquivalent: ""
             )
@@ -94,7 +94,7 @@ public final class StatusBarController: NSObject {
         menu.addItem(.separator())
 
         let openImageItem = NSMenuItem(
-            title: "打开图片编辑…",
+            title: L10n.tr("statusbar.openImage"),
             action: #selector(handleOpenImageFiles),
             keyEquivalent: "o"
         )
@@ -104,7 +104,7 @@ public final class StatusBarController: NSObject {
         menu.addItem(.separator())
 
         let loginItem = NSMenuItem(
-            title: "开机自动启动",
+            title: L10n.tr("statusbar.launchAtLogin"),
             action: #selector(handleToggleLaunchAtLogin),
             keyEquivalent: ""
         )
@@ -113,7 +113,7 @@ public final class StatusBarController: NSObject {
         menu.addItem(loginItem)
 
         let permItem = NSMenuItem(
-            title: "权限检查与引导…",
+            title: L10n.tr("statusbar.permissions"),
             action: #selector(handleOpenPermissions),
             keyEquivalent: ""
         )
@@ -121,7 +121,7 @@ public final class StatusBarController: NSObject {
         menu.addItem(permItem)
 
         let settingsItem = NSMenuItem(
-            title: "偏好设置与快捷键…",
+            title: L10n.tr("statusbar.preferences"),
             action: #selector(handleOpenSettings),
             keyEquivalent: ","
         )
@@ -131,7 +131,7 @@ public final class StatusBarController: NSObject {
         menu.addItem(.separator())
 
         let quitItem = NSMenuItem(
-            title: "退出 ScrCtl",
+            title: L10n.tr("statusbar.quit"),
             action: #selector(handleQuit),
             keyEquivalent: "q"
         )
@@ -149,12 +149,12 @@ public final class StatusBarController: NSObject {
             let mins = recordingElapsed / 60
             let secs = recordingElapsed % 60
             button.title = String(format: " %02d:%02d", mins, secs)
-            button.toolTip = "ScrCtl 正在录屏（Enter 保存 · Esc 取消）"
+            button.toolTip = L10n.tr("statusbar.tooltip.recording")
         } else {
             button.image = MenuBarIcon.idleTemplateIcon()
             button.imagePosition = .imageOnly
             button.title = ""
-            button.toolTip = "ScrCtl — 截图 · 滚动长图 · 录屏"
+            button.toolTip = L10n.tr("statusbar.tooltip.idle")
         }
     }
 

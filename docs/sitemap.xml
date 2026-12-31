@@ -6,17 +6,17 @@
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bloodkilory.github.io/ScrCtl/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://bloodkilory.github.io/ScrCtl/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bloodkilory.github.io/ScrCtl/en/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://bloodkilory.github.io/ScrCtl/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bloodkilory.github.io/ScrCtl/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bloodkilory.github.io/ScrCtl/" />
   </url>
   <url>
-    <loc>https://bloodkilory.github.io/ScrCtl/en/</loc>
+    <loc>https://bloodkilory.github.io/ScrCtl/zh/</loc>
     <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>1.0</priority>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bloodkilory.github.io/ScrCtl/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://bloodkilory.github.io/ScrCtl/en/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://bloodkilory.github.io/ScrCtl/en/" />
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bloodkilory.github.io/ScrCtl/" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://bloodkilory.github.io/ScrCtl/zh/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bloodkilory.github.io/ScrCtl/" />
   </url>
 </urlset>

@@ -11,7 +11,7 @@ public enum CropAspectRatio: String, CaseIterable, Identifiable, Sendable {
 
     public var title: String {
         switch self {
-        case .free: return "自由"
+        case .free: return L10n.tr("crop.aspect.free")
         case .square: return "1:1"
         case .fourThree: return "4:3"
         case .sixteenNine: return "16:9"
