@@ -8,9 +8,11 @@
 <a href="https://github.com/bloodkilory/ScrCtl/releases/latest"><img src="https://img.shields.io/badge/Release-v1.2.0-F59E0B" alt="Latest Release v1.2.0"></a>
 <a href="https://github.com/jaywcjlove/awesome-mac#screenshot-tools"><img src="https://img.shields.io/badge/Awesome%20Mac-Featured-fc60a8?logo=awesomelists&logoColor=white" alt="Featured in Awesome Mac"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-8b5cf6" alt="MIT License"></a>
-<a href="https://bloodkilo.gumroad.com/l/scrctl-coffee"><img src="https://img.shields.io/badge/Sponsor-Buy%20Me%20a%20Coffee-f59e0b?logo=gumroad&logoColor=white" alt="Buy Me a Coffee on Gumroad"></a>
 </p>
 <p align="center"><a href="README.md">English</a> · <a href="README.zh.md">中文</a> · <a href="https://bloodkilory.github.io/ScrCtl/">Website</a> · <a href="#real-machine-screenshots">Screenshots</a> · <a href="#installation">Download</a> · <a href="#features">Features</a> · <a href="#faq">FAQ</a> · <a href="#support">Sponsor</a></p>
+<p align="center">
+<a href="https://bloodkilo.gumroad.com/l/scrctl-coffee"><img src="docs/assets/btn-coffee-en.png" height="54" alt="Buy Me a Coffee on Gumroad ($3+)"></a>
+</p>
 
 <p align="center">
 <a href="docs/assets/screenshot-capture.png"><img src="docs/assets/screenshot-capture.png" width="840" alt="ScrCtl real-machine macOS screenshot — freeze capture, smooth freehand markup, outside floating toolbar, offline Live Text OCR and tooltips"></a>
@@ -202,6 +204,10 @@ Release notes, short demos, and new tools: [Bluesky](https://bsky.app/profile/mi
 ScrCtl is **free and open-source (MIT)** with no subscriptions and no telemetry, and every official release is signed with an **Apple Developer ID certificate and notarized by Apple** so it opens smoothly out of the box.
 
 If ScrCtl saves you time every day, you can optionally [Buy Me a Coffee on Gumroad](https://bloodkilo.gumroad.com/l/scrctl-coffee) (\$3 / \$5 / \$10 or any custom amount via card or Apple Pay). Every cup helps cover the \$99/year Apple Developer Program membership and fuels ongoing macOS updates — starring the repo or sharing ScrCtl with a friend also helps a lot!
+
+<p>
+<a href="https://bloodkilo.gumroad.com/l/scrctl-coffee"><img src="docs/assets/btn-coffee-en.png" height="54" alt="Buy Me a Coffee on Gumroad ($3+)"></a>
+</p>
 
 ## License
 

@@ -169,11 +169,24 @@ a:hover {
 }
 
 .nav-links a.nav-sponsor {
-  color: var(--accent-amber);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  color: #fde68a;
+  font-size: 13px;
+  font-weight: 650;
+  background: rgba(245, 158, 11, 0.16);
+  border: 1px solid rgba(251, 191, 36, 0.65);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
 }
 
 .nav-links a.nav-sponsor:hover {
-  color: #fbbf24;
+  color: #fef3c7;
+  background: rgba(245, 158, 11, 0.26);
+  border-color: #fbbf24;
+  transform: translateY(-1px);
+  text-decoration: none;
 }
 
 .lang-switch {
@@ -310,6 +323,69 @@ h1 {
 .btn-secondary:hover {
   text-decoration: none;
   border-color: var(--accent-amber-border);
+}
+
+.btn-coffee {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 11px 18px;
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.24) 0%, rgba(245, 158, 11, 0.14) 100%);
+  color: #fde68a;
+  font-weight: 700;
+  font-size: 14.5px;
+  border: 1.5px solid rgba(251, 191, 36, 0.78);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.16), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-coffee:hover {
+  text-decoration: none;
+  color: #fef3c7;
+  background: linear-gradient(180deg, rgba(251, 191, 36, 0.32) 0%, rgba(245, 158, 11, 0.22) 100%);
+  border-color: #fbbf24;
+  box-shadow: 0 6px 20px rgba(245, 158, 11, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transform: translateY(-1px);
+}
+
+.btn-coffee-lg {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 15px 26px;
+  background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+  color: #141312;
+  font-weight: 750;
+  font-size: 16.5px;
+  border: 1px solid #d97706;
+  box-shadow: 0 10px 26px rgba(245, 158, 11, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.34);
+  transition: filter 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.btn-coffee-lg:hover {
+  text-decoration: none;
+  filter: brightness(1.06);
+  box-shadow: 0 12px 30px rgba(245, 158, 11, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+}
+
+.coffee-price-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: rgba(245, 158, 11, 0.22);
+  color: #fef3c7;
+}
+
+.btn-coffee-lg .coffee-price-tag {
+  background: rgba(20, 19, 18, 0.14);
+  color: #141312;
+  font-size: 13px;
+  padding: 2px 8px;
 }
 
 .spec-strip {
@@ -663,9 +739,14 @@ details.faq-item p {
 .support-actions {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   flex-wrap: wrap;
   flex-shrink: 0;
+}
+
+.support-actions .btn-secondary {
+  padding: 15px 20px;
+  font-size: 15px;
 }
 
 /* Footer */
